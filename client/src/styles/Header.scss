@@ -1,0 +1,219 @@
+@import 'variables.scss';
+
+.appHeader,
+.homeHeader {
+    position: fixed;
+    z-index: 10;
+    top: 0;
+    width: 100%;
+    box-shadow: $header-box-shadow;
+    padding: 0;
+    flex-direction: row;
+    align-content: center;
+    .company-logo {
+        padding-top: 2vh;
+        padding-left: 20px;
+        max-width: 80px;
+    }
+
+    .logo-section {
+        .logo-image {
+            top: 1vh;
+            left: 2vw;
+            position: absolute;
+            max-width: 45px;
+        }
+    }
+    .main-sections-wrapper {
+        width: 62%;
+        display: inline-block;
+        .header-item-feature {
+            float: right;
+            display: inline-block;
+            padding: 18px 0vw 10px 4vw;
+            font-size: 20px;
+            font-family: $base-font;
+            color: $base-background;
+        }
+    }
+    .MuiListItem-root {
+        padding: 0px !important;
+    }
+    #explore-dropdown {
+        ul {
+            padding-top: 0px;
+            padding-bottom: 0px;
+        }
+    }
+    .explore-link {
+        padding: 0px;
+        margin-top: 0px;
+    }
+    .main-links {
+        margin-top: 5.5vh;
+        text-align: center;
+        width: 90vw;
+    }
+}
+
+.nav-button {
+    text-decoration: none;
+    font-size: 18px;
+    font-family: $base-font;
+    border: 2px solid $base-background;
+    box-shadow: $header-box-shadow;
+    border-radius: 5px;
+    text-align: center;
+    padding: 6px 20px;
+    position: absolute;
+    left: 10vw;
+    background-color: $base-background;
+    color: $base-grey;
+}
+
+.nav-button:hover,
+.explore-back:hover,
+.back-to-explore,
+a:hover { 
+    color: $base-grey;
+}
+
+.appHeader {
+    background-color: $base-navy;
+}
+
+.homeHeader {
+    background-color: $base-red;
+}
+
+.lang-selector {
+    color: $base-background;
+    float: right;
+    margin-left: 15px;
+}
+
+.profile-button {
+    display: inline;
+    color: $base-background;
+    .header-profile-image {
+        z-index: 10;
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        right: 9vw;
+        font-family: $base-font;
+        margin-top: 15px;
+        border-radius: 50%;
+        @media screen and (max-width: $monitor-break) {
+            right: 12vw;
+        }
+        @media screen and (max-width: $muilg-break) {
+            right: 12vw;
+        }
+        @media screen and (max-width: $tablet-break) {
+            right: 14vw;
+        }
+        @media screen and (max-width: $mobile-break) {
+            position: relative;
+            justify-content: center;
+            text-align: center;
+            right: auto;
+        }
+    }
+    .highlighted {
+        width: 43px;
+        height: 43px;
+        border: 3px solid $sea-foam;
+    }
+    @media screen and (max-width: $mobile-break) {
+        position: relative;
+        right: auto;
+    }
+}
+
+.profile-panel {
+    text-align: center!important;
+    font-family: $base-font!important;
+
+}
+
+.ant-dropdown-menu-item {
+    a {
+        color: $base-navy!important;
+    }
+    width: 160px!important;
+    display: flex!important;
+    justify-content: space-evenly!important;
+}
+
+.dark-mode-switch {
+    background-color: $base-navy!important;
+}
+
+.social-share-button {
+    z-index: 1200;
+    outline: none;
+    cursor: pointer!important;
+    font-family: $base-font;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background-color: $sea-foam;
+    box-shadow: $exaggerated-box-shadow;
+    border: none;
+    max-height: 28px;
+    .share-icon {
+        font-size: 18px;
+    }
+}
+
+.dropdown {
+    margin-top: 2.2vh;
+    margin-left: 2vw;
+    z-index: 1100;
+    position: relative;
+    display: inline-block;
+    cursor: pointer!important;
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        border-radius: 5px;
+        background-color: $base-background;
+        box-shadow: $exaggerated-box-shadow;
+        z-index: 10;
+        left: -10px;
+        padding: 1vh 10px;
+    }
+    @media screen and (max-width: $mobile-break) {
+        display: none;
+        visibility: hidden;
+    }
+}
+
+.share-button {
+    outline: none;
+    margin-right: 5px;
+    z-index: 1000000;
+}
+
+@keyframes rotateMenu {
+    0% {
+        transform: rotateX(-90deg)
+    }
+    70% {
+        transform: rotateX(20deg) 
+    }
+    100% {
+        transform: rotateX(0deg) 
+    }
+}
+
+.dropdown_menu-7 {
+    animation: rotateMenu 400ms ease-in-out forwards;
+    transform-origin: top center;
+}
+  
+.dropdown:hover .dropdown-content {
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+}

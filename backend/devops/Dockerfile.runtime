@@ -1,0 +1,20 @@
+FROM mattthewong/main-bin-builder as bin-builder
+
+# FROM mattthewong/main-conf-builder as conf-builder
+
+FROM ubuntu:16.04
+ARG binary="metro"
+ENV DOCKER_BINARY $binary
+ENV ENV prod
+
+RUN mkdir -p /etc/sulang_smod
+# COPY --from=conf-builder /go/bin/etcdctl /bin/
+# COPY --from=conf-builder /go/src/github.com/sulang/backend/devops/config /etc/sulang_tmp
+COPY --from=bin-builder /go/src/github.com/sulang/backend/devops/entrypoint.sh /bin/
+COPY --from=bin-builder /go/src/github.com/sulang/backend/bin/$binary /usr/local/bin/
+
+RUN apt-get update -y; \
+	apt-get install -y iputils-ping curl vim; \
+	chmod u+x /bin/entrypoint.sh 
+
+CMD /bin/entrypoint.sh

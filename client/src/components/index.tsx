@@ -1,0 +1,10 @@
+// export all components from one central location
+export { default as Card } from './Card/Card';
+export { default as HeaderHome } from './Header/HeaderHome';
+export { default as Toolbar } from './Toolbar/Toolbar';
+export { default as Footer } from './Footer/Footer';
+export { default as Drawer } from './Drawer/Drawer';
+export { default as Flashcard } from './Games/Flashcard';
+export { default as MultipleChoice } from './Games/MultipleChoice';
+export { default as MatchFlip } from './Games/MatchFlip';
+export { default as BreadCrumbsBar } from './BreadcrumbBar/BreadcrumbBar';

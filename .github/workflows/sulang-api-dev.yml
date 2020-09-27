@@ -1,0 +1,58 @@
+# taken from: https://dev.to/wingkwong/building-and-pushing-a-docker-image-to-amazon-ecr-with-github-actions-on0
+name: Building and pushing Sulang backend images to ECR, and uploading deployment file for dev release
+
+on:
+  push: # covers tags and branches
+    branches:
+      - master
+    paths:
+      - github.com/sulang/backend/**
+
+env:
+  SULANG_DOCKERFILE_PATH: ./backend
+  ECR_REPOSITORY_PREFIX: sulang-
+  SERVICES: server-prod
+  AWS_DEFAULT_REGION: us-west-2
+
+jobs:
+  sulang-dev-build-and-push:
+    env:
+      AWS_ACCOUNT_ID: ${{ secrets.SULANG_DEV_AWS_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_DEV_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SULANG_DEV_AWS_SECRET_ACCESS_KEY }}
+
+    name: Building images and pushing
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mattthewong/sulang master # default is master
+        uses: actions/checkout@v2
+
+      - name: Obtain access to ECR
+        run: |
+          $( aws ecr get-login --no-include-email )
+
+      - name: Build and tag the images
+        run: |
+          for SERVICE in $SERVICES; do
+            REPOSITORY=${ECR_REPOSITORY_PREFIX}${SERVICE}
+            docker build \
+              --build-arg GITHUB_TOKEN=${{ secrets.SULANG_COMMON_GITHUB_TOKEN }} \
+              --build-arg VERSION=${{ github.sha }} \
+              -t $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:${{ github.sha }} \
+              -t $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:latest \
+              -f $SULANG_DOCKERFILE_PATH/Dockerfile .
+          done
+
+      - name: Push built images to ECR
+        run: |
+          for SERVICE in $SERVICES; do
+            REPOSITORY=${ECR_REPOSITORY_PREFIX}${SERVICE}
+            docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:${{ github.sha }}
+            docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:latest
+          done
+
+      - name: Push deployment file to S3
+        run: |
+          echo ${{ github.sha }} > revision.txt
+          zip deploy.zip revision.txt
+          aws s3 cp deploy.zip s3://sulang-dev-devops/deployment/sulang/

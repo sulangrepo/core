@@ -1,0 +1,123 @@
+@import 'variables.scss';
+
+// dark mode classes
+.dark-mode-blue {
+    background-color: $base-navy!important;
+}
+
+.dark-mode-general-text {
+    font-family: $base-font;
+    font-weight: 600;
+    color: $base-background!important;
+    a {
+        color: $base-background!important;
+    }
+    label {
+        color: $base-background!important;
+    }
+}
+
+.dark-mode-dropdown-text {
+    background-color: $base-background;
+    font-family: $base-font;
+    font-weight: 600;
+    color: $lighter-navy!important;
+    a {
+        color: $lighter-navy!important;
+    }
+    label {
+        color: $lighter-navy!important;
+    }
+}
+
+.dark-mode-dropdown-text:hover {
+    color: $base-background!important;
+    a {
+        color: $base-background!important;
+    }
+    label {
+        color: $base-background!important;
+    }
+    background-color: $lightest-navy!important;
+}
+
+.dark-mode-bar {
+    background-color: $sea-foam;
+}
+
+.dark-mode-wrapper-standard {
+    background-color: $lighter-navy!important;
+}
+
+.dark-mode-wrapper-standard:hover {
+    background-color: lighten($lighter-navy, 10)!important;
+}
+
+.dark-mode-wrapper-with-outline {
+    background-color: $lighter-navy;
+    border: 0.5px solid $lightest-navy;
+    box-shadow: none!important;
+}
+
+.mc-dark-mode-option {
+    background-color: $base-navy!important;
+}
+
+.dark-mode-wrapper-with-outline-custom {
+    border: 0.5px solid $lightest-navy;
+    box-shadow: none!important;
+}
+
+// light mode classes
+.light-mode-background {
+    background-color: $base-background;
+}
+
+.light-mode-blue {
+    font-family: $base-font;
+    background-color: $light-blue;
+}
+
+
+.light-mode-general-text {
+    font-family: $base-font;
+    font-weight: 600;
+    color: $base-navy!important;
+    div {
+        color: $base-navy!important;
+    }
+}
+
+.light-mode-general-text::selection {
+    background-color: $sea-foam;
+}
+
+.light-mode-dropdown-text {
+    font-family: $base-font;
+    color: $base-navy;
+}
+
+.light-mode-bar {
+    color: $stripe!important;
+    background-color: $salmon;  
+}
+
+.light-mode-wrapper-standard {
+    background: lighten($base-background, 5);
+    box-shadow: $header-box-shadow;
+}
+// custom light
+.light-mode-stripe-button {
+    color: $base-background;
+    background-color: $stripe;
+}
+
+.light-mode-stripe-text {
+    color: $stripe;
+}
+
+// custom light
+.light-mode-red-button {
+    color: $base-red;
+    background-color: lighten($base-background, 5);
+}

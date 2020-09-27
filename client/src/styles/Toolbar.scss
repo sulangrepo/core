@@ -1,0 +1,75 @@
+@import 'variables.scss';
+
+.toolbar-wrapper {
+    padding: 8em 0px 5vh 0vh;
+    text-align: center;
+
+    .ant-input-affix-wrapper {
+        font-family: $base-font;
+        font-size: 20px;
+        margin-top: 5vh;
+        width: 40vw;
+        background-color: lighten($base-background, 5);
+        @media screen and (max-width: $mobile-break) {
+            width: 75vw;
+        }
+    }
+
+    .ant-input-affix-wrapper:hover,
+    .ant-input-affix-wrapper-focused {
+        border-color: $sea-foam;
+    }
+    .filter-section-wrapper {
+        width: 100vw;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        font-family: $base-font;
+        @media screen and (max-width: $mobile-break) {
+            padding: 0px 25px;
+            display: inline-block;
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .select-category-filter {
+            font-size: 20px;
+            margin-left: 15px;
+            font-family: $base-font;
+        }
+    }
+    .events-wrapper {
+        display: inline-flex;
+        .add-word-button,
+        .shuffle-button {
+            margin-left: 10px;
+            border: none;
+            font-family: $base-font;
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            display: inline;
+            cursor: pointer;
+            background-color: $stripe;
+            outline: none;
+            color: $base-navy;
+            span {
+                font-size: 25px;
+                outline: none;
+            }
+        }
+
+        .shuffle-button {
+            line-height: 40px;
+        }
+    
+        .solo {
+            margin-top: 2vh;
+        }
+        .add-word-button:hover,
+        .shuffle-button:hover {
+            background-color: lighten($stripe, 5);
+            outline: none;
+        }
+    }
+}
