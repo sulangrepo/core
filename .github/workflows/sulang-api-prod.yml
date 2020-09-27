@@ -1,18 +1,18 @@
 # taken from: https://dev.to/wingkwong/building-and-pushing-a-docker-image-to-amazon-ecr-with-github-actions-on0
-name: Uploading MCRMT deployment file for production release
+name: Uploading Sulang deployment file for production release
 
 on:
   push: # covers tags and branches
     tags:
      # Assuming following tag pattern always come on the release-* branches
-     - v[0-9]+.[0-9]+-platform-mcrmt-[0-9]+
+     - v[0-9]+.[0-9]+-sulang-[0-9]+
 
 # Only uploading file based on the assumption that corresponding container image is already on ECR
 jobs:
   mcrmt-prod-build-and-push:
     env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.MODE_PLATFORM_AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.MODE_PLATFORM_AWS_SECRET_ACCESS_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_PROD_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SULANG_PROD_AWS_SECRET_ACCESS_KEY }}
 
     name: Pushing deployment file
     runs-on: ubuntu-latest
@@ -24,4 +24,4 @@ jobs:
         run: |
           echo ${{ github.sha }} > revision.txt
           zip deploy.zip revision.txt
-          aws s3 cp deploy.zip s3://tinkermode-devops/deployment/prod-mcrmt/
+          aws s3 cp deploy.zip s3://sulang-devops/deployment/prod-sulang/
