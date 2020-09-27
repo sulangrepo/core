@@ -2,7 +2,7 @@
 name: Building and pushing Sulang backend images to ECR, and uploading deployment file for dev release
 
 on:
-  push: # covers tags and branches
+  push:
     branches:
       - master
     paths:
@@ -24,7 +24,7 @@ jobs:
     name: Building images and pushing
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout mattthewong/sulang master # default is master
+      - name: Checkout sulangrepo/core master # default is master
         uses: actions/checkout@v2
 
       - name: Obtain access to ECR
