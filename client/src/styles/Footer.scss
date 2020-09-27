@@ -1,0 +1,109 @@
+@import 'variables.scss';
+
+.footer-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    background-color: $stripe;
+    box-shadow: $header-box-shadow;
+    align-items: center;
+    align-content: center;
+    overflow: hidden;
+    bottom: 0;
+    height: 200px;
+    margin: 0;
+    @media screen and (max-width: $mobile-break) {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-content: center;
+        height: auto;
+        text-align: center;
+        padding-bottom: 20px;
+    }
+}
+
+.footer-container-shrink {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    width: 100%;
+    background-color: $base-red;
+    box-shadow: $header-box-shadow;
+    align-items: center;
+    align-content: center;
+    overflow: hidden;
+    bottom: 0;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.social-section,
+.company-section,
+.legal-section {
+    width: 15vw;
+    min-height: 150px;
+    color: white;
+    font-family: $base-font;
+    .question-header {
+        font-size: 20px;
+        @media screen and (max-width: $mobile-break) {
+            padding-top: 20px;
+        }
+    }
+    .question-descriptor {
+        margin-top: 3vh;
+        display: block;
+        width: 300px;
+        @media screen and (max-width: $mobile-break) {
+            width: auto;
+        }
+    }
+    @media screen and (max-width: $tablet-break) {
+        width: auto;
+    }
+}
+
+.social-section {
+    display: grid;
+    @media screen and (max-width: $mobile-break) {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        
+    }
+    .social-links {
+        margin-top: 20px;
+        a {
+            color: white;
+        }
+        .footer-social {
+            margin-left: 1vw;
+            color: white;
+        }
+    }
+}
+
+.company-section {
+    display: grid;
+    a {
+        color: white;
+        margin-top: 10px;
+    }
+    .company-header {
+        font-size: 20px;
+    }
+}
+
+.legal-section {
+    display: grid;
+    a {
+        color: white;
+        margin-top: 10px;
+    }
+    .legal-header {
+        font-size: 20px;
+        margin-bottom: 2vh;
+    }
+}

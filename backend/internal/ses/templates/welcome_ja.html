@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ようこそ</title>
+  </head>
+  <body style="background-color: #f5f0e2">
+    <div style="display: flex; justify-content: center; flex-direction: column">
+      <div style="text-align: center">
+        <img
+          alt="sulang"
+          src="https://sulang-misc.s3-us-west-2.amazonaws.com/logo.png"
+          style="max-width: 200px; text-align: center"
+        />
+      </div>
+      <h1
+        style="
+          color: #94a8f1;
+          font-family: 'Electrolize';
+          text-align: center;
+          font-size: 50px;
+        "
+      >
+        {{.Name}}ーさん、Sulangのアプリ、ようこそ！
+      </h1>
+    </div>
+    <div style="display: 'grid'; padding: 10px 50px; font-size: 20px">
+      <p style="font-family: 'Electrolize'">{{.Name}}、</p>
+      <p style="font-family: 'Electrolize'">ご登録ありがとうございます。</p>
+      <p style="font-family: 'Electrolize'">
+        楽しんでいただく前に、少しあなたのことを教えてもらいました。
+        これでよりアプリが使いやすくなるはずです！
+      </p>
+      <p style="font-family: 'Electrolize'">どうぞSulangアプリをお楽しみください！</p>
+      <p style="font-family: 'Electrolize'">Sulangのチーム</p>
+
+      <a
+        style="display: flex; justify-content: center; text-decoration: none"
+        href="https://sulang.io"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <input
+          type="submit"
+          style="
+            font-family: 'Electrolize';
+            font-weight: 800;
+            font-size: 30px;
+            box-shadow: rgba(125, 125, 125, 0.19) -1px 10px 9px 0px;
+            background-color: #fafafa;
+            color: #94a8f1;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            outline: none;
+          "
+          value="Sulangアプリに行って"
+        />
+      </a>
+      <div style="padding-top: 30px; font-family: 'Electrolize'">
+        <a
+          style="display: flex; justify-content: center; text-decoration: none"
+          href="https://sulang.io/emailUnsubscribe/ja/{{.UnsubscribeToken}}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <input
+            type="submit"
+            style="
+              font-family: 'Electrolize';
+              border: none;
+              border-radius: 5px;
+              padding: 5px 10px;
+              outline: none;
+            "
+            value="メールからの退会"
+          />
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

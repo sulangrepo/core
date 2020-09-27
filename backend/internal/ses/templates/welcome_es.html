@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bienvenidos</title>
+  </head>
+  <body style="background-color: #f5f0e2">
+    <div style="display: flex; justify-content: center; flex-direction: column">
+      <div style="text-align: center">
+        <img
+          alt="sulang"
+          src="https://sulang-misc.s3-us-west-2.amazonaws.com/logo.png"
+          style="max-width: 200px; text-align: center"
+        />
+      </div>
+      <h1
+        style="
+          color: #94a8f1;
+          font-family: 'Electrolize';
+          text-align: center;
+          font-size: 50px;
+        "
+      >
+        ¡Bienvenido a la comunidad de Sulang, {{.Name}}!
+      </h1>
+    </div>
+    <div style="display: 'grid'; padding: 10px 50px; font-size: 20px">
+      <p style="font-family: 'Electrolize'">{{.Name}},</p>
+      <p style="font-family: 'Electrolize'">
+        ¡Gracias por registrarse en la aplicación!
+      </p>
+      <p style="font-family: 'Electrolize'">
+        Esperamos que aproveche mucho app y aprende mucho! Queremos asegurarnos
+        de que tengas mucho aprendizaje recursos y comprender que aprender
+        palabras que no se encuentran en los libros de texto son esenciales para
+        el desarrollo del lenguaje en <b>cualquier</b> idioma.
+      </p>
+      <p style="font-family: 'Electrolize'">Buena suerte y disfruta.</p>
+      <p style="font-family: 'Electrolize'">Con amor,</p>
+      <p style="font-family: 'Electrolize'">El equipo de Sulang</p>
+
+      <a
+        style="display: flex; justify-content: center; text-decoration: none"
+        href="https://sulang.io"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <input
+          type="submit"
+          style="
+            font-family: 'Electrolize';
+            font-weight: 800;
+            font-size: 30px;
+            box-shadow: rgba(125, 125, 125, 0.19) -1px 10px 9px 0px;
+            background-color: #fafafa;
+            color: #94a8f1;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            outline: none;
+          "
+          value="Ir a la aplicación Sulang"
+        />
+      </a>
+      <div style="padding-top: 30px; font-family: 'Electrolize'">
+        <a
+          style="display: flex; justify-content: center; text-decoration: none"
+          href="https://sulang.io/unsubscribe/es/{{.UnsubscribeToken}}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <input
+            type="submit"
+            style="
+              font-family: 'Electrolize';
+              border: none;
+              border-radius: 5px;
+              padding: 5px 10px;
+              outline: none;
+            "
+            value="Cancelar la suscripción a correos electrónicos"
+          />
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>어서 오십시오</title>
+  </head>
+  <body style="background-color: #f5f0e2">
+    <div style="display: flex; justify-content: center; flex-direction: column">
+      <div style="text-align: center">
+        <img
+          alt="sulang"
+          src="https://sulang-misc.s3-us-west-2.amazonaws.com/logo.png"
+          style="max-width: 200px; text-align: center"
+        />
+      </div>
+      <h1
+        style="
+          color: #94a8f1;
+          font-family: 'Electrolize';
+          text-align: center;
+          font-size: 50px;
+        "
+      >
+        {{.Name}}, Sulang 커뮤니티에 오신 것을 환영합니다!
+      </h1>
+    </div>
+    <div style="display: 'grid'; padding: 10px 50px; font-size: 20px">
+      <p style="font-family: 'Electrolize'">안녕하세요 {{.Name}} 님,</p>
+      <p style="font-family: 'Electrolize'">앱에 가입 해 주셔서 감사합니다!</p>
+      <p style="font-family: 'Electrolize'">
+        W전자는 당신이에서 많은 것을 얻기를 바랍니다 앱과 많은 것을 배우십시오!
+        우리는 당신이 많은 것을 배우고 싶습니다 자원을 이해하고, 전통에서 찾을
+        수없는 학습 단어 교과서는 모든 언어의 언어 개발에 필수적입니다.
+      </p>
+      <p style="font-family: 'Electrolize'">행운을 빕니다.</p>
+      <p style="font-family: 'Electrolize'">에서</p>
+      <p style="font-family: 'Electrolize'">Sulang 팀</p>
+
+      <a
+        style="display: flex; justify-content: center; text-decoration: none"
+        href="https://sulang.io"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <input
+          type="submit"
+          style="
+            font-family: 'Electrolize';
+            font-weight: 800;
+            font-size: 30px;
+            box-shadow: rgba(125, 125, 125, 0.19) -1px 10px 9px 0px;
+            background-color: #fafafa;
+            color: #94a8f1;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            outline: none;
+          "
+          value="Sulang 앱으로 이동"
+        />
+      </a>
+      <div style="padding-top: 30px; font-family: 'Electrolize'">
+        <a
+          style="display: flex; justify-content: center; text-decoration: none"
+          href="https://sulang.io/unsubscribe/ko/{{.UnsubscribeToken}}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <input
+            type="submit"
+            style="
+              font-family: 'Electrolize';
+              border: none;
+              border-radius: 5px;
+              padding: 5px 10px;
+              outline: none;
+            "
+            value="이메일 구독 취소 이메일 구독 취소"
+          />
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

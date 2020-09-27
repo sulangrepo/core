@@ -1,0 +1,22 @@
+FROM tinkermode/main-bin-builder as bin-builder
+
+FROM tinkermode/main-tmpl-builder as tmpl-builder
+
+FROM tinkermode/main-conf-builder as conf-builder
+
+FROM ubuntu:16.04
+ARG binary="metro"
+ARG templates_root
+ENV DOCKER_BINARY $binary
+# COPY --from=conf-builder /go/bin/etcdctl /bin/
+COPY --from=bin-builder /go/src/github.com/sulang/main/devops/docker/entrypoint.sh /bin/
+COPY --from=conf-builder /go/src/github.com/sulang/devops/config /etc/mode_tmp
+COPY --from=tmpl-builder /go/src/github.com/sulang/main/$templates_root/templates /home/mode/$binary/templates
+COPY --from=tmpl-builder /go/src/github.com/sulang/main/$templates_root/static /home/mode/$binary/static
+COPY --from=bin-builder /go/src/github.com/sulang/main/bin/$binary /usr/local/bin/
+
+RUN apt-get update -y; \
+	apt-get install -y iputils-ping curl vim; \
+	chmod u+x /bin/entrypoint.sh 
+
+CMD /bin/entrypoint.sh

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="Capa_1" x="0px" y="0px" viewBox="0 0 510 510" style="enable-background:new 0 0 510 510;" xml:space="preserve" width="512" height="512" class=""><g><g>
+	<path style="fill:#FED5D4" d="M330,287.75v196.592l-24.87,8.29c-3.93,1.31-6.053,5.557-4.744,9.487   c1.31,3.93,5.559,6.054,9.487,4.744l29.998-10c3.063-1.021,5.128-3.887,5.128-7.115V287.75H330z" data-original="#FF4996" class="" data-old_color="#FF4996"></path>
+	<path style="fill:#FED5D4" d="M405,287.75v196.592l24.87,8.29c3.93,1.31,6.053,5.557,4.744,9.487   c-1.31,3.93-5.559,6.054-9.487,4.744l-29.998-10c-3.063-1.021-5.128-3.887-5.128-7.115V287.75H405z" data-original="#FF1B7C" class="" data-old_color="#FF1B7C"></path>
+	<path style="fill:#B3B3B3;" d="M180,287.75v196.592l-24.87,8.29c-3.93,1.31-6.053,5.557-4.744,9.487   c1.31,3.93,5.559,6.054,9.487,4.744l29.998-10c3.063-1.021,5.128-3.887,5.128-7.115V287.75H180z" data-original="#B3B3B3" class=""></path>
+	<path style="fill:#999999;" d="M255,287.75v196.592l24.87,8.29c3.93,1.31,6.053,5.557,4.744,9.487   c-1.31,3.93-5.559,6.054-9.487,4.744l-29.998-10c-3.063-1.021-5.128-3.887-5.128-7.115V287.75H255z" data-original="#999999" class=""></path>
+	<path style="fill:#999999;" d="M202.5,242.75l15,90c24.853,0,45-20.147,45-45L202.5,242.75z" data-original="#999999" class=""></path>
+	<path style="fill:#B3B3B3;" d="M172.5,287.75c0,24.853,20.147,45,45,45v-90L172.5,287.75z" data-original="#B3B3B3" class=""></path>
+	<polygon style="fill:#EBEBEB;" points="247.5,167.75 225,167.738 187.5,227.744 217.5,287.739 267.5,287.75  " data-original="#EBEBEB" class=""></polygon>
+	<polygon style="fill:#FFFFFF;" points="217.5,177.738 210,167.745 187.5,167.75 167.5,287.75 217.5,287.738  " data-original="#FFFFFF" class=""></polygon>
+	<path style="fill:#999999;" d="M177.506,167.75c-11.046,0-20,8.954-20,20L157.5,321.286h30V167.75L177.506,167.75z" data-original="#999999" class=""></path>
+	<path style="fill:#999999;" d="M257.5,167.75l-10,0v153.536h30V187.75C277.5,176.705,268.546,167.75,257.5,167.75z" data-original="#999999" class=""></path>
+	<path style="fill:#808080;" d="M210,167.75v89.988c0,4.142,3.358,7.5,7.5,7.5s7.5-3.358,7.5-7.5V167.75H210z" data-original="#808080" class=""></path>
+	<path style="fill:#999999;" d="M217.5,47.75v90c24.853,0,45-20.147,45-45S242.353,47.75,217.5,47.75z" data-original="#999999" class=""></path>
+	<path style="fill:#B3B3B3;" d="M232.5,92.75c0-24.853-6.716-45-15-45c-24.853,0-45,20.147-45,45s20.147,45,45,45   C225.784,137.75,232.5,117.603,232.5,92.75z" data-original="#B3B3B3" class=""></path>
+	<path style="fill:#A7B9F8" d="M502.5,90.25c-4.142,0-7.5,3.358-7.5,7.5c0,45.491-37.009,82.5-82.5,82.5h-45v15h45   c53.762,0,97.5-43.738,97.5-97.5C510,93.608,506.642,90.25,502.5,90.25z" data-original="#2DADE3" class="" data-old_color="#2DADE3"></path>
+	<path style="fill:#B3B3B3;" d="M30,287.75v196.592l-24.87,8.29c-3.93,1.31-6.053,5.557-4.744,9.487   c1.31,3.93,5.559,6.054,9.487,4.744l29.998-10c3.063-1.021,5.128-3.887,5.128-7.115V287.75H30z" data-original="#B3B3B3" class=""></path>
+	<path style="fill:#999999;" d="M105,287.75v196.592l24.87,8.29c3.93,1.31,6.053,5.557,4.744,9.487   c-1.31,3.93-5.559,6.054-9.487,4.744l-29.998-10c-3.063-1.021-5.128-3.887-5.128-7.115V287.75H105z" data-original="#999999" class=""></path>
+	<path style="fill:#999999;" d="M52.5,242.75l15,90c24.853,0,45-20.147,45-45L52.5,242.75z" data-original="#999999" class=""></path>
+	<path style="fill:#B3B3B3;" d="M22.5,287.75c0,24.853,20.147,45,45,45v-90L22.5,287.75z" data-original="#B3B3B3" class=""></path>
+	<polygon style="fill:#EBEBEB;" points="97.5,167.75 75,167.738 37.5,227.744 67.5,287.739 117.5,287.75  " data-original="#EBEBEB" class=""></polygon>
+	<polygon style="fill:#FFFFFF;" points="67.5,177.738 60,167.745 37.5,167.75 17.5,287.75 67.5,287.738  " data-original="#FFFFFF" class=""></polygon>
+	<path style="fill:#999999;" d="M27.506,167.75c-11.046,0-20,8.954-20,20L7.5,321.286h30V167.75L27.506,167.75z" data-original="#999999" class=""></path>
+	<path style="fill:#999999;" d="M107.5,167.75l-10,0v153.536h30V187.75C127.5,176.705,118.546,167.75,107.5,167.75z" data-original="#999999" class=""></path>
+	<path style="fill:#808080;" d="M60,167.75v89.988c0,4.142,3.358,7.5,7.5,7.5s7.5-3.358,7.5-7.5V167.75H60z" data-original="#808080" class=""></path>
+	<path style="fill:#999999;" d="M67.5,47.75v90c24.853,0,45-20.147,45-45S92.353,47.75,67.5,47.75z" data-original="#999999" class=""></path>
+	<path style="fill:#B3B3B3;" d="M82.5,92.75c0-24.853-6.716-45-15-45c-24.853,0-45,20.147-45,45s20.147,45,45,45   C75.784,137.75,82.5,117.603,82.5,92.75z" data-original="#B3B3B3" class=""></path>
+	<path style="fill:#FED5D4" d="M367.5,257.75v75c24.853,0,45-20.147,45-45L367.5,257.75z" data-original="#FF1B7C" class="" data-old_color="#FF1B7C"></path>
+	<path style="fill:#FED5D4" d="M382.5,287.75l-15-30l-45,30c0,24.853,20.147,45,45,45C375.784,332.75,382.5,312.603,382.5,287.75z" data-original="#FF4996" class="" data-old_color="#FF4996"></path>
+	<path style="fill:#A7B9F8" d="M412.5,187.75c0-11.046-8.954-20-20-20h-30l20,120h30v-15l-10-7.5l10-7.5v-15l-10-7.5l10-7.5V187.75   z" data-original="#2DADE3" class="" data-old_color="#2DADE3"></path>
+	<path style="fill:#A7B9F8" d="M362.5,167.75h-20c-11.046,0-20,8.954-20,20v40l10,7.5l-10,7.5v15l10,7.5l-10,7.5v15h60v-100   C382.5,176.704,373.546,167.75,362.5,167.75z" data-original="#49C9FF" class="" data-old_color="#49C9FF"></path>
+	<polygon style="fill:#A8E5FF" points="412.5,257.75 382.5,257.75 372.5,265.25 382.5,272.75 412.5,272.75  " data-original="#A8E5FF" class=""></polygon>
+	<rect x="322.5" y="257.75" style="fill:#EBEBEB;" width="60" height="15" data-original="#EBEBEB" class=""></rect>
+	<polygon style="fill:#A8E5FF" points="412.5,227.75 382.5,227.75 372.5,235.25 382.5,242.75 412.5,242.75  " data-original="#A8E5FF" class=""></polygon>
+	<rect x="322.5" y="227.75" style="fill:#EBEBEB;" width="60" height="15" data-original="#EBEBEB" class=""></rect>
+	<path style="fill:#54BDCA" d="M367.5,47.75v101l45-46v-10C412.5,67.897,392.353,47.75,367.5,47.75z" data-original="#A45E43" class="" data-old_color="#A45E43"></path>
+	<path style="fill:#54BDCA" d="M367.5,47.75c-24.853,0-45,20.147-45,45v10l60,46v-56C382.5,67.897,375.784,47.75,367.5,47.75z" data-original="#C27749" class="" data-old_color="#C27749"></path>
+	<path style="fill:#BCE8CF" d="M386.209,102.75c-1.053-1.573-2.303-3.002-3.709-4.261l-15,69.261c24.853,0,45-20.147,45-45v-20   H386.209z" data-original="#40211D" class="active-path" data-old_color="#40211D"></path>
+	<path style="fill:#BCE8CF" d="M382.5,122.75V98.489c-3.981-3.566-9.235-5.739-15-5.739c-7.801,0-14.672,3.971-18.709,10H322.5v20   c0,24.853,20.147,45,45,45C375.784,167.75,382.5,147.603,382.5,122.75z" data-original="#60312C" class="" data-old_color="#60312C"></path>
+	<path style="fill:#BCE8CF" d="M377.5,2.75c-3.721,0-7.164,1.17-10,3.15c-2.836-1.98-6.279-3.15-10-3.15   c-9.665,0-17.5,7.835-17.5,17.5c0,15.188,12.312,27.5,27.5,27.5S395,35.438,395,20.25C395,10.585,387.165,2.75,377.5,2.75z" data-original="#60312C" class="" data-old_color="#60312C"></path>
+</g></g> </svg>
