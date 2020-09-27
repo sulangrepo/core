@@ -1,0 +1,45 @@
+name: Basic Checks
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  vet-and-test:
+    name: run go vet and test
+    runs-on: ubuntu-latest
+    steps:
+        - name: Set up Go 1.15.2
+          uses: actions/setup-go@v2
+          with:
+            go-version: 1.15.2
+
+        - name: Cache Go modules
+          uses: actions/cache@v2
+          with:
+            path: ~/go/pkg/mod
+            key: golang_ci_modules
+            restore-keys: golang_ci_modules
+
+        - name: Set up MongoDB
+          uses: supercharge/mongodb-github-action@1.3.0
+          with:
+            mongodb-version: 4.2
+
+        - name: Generate
+          run: |
+            go generate ./...
+
+        - name: Get Go dependencies
+          run: |
+            go get -v -t -d ./...
+
+        - name: Run go vet
+          run: |
+            go vet ./...
+
+        - name: Run go test
+          run: |
+            go test ./backend/...
