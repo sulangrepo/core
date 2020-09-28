@@ -3,7 +3,7 @@ package api_helper
 import "github.com/gin-gonic/gin"
 
 const (
-	AuthScheme = "MattWong"
+	AuthScheme = "sulang"
 )
 
 // Send an HTTP error response with the specified status code. The reason
