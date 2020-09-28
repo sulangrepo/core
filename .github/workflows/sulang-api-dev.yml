@@ -6,10 +6,10 @@ on:
     branches:
       - master
     paths:
-      - github.com/sulangrepo/core/backend/**
+      - github.com/sulangrepo/core/nimbus/**
 
 env:
-  SULANG_DOCKERFILE_PATH: ./backend/
+  SULANG_DOCKERFILE_PATH: ./nimbus/
   ECR_REPOSITORY_PREFIX: sulang-
   SERVICES: server-prod
   AWS_DEFAULT_REGION: us-west-2
