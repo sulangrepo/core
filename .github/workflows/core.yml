@@ -31,13 +31,13 @@ jobs:
         - name: Check out source code
           uses: actions/checkout@v2
 
-        - name: Generate
-          run: |
-            go generate ./...
-
         - name: Get Go dependencies
           run: |
             go get -v -t -d ./...
+
+        - name: Generate
+          run: |
+            go generate ./...
 
         - name: Run go vet
           run: |
