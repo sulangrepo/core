@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - test-gha
+    paths:
+      - github.com/sulangrepo/**
 
 env:
   SULANG_DOCKERFILE_PATH: ./
