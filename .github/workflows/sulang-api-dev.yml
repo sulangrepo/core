@@ -4,9 +4,7 @@ name: Building and pushing Sulang backend images to ECR, and uploading deploymen
 on:
   push:
     branches:
-      - master
-    paths:
-      - github.com/sulangrepo/core/nimbus/**
+      - test-gha
 
 env:
   SULANG_DOCKERFILE_PATH: ./
