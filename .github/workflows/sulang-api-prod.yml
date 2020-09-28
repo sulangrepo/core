@@ -9,7 +9,7 @@ on:
 
 # Only uploading file based on the assumption that corresponding container image is already on ECR
 jobs:
-  mcrmt-prod-build-and-push:
+  sulang-prod-build-and-push:
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_PROD_AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.SULANG_PROD_AWS_SECRET_ACCESS_KEY }}

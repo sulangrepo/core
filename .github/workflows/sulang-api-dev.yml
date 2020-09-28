@@ -4,12 +4,12 @@ name: Building and pushing Sulang backend images to ECR, and uploading deploymen
 on:
   push:
     branches:
-      - workflow-files
+      - master
     paths:
       - github.com/sulangrepo/core/nimbus/**
 
 env:
-  SULANG_DOCKERFILE_PATH: ./nimbus/
+  SULANG_DOCKERFILE_PATH: ./
   ECR_REPOSITORY_PREFIX: sulang-
   SERVICES: server-prod
   AWS_DEFAULT_REGION: us-west-2
@@ -24,7 +24,7 @@ jobs:
     name: Building images and pushing
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout sulangrepo/core master # default is master
+      - name: Checkout sulangrepo/core master
         uses: actions/checkout@v2
 
       - name: Obtain access to ECR
