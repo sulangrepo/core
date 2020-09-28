@@ -1,0 +1,47 @@
+// base
+@import 'variables.scss';
+// components
+@import 'Card.scss';
+@import 'Explore.scss';
+@import 'Toolbar.scss';
+@import 'Header.scss';
+@import 'RegisterLogin.scss';
+@import 'CardDetails.scss';
+@import 'Footer.scss';
+@import 'Home.scss';
+@import 'Practice.scss';
+@import 'Playlist.scss';
+@import 'Purchase.scss';
+@import 'StripeForm.scss';
+@import 'NoMatch.scss';
+@import 'Subscription.scss';
+@import 'Games.scss';
+@import 'LangForm.scss';
+@import 'Profile.scss';
+@import 'TextSelection.scss';
+@import 'AboutUs.scss';
+@import 'FAQ.scss';
+@import 'Unsubscribe.scss';
+@import 'Feedback.scss';
+
+// overrides
+@import 'MUIOverrides.scss';
+@import 'AntOverrides.scss';
+// themes
+@import 'Themes.scss';
+// utils
+@import 'Hover.scss';
+@import 'Animate.scss';
+
+body {
+    position: relative;
+    margin: 0px;
+}
+
+.App {
+    margin-top: 0px;
+}
+
+a:hover {
+    color: $base-grey;
+}
