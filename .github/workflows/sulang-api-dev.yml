@@ -5,8 +5,6 @@ on:
   push:
     branches:
       - test-gha
-    paths:
-      - ./nimbus/**
 
 env:
   SULANG_DOCKERFILE_PATH: ./
