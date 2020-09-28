@@ -4,7 +4,7 @@ name: Building and pushing Sulang backend images to ECR, and uploading deploymen
 on:
   push:
     branches:
-      - test-gha
+      - master
 
 env:
   SULANG_DOCKERFILE_PATH: ./
