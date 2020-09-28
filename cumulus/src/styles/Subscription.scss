@@ -1,0 +1,208 @@
+@import 'variables.scss';
+
+.subscription-section-wrapper {
+    height: 100vh;
+    padding-top: 13.5vh;
+    text-align: center;
+    .plan-section {
+        color: $stripe;
+        will-change: opacity, transform;
+        margin: 5vh 30vw;
+        min-height: 300px;
+        font-family: $base-font;
+        border-radius: 5px;
+        @media screen and (max-width: $monitor-break) {
+            margin: 5vh 15vw;
+        }
+        @media screen and (max-width: $tablet-break) {
+            margin: 5vh 15vw;
+        }
+        @media screen and (max-width: $mobile-break) {
+            margin: 5vh 5vw;
+        }
+        .plan-details {
+            position: relative;
+            justify-content: center;
+            margin-top: 10px;
+            padding: 15px;
+            grid-gap: 1em;
+            border-radius: 5px;
+            .subscription-details {
+                margin-top: 3vh;
+                .plan-name {
+                    font-size: 50px;
+                    font-weight: 700;
+                }
+                .plan-subscription-details {
+                    font-size: 25px;
+                    color: lighten($stripe, 10);
+                }
+            }
+            .cancel-subscription-button {
+                margin: 2vh 2vw;
+                width: 150px;
+                padding: 10px 2px;
+                border-radius: 5px;
+                background-color: $salmon;
+                border: 1px solid $salmon;
+                color: $base-navy;
+                cursor: pointer;
+            }
+            .cancel-subscription-button:hover {
+                background-color: $stripe;
+                border: 1px solid $stripe;;
+            }
+            .subscription-invoicing {
+                display: flex;
+                justify-content: center;
+                flex-direction: column;
+                @media screen and (max-width: $tablet-break) {
+                    display: flex;
+                    flex-direction: column;
+                    flex-wrap: none;
+                    padding: 5px 20px;
+                }
+                @media screen and (max-width: $mobile-break) {
+                 
+                }               
+                .charge-date,
+                .charge-amount {
+                    margin: 0px 5px;
+                    color: $base-grey;
+                    font-weight: 800;
+                }
+            }
+        }
+        hr {
+            background-color: $base-red;
+            border: none;
+            height: 2px;
+        }
+    }
+    .payment-methods-section-editing {
+        grid-template-columns: 1fr;
+    }
+    .payment-methods-section {
+        grid-template-columns: 2fr 1fr;
+    }
+    .payment-methods-section,
+    .payment-methods-section-editing {
+        display: grid;
+        justify-content: flex-start;
+        margin-top: 10px;
+        border-radius: 5px;
+        padding: 15px;
+        grid-gap: 1em;
+        @media screen and (max-width: $mobile-break) {
+            margin: 5vh 5vw;
+            grid-template-columns: 1fr;
+        }
+        .methods {
+            padding-bottom: 20px;
+            .payment-method-title {
+                font-size: 20px;
+                font-weight: 700;
+            }
+            .asterics {
+                margin-top: 20px;
+            }
+        }
+        .update-card-wrapper {
+            margin-top: 2vh;
+            .update-card-button {
+                font-size: 25px;
+                width: 300px;
+                padding: 10px 2px;
+                border-radius: 5px;
+                background-color: $stripe;
+                border: 1px solid $stripe;
+                color: $base-background;
+                cursor: pointer;
+            }
+            .update-card-button:hover {
+                background-color: lighten($stripe, 10);
+                border: 1px solid lighten($stripe, 10);
+            }
+        }
+    }
+}
+
+.angry-image {
+    max-width: 150px;
+    @media screen and (max-width: $mobile-break) {
+        padding-top: 2vh;
+    }
+}
+
+.unsubscribed-user {
+    padding: 2vh 20vw;
+    background-color: $base-background;
+    @media screen and (max-width: $tablet-break) {
+        margin: 2vh 10vw;
+    }
+    @media screen and (max-width: $mobile-break) {
+        margin: 2vh 0vw 0vh 0vw;
+        padding-bottom: 2vh;
+    }
+    .unsubscribed-user-title {
+        font-family: $base-font;
+        font-size: 50px;
+        display: flex;
+        justify-content: center;
+        color: $stripe;
+        @media screen and (max-width: $mobile-break) {
+            font-size: 35px;
+        }
+    }
+    .unsubscribed-user-description {
+        font-family: $base-font;
+        margin: 10px 0px;
+        display: flex;
+        justify-content: center;
+        font-size: 25px;
+        color: lighten($stripe, 10);
+        @media screen and (max-width: $mobile-break) {
+            font-size: 20px;
+        }
+    }
+    .price {
+        font-size: 65px;
+        font-family: $base-font;
+        line-height: 1;
+        font-weight: 500;
+        color: $sea-foam;
+        @media screen and (max-width: $mobile-break) {
+            font-size: 40px;
+        }
+    }
+    .cancel-anytime {
+        padding: 1vh 0;
+        font-size: 25px;
+        font-family: $base-font;
+        line-height: 1;
+        color: #02203c;
+    }
+    .price-slashed {
+        color: #898e8c;
+        align-self: flex-end;
+        font-size: 25px;
+        font-family: $base-font;
+        text-decoration: line-through;
+        margin: 0 0 0 10px;
+    }
+    .benefit {
+        font-family: $base-font;
+        font-size: 15px;
+        color: $stripe;
+        @media screen and (max-width: $mobile-break) {
+            font-weight: 800;
+        }
+    }
+    .benefit-icon {
+        display: inline;
+        vertical-align: middle;
+        margin-right: 10px;
+        font-size: 30px;
+        color: $sea-foam;
+    }
+}
