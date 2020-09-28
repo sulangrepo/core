@@ -1,4 +1,5 @@
-workdir
-
-/.vscode
+.gitignore
+tmp
+*.tmp
+.vscode/
 log/
