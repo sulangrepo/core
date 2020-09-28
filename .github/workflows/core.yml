@@ -28,6 +28,9 @@ jobs:
           with:
             mongodb-version: 4.2
 
+        - name: Check out source code
+          uses: actions/checkout@v2
+
         - name: Generate
           run: |
             go generate ./...
@@ -38,8 +41,8 @@ jobs:
 
         - name: Run go vet
           run: |
-            go vet ./backend/internal/...
+            go vet ./backend/...
 
         - name: Run go test
           run: |
-            go test ./backend/internal/...
+            go test ./backend/...
