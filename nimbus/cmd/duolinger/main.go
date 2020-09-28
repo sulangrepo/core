@@ -12,7 +12,7 @@ import (
 )
 
 var (
-	runWordInjector          = true
+	runWordInjector          = false
 	runRomajiUpdater         = false
 	runFavoriteCountRestorer = false
 	targetLanguage           = "zh_s"
