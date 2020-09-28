@@ -4,10 +4,10 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	"github.com/sulang/backend/internal/utils"
+	api_helper "github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/utils"
 )
 
 // CreateWordAction handles creating a word action for a user.

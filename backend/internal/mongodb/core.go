@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 	"go.mongodb.org/mongo-driver/mongo/readconcern"

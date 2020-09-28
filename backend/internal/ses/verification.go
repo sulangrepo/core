@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sulang/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/logger"
 )
 
 type VerificationEntity struct {

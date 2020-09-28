@@ -4,10 +4,10 @@ import (
 	"fmt"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	utils "github.com/sulang/backend/internal/utils"
+	api_helper "github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	utils "github.com/sulangrepo/core/backend/internal/utils"
 )
 
 // CreateTargetedWordFeedback creates user feedback for a given word.

@@ -6,10 +6,10 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
+	api_helper "github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
 )
 
 // CreateUserWord is an API we aren't exposing yet.

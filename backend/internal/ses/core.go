@@ -18,10 +18,10 @@ import (
 	"github.com/aws/aws-sdk-go/service/ses"
 	"github.com/gin-gonic/gin"
 	"github.com/rakyll/statik/fs"
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	_ "github.com/sulang/backend/internal/ses/statik"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	_ "github.com/sulangrepo/core/backend/internal/ses/statik"
 )
 
 type (

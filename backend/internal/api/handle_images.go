@@ -14,10 +14,10 @@ import (
 	"github.com/aws/aws-sdk-go/service/s3"
 	"github.com/aws/aws-sdk-go/service/s3/s3manager"
 	"github.com/gin-gonic/gin"
-	"github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
 )
 
 var (

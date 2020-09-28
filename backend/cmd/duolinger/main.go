@@ -5,10 +5,10 @@ import (
 	"os"
 	"time"
 
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	"github.com/sulang/backend/internal/utils"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/utils"
 )
 
 var (

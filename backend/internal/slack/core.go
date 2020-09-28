@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/sulang/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/logger"
 )
 
 var (
