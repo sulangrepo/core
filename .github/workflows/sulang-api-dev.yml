@@ -6,7 +6,7 @@ on:
     branches:
       - test-gha
     paths:
-      - nimbus/**
+      - github.com/sulangrepo
 
 env:
   SULANG_DOCKERFILE_PATH: ./
