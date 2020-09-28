@@ -1,7 +1,7 @@
 # Start from the latest golang base image
 FROM golang:1.14 AS builder
 ARG VERSION="v1.0.0-rc-1"
-WORKDIR /go/src/github.com/sulang/backend
+WORKDIR /go/src/github.com/sulangrepo/core/backend
 COPY . .
 RUN go mod download
 EXPOSE 8080

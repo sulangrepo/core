@@ -145,7 +145,7 @@ After performing these commands in the terminal, the necessary dependencies will
 
 ### Backend Development Guidelines
 
-The backend of the sulang web application is built with Golang. We organize `/sulang/backend` in the following way:
+The backend of the sulang web application is built with Golang. We organize `/sulangrepo/core/backend` in the following way:
 
 ```
 ├── Dockerfile = base docker file

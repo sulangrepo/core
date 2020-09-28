@@ -1,4 +1,4 @@
-module github.com/sulang/backend
+module github.com/sulangrepo/core/backend
 
 go 1.13
 

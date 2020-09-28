@@ -8,7 +8,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/sulang/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/api_helper"
 )
 
 var (

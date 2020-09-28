@@ -6,8 +6,8 @@ import (
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	sapi "github.com/sulang/backend/internal/api"
-	"github.com/sulang/backend/internal/config"
+	sapi "github.com/sulangrepo/core/backend/internal/api"
+	"github.com/sulangrepo/core/backend/internal/config"
 )
 
 var version = "v1.0.3-rc-2"

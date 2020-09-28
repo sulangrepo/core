@@ -5,8 +5,8 @@ import (
 
 	"github.com/aws/aws-sdk-go/aws/session"
 	"github.com/gin-gonic/gin"
-	"github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
 )
 
 const (

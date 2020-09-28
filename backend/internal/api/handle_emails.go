@@ -2,10 +2,10 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	"github.com/sulang/backend/internal/ses"
+	api_helper "github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/ses"
 )
 
 func HandleEmailUnsubscriber(ctx *gin.Context) {

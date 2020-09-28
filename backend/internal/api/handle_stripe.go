@@ -9,10 +9,10 @@ import (
 	"github.com/stripe/stripe-go/paymentmethod"
 	"github.com/stripe/stripe-go/setupintent"
 	"github.com/stripe/stripe-go/sub"
-	"github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
 )
 
 // CreatePayingCustomer creates a Stripe customer.

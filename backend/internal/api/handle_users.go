@@ -7,14 +7,14 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulang/backend/internal/api_helper"
-	"github.com/sulang/backend/internal/authtoken"
-	"github.com/sulang/backend/internal/config"
-	"github.com/sulang/backend/internal/logger"
-	"github.com/sulang/backend/internal/mongodb"
-	"github.com/sulang/backend/internal/ses"
-	"github.com/sulang/backend/internal/slack"
-	utils "github.com/sulang/backend/internal/utils"
+	api_helper "github.com/sulangrepo/core/backend/internal/api_helper"
+	"github.com/sulangrepo/core/backend/internal/authtoken"
+	"github.com/sulangrepo/core/backend/internal/config"
+	"github.com/sulangrepo/core/backend/internal/logger"
+	"github.com/sulangrepo/core/backend/internal/mongodb"
+	"github.com/sulangrepo/core/backend/internal/ses"
+	"github.com/sulangrepo/core/backend/internal/slack"
+	utils "github.com/sulangrepo/core/backend/internal/utils"
 )
 
 const (
