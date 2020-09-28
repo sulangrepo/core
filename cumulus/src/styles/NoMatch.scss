@@ -1,0 +1,32 @@
+@import 'variables.scss';
+
+.no-match-wrapper {
+    min-height: 100vh;
+    background-color: $base-background;
+    text-align: center;
+    justify-content: center;
+    .no-match-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        padding-top: 25vh;
+        text-align: center;
+        justify-items: center;
+        padding-left: 10px;
+        padding-right: 10px;
+        width: 100vw;
+        .uh-oh-header {
+            margin-top: 20px;
+            padding: 5px;
+            font-size: 40px;
+            font-family: $base-font;
+            font-weight: 500;
+            background-color: $base-red;
+            color: $base-background;
+            border-radius: 5px;
+            box-shadow: $exaggerated-box-shadow;
+        }
+        .not-found-image {
+            max-width: 300px;
+        }
+    }
+}

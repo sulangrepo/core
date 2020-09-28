@@ -1,0 +1,119 @@
+@import 'variables.scss';
+
+.top-level-wrapper {
+    padding-top: 100px;
+    height: 100vh;
+}
+
+.create-playlist-wrapper,
+.playlist-wrapper {
+    padding-top: 40px;
+    text-align: center;
+    .playlist-label {
+        font-family: $base-font;
+        font-size: 25px;
+    }
+    .playlist-name {
+        outline: none;
+        font-size: 20px;
+        font-family: $base-font;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-bottom: 5vh;
+        .playlist-name-input {
+            width: 200px;
+            align-self: center;
+            flex-grow: initial;
+            text-align: center;
+        }
+    }
+    .create-button-active,
+    .create-button-disabled {
+        outline: none;
+        align-self: center;
+        box-shadow: rgba(125, 125, 125, 0.19) -1px 3px 7px 0px;
+        border-radius: 25px;
+        border: none;
+        padding: 0px 15px;
+        margin: 5px;
+        font-family: $base-font;
+    }
+
+    .create-button-active {
+        color: $base-red;
+        cursor: pointer;
+        background-color: $base-background;
+        transition: color 0.3s;
+        touch-action: manipulation;
+    }
+
+    .create-button-disabled {
+        color: $base-grey;
+        background-color: $light-grey;
+        cursor: not-allowed;
+    }
+
+    .create-button-active:hover {
+        background-color: $base-red;
+        color: $base-background;
+    }
+    .list-item {
+        .MuiTypography-colorTextSecondary {
+            color: inherit;
+        }
+        .word-text {
+            font-family: $base-font; 
+            @media screen and (max-width: $mobile-break) {
+                max-width: 150px;
+                overflow: hidden;
+            }
+        }
+        .word-text-blank {
+            font-size: 25px;
+        }
+    }
+    .card-logo {
+        max-width: 20px;
+        margin-top: 10px;
+        margin-right: 50px;
+    }
+    .playlist-select-wrapper {
+        display: flex;
+        justify-content: center;
+        @media screen and (max-width: $mobile-break) {
+            display: flex;
+        }
+        .playlist-header {
+            font-family: $base-font;
+            font-size: 20px;
+            font-weight: 800;
+            color: $base-background;
+            background-color: $stripe;
+            border-bottom: 1px solid $stripe;
+        }
+        .creating-playlist {
+            @media screen and (max-width: $mobile-break) {
+                display: none;
+            } 
+        }
+    }
+}
+
+
+.game-link {
+    width: 200px;
+    outline: none;
+    align-self: center;
+    color: $stripe;
+    border-radius: 25px;
+    border: none;
+    padding: 0px 5px;
+    font-family: $base-font;
+    font-size: 20px;
+}
+
+.game-link:hover {
+    color: $base-background;
+    background-color: $stripe;
+}

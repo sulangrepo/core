@@ -1,0 +1,25 @@
+Before Release 1.0
+    Large
+        - Add Character emotions in Unsubscribe, Purchase, Correct/Incorrect
+        - New word actions
+            - Notes feature 
+            - Highlighting colors (card tagging)
+
+Phase 1.1 (LATER)
+    - Random
+    - Pagination
+    - X to go back
+    - New this week (header)
+    - Allow retrieval of emails for updates
+    - Generate flashcard of the day
+    - Show Rankings graph
+    - Add phrases
+    - Adjust word action logic to remove word action on unfavorite
+    - Study time notifications
+    - Why are you learning a language datapoint
+    - Choose daily goal?
+    - Want unto help you keep daily goal?
+    - Then create profile button shows with optional questions
+    - Allow text entry checks?
+    - Already know some Japanese?
+    - Mastery

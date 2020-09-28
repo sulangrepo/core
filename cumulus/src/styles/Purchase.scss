@@ -1,0 +1,187 @@
+@import 'variables.scss';
+
+.view-1-purchase {
+    position: relative;
+    font-family: $base-font;
+    height: auto;
+    background-color: $base-background;
+
+    .main-section-1 {
+        text-align: center;
+        padding-top: 10vh;
+        @media screen and (max-width: $mobile-break) {
+            padding-bottom: 5vh;
+        }
+        .slogan {
+            font-family: $base-font;
+            font-size: 100px;
+            width: 100vw;
+            color: $base-grey;
+            @media screen and (max-width: $mobile-break) {
+                font-size: 40px;
+                padding: 10vh 30px 10px 30px;
+            }
+        }
+        .company-catchphrase {
+            margin-bottom: 5vh;
+            font-size: 30px;
+            @media screen and (max-width: $mobile-break) {
+                font-size: 20px;
+                margin: 10px 10vw 5vh 10vw;
+            }
+        }
+    }
+
+    .side-art-layer-2 {
+        width: 100%;
+        clip-path: ellipse(28% 60% at 100% 0%);
+        z-index: 1;
+    }
+    .puchase-section {
+        display: flex;
+        -webkit-box-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        align-items: center;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        flex-direction: column;
+        @media screen and (max-width: $mobile-break) {
+        }
+        .sulang-expert-container {
+            position: relative;
+            width: 50vw;
+            background-color: lighten($base-background, 5);
+            border-radius: 25px;
+            box-shadow: $header-box-shadow;
+            @media screen and (max-width: $monitor-break) {
+                width: 50vw;
+                min-height: 10vh;
+            }
+            @media screen and (max-width: $tablet-break) {
+                width: 50vw;
+            }
+            @media screen and (max-width: $mobile-break) {
+                width: 80vw;
+                min-height: 5vh;
+            }
+            .great-deal {
+                position: absolute;
+                background-color: $light-blue;
+                padding: 3px 10px;
+                border-radius: 4px;
+                top: -14px;
+                right: 19px;
+                color: $base-navy;
+                font-size: 25px;
+            }
+            .title-box {
+                color: $base-navy;
+                background-color: $salmon;
+                box-shadow: 0 4px 20px -5px $salmon;
+                border-radius: 5px;
+                display: block;
+                padding: 10px;
+                font-size: 50px;
+                text-align: center;
+                margin: 20px 20px 30px;
+                @media screen and (max-width: $mobile-break) {
+                    margin: 10vh 20px 30px;
+                }
+            }
+            .price {
+                font-size: 65px;
+                line-height: 1;
+                font-weight: 500;
+                color: $sea-foam;
+                @media screen and (max-width: $mobile-break) {
+                    font-size: 40px;
+                }
+            }
+            .cancel-anytime {
+                padding: 1vh 0;
+                font-size: 25px;
+                line-height: 1;
+                color: #02203c;
+            }
+            .price-slashed {
+                color: #898e8c;
+                align-self: flex-end;
+                font-size: 25px;
+                text-decoration: line-through;
+                margin: 0 0 0 10px;
+            }
+            .benefits-list-wrapper {
+                display: grid;
+                .benefit {
+                    padding: 5px 3vw 0px 3vw;
+                    -webkit-box-align: start;
+                    margin: 0 0 15px;
+                    color: #445d6e;
+                    letter-spacing: 0.5px;
+                    font-size: 25px;
+                    @media screen and (max-width: $mobile-break) {
+                        font-size: 20px;
+                    }
+                }
+                .benefit-icon {
+                    display: inline;
+                    vertical-align: middle;
+                    margin-right: 10px;
+                    font-size: 35px;
+                    color: $sea-foam;
+                }
+            }
+            .sulang-expert-image {
+                width: 150px;
+            }
+            .button-wrapper {
+                margin-top: 2vh;
+                text-align: center;
+                display: flex;
+                justify-content: center;
+                .buy-sulang-expert-button {
+                    font-size: 50px;
+                    margin: 0 0 -44px;
+                    height: 100%;
+                    border-radius: 4px;
+                    border: none;
+                    width: 100%;
+                    color: $base-navy;
+                    box-shadow: 0 2px 5px 0 rgba(0,0,0,0.5);
+                    background-color: $salmon;
+                    box-shadow: 0 4px 20px -5px $salmon;
+                    @media screen and (max-width: $mobile-break) {
+                        font-size: 40px;
+                    }
+                }
+                .buy-sulang-expert-button:hover {
+                    background-color: lighten($salmon, 5%);
+                }
+            }
+        }
+    }
+
+    .payment-section {
+        background-color: lighten($base-background, 5);
+        margin: 10vh 20vw 0vh 20vw;
+        height: 350px;
+        -webkit-box-pack: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        align-items: center;
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: normal;
+        box-shadow: 0 2px 30px 5px rgba(0,0,0,0.2);
+        border-radius: 4px;
+        overflow: hidden;
+        
+        @media screen and (max-width: $tablet-break) {
+            margin: 10vh 10vw 0vh 10vw;
+        }
+        @media screen and (max-width: $mobile-break) {
+            margin: 10vh 5vw 0vh 5vw;
+            padding-bottom: 5vh;
+        }
+    }
+}

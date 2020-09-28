@@ -1,0 +1,14 @@
+@import 'variables.scss';
+
+.unsubscribe-wrapper {
+    min-height: 100vh;
+    background-color: $base-background;
+    display: flex;
+    justify-content: center;
+    .unsubscribe-success {
+        padding-top: 20vh;
+        font-family: $base-font;
+        font-size: 30px;
+        color: $base-grey;
+    }
+}

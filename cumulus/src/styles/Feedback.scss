@@ -1,0 +1,92 @@
+@import 'variables.scss';
+
+.feedback-submit-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    .new-word-title {
+        justify-content: center;
+        font-size: 40px;
+        font-family: $base-font;
+        display: block;
+        color: $stripe;
+        align-self: center;
+        font-weight: 600;
+        text-align: center;
+    }
+    .new-word-form-wrapper {
+        position: relative;
+        height: 50vh;
+        width: 50vw;
+        align-self: center;
+        box-shadow: $exaggerated-box-shadow;
+        border-radius: 5px;
+        padding: 1vh 1vw;
+        @media screen and (max-width: $mobile-break) {
+            height: 70vh;
+            width: 80vw;
+        }
+        .back-to-explore {
+            position: absolute;
+            right: 0;
+            top: 0;
+            outline: none;
+            background-color: $salmon;
+            font-family: $base-font;
+            border-bottom-left-radius: 5px;
+            max-width: 50px;
+            cursor: pointer;
+            border: none;
+        }
+    }
+    .form-label {
+        font-family: $base-font;
+        @media screen and (max-width: $mobile-break) {
+            margin: 1vh 3vw;
+        }
+    }
+    .word-feedback-input-word {
+        color: $stripe;
+        font-size: 30px;
+        font-family: $base-font;
+    }
+    .word-feedback-input-definition {
+        color: $stripe;
+        font-family: $base-font;
+        font-size: 25px;
+        @media screen and (max-width: $mobile-break) {
+            min-height: 30vh;
+        }
+    }
+    .word-feedback-input-word:hover,
+    .word-feedback-input-definition:hover {
+        border-color: $sea-foam;
+    }
+    .submit-wrapper {
+        text-align: center;
+        .submit-new-word-button {
+            margin-top: 2vh;
+            padding: 5px 2vw;
+            font-size: 40px;
+            font-family: $base-font;
+            background-color: $sea-foam;
+            display: inline-block;
+            width: fit-content;
+            border-color: $sea-foam;
+            color: $base-navy;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            outline: none;
+        }
+        .submit-new-word-button:hover {
+            background-color: lighten($sea-foam, 5);
+        }
+        .submit-new-word-button:disabled {
+            background-color: $light-grey;
+            border-color: $light-grey;
+            cursor: not-allowed;
+        }
+    }
+}
