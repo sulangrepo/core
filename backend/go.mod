@@ -3,7 +3,6 @@ module github.com/sulang/backend
 go 1.13
 
 require (
-	firebase.google.com/go v3.11.0+incompatible // indirect
 	github.com/DataDog/zstd v1.4.5 // indirect
 	github.com/armon/consul-api v0.0.0-20180202201655-eb2c6b5be1b6 // indirect
 	github.com/aws/aws-sdk-go v1.34.18
