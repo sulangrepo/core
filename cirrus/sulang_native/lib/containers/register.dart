@@ -1,0 +1,161 @@
+import 'package:flutter/material.dart';
+import 'package:sulang_native/blocs/auth_block.dart';
+import 'package:sulang_native/theme/light.dart';
+import 'package:provider/provider.dart';
+
+class Register extends StatefulWidget {
+  @override
+  _Register createState() => _Register();
+}
+
+class _Register extends State<Register> {
+  final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    // Clean up the controller when the widget is disposed.
+    usernameController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AuthBlock authBlock = Provider.of<AuthBlock>(context);
+
+    return Scaffold(
+      resizeToAvoidBottomPadding: false,
+      backgroundColor: basicTheme().backgroundColor,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          Container(
+            height: 110,
+            child: Text(
+              'Welcome To Sulang!',
+              style: TextStyle(
+                  fontFamily: 'Electrolize',
+                  fontSize: 40,
+                  fontWeight: FontWeight.bold,
+                  color: basicTheme().secondaryHeaderColor),
+            ),
+            padding: EdgeInsets.only(top: 50),
+          ),
+          Padding(
+            padding: EdgeInsets.all(30.0),
+            child: Column(
+              children: <Widget>[
+                Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(color: Colors.white, boxShadow: [
+                    BoxShadow(
+                        color: Color.fromRGBO(143, 148, 251, 0.2),
+                        blurRadius: 20.0,
+                        offset: Offset(0, 10))
+                  ]),
+                  child: TextField(
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: "Name",
+                        hintStyle: TextStyle(
+                            color: Colors.grey[400],
+                            fontFamily: 'Electrolize')),
+                    controller: usernameController,
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(5),
+                  decoration: BoxDecoration(color: Colors.white, boxShadow: [
+                    BoxShadow(
+                        color: Color.fromRGBO(143, 148, 251, 0.2),
+                        blurRadius: 20.0,
+                        offset: Offset(0, 10))
+                  ]),
+                  child: TextField(
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: "Email",
+                        hintStyle: TextStyle(
+                            color: Colors.grey[400],
+                            fontFamily: 'Electrolize')),
+                    controller: usernameController,
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.all(8.0),
+                  decoration: BoxDecoration(color: Colors.white, boxShadow: [
+                    BoxShadow(
+                        color: Color.fromRGBO(143, 148, 251, 0.2),
+                        blurRadius: 20.0,
+                        offset: Offset(0, 10))
+                  ]),
+                  child: TextField(
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: "Password",
+                        hintStyle: TextStyle(
+                            color: Colors.grey[400],
+                            fontFamily: 'Electrolize')),
+                    controller: passwordController,
+                  ),
+                ),
+                SizedBox(
+                  height: 30,
+                ),
+                FlatButton(
+                  // height: 50,
+                  clipBehavior: Clip.antiAlias,
+                  child: Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: <Color>[
+                            Color.fromRGBO(254, 213, 212, 1),
+                            Color.fromRGBO(254, 213, 212, 0.6)
+                          ],
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          "Login",
+                          style: TextStyle(
+                            fontSize: 22,
+                            color: Colors.white,
+                            fontFamily: 'Electrolize',
+                          ),
+                        ),
+                      )),
+                  autofocus: true,
+                  onPressed: () => {
+                    // print(usernameController.value.text),
+                    // print(passwordController.value.text)
+                    // Handle API call here.
+                  },
+                ),
+                FlatButton(
+                  clipBehavior: Clip.antiAlias,
+                  child: Container(
+                      child: Center(
+                        child: Text(
+                          "Already have an account? Go here.",
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: basicTheme().secondaryHeaderColor,
+                            fontFamily: 'Electrolize',
+                          ),
+                        ),
+                      )),
+                  autofocus: true,
+                  onPressed: () => {
+                    Navigator.pushNamed(context, '/login')
+                  },
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
