@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sulang_native/blocs/auth_block.dart';
 import 'package:sulang_native/containers/explore.dart';
 import 'package:sulang_native/containers/login.dart';
+import 'package:sulang_native/containers/register.dart';
 import 'package:sulang_native/theme/light.dart';
 
 
@@ -13,15 +16,21 @@ class SulangNative extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AuthBlock>.value(value: AuthBlock())
+      ],
+      child: MaterialApp(
       title: 'Sulang',
       theme: basicTheme(),
       home: MyHomePage(title: 'Sulang Home Page'),
       initialRoute: '/login',
       routes: {
         '/login': (context) => Login(),
+        '/register': (context) => Register(),
         '/explore': (context) => Explore(),
       },
+      )
     );
   }
 }
