@@ -29,7 +29,7 @@ class SulangNative extends StatelessWidget {
       supportedLocales: [
         Locale('en', 'US'),
         Locale('ja', 'JA'),
-        Locale('ko', null),
+        Locale('ko', 'KO'),
         Locale('es', 'MX'),
         Locale('zh', 'Hans'),
       ],

@@ -32,7 +32,7 @@ class _LoginState extends State<Login> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
-            height: 110,
+            height: 150,
             child: Text(
               AppLocalizations.of(context).trans('login.header'),
               style: TextStyle(
