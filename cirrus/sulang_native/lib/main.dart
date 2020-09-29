@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sulang_native/app_localizations.dart';
+import 'package:sulang_native/blocs/auth_block.dart';
 import 'package:sulang_native/containers/explore.dart';
 import 'package:sulang_native/containers/login.dart';
+import 'package:sulang_native/containers/register.dart';
 import 'package:sulang_native/theme/light.dart';
-
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   runApp(SulangNative());
@@ -13,15 +17,41 @@ class SulangNative extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider<AuthBlock>.value(value: AuthBlock())
+      ],
+      child: MaterialApp(
       title: 'Sulang',
       theme: basicTheme(),
       home: MyHomePage(title: 'Sulang Home Page'),
       initialRoute: '/login',
+      supportedLocales: [
+        Locale('en', 'US'),
+        Locale('ja', 'JA'),
+        Locale('ko', 'KO'),
+        Locale('es', 'MX'),
+        Locale('zh', 'Hans'),
+      ],
+      localizationsDelegates: [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      localeResolutionCallback: (locale, supportedLocales) {
+        for (var supportedLocale in supportedLocales) {
+          if (supportedLocale.languageCode == locale.languageCode){
+            return supportedLocale;
+          }
+        }
+        return supportedLocales.first;
+      },
       routes: {
         '/login': (context) => Login(),
+        '/register': (context) => Register(),
         '/explore': (context) => Explore(),
       },
+      )
     );
   }
 }
