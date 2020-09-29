@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_block.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
@@ -33,7 +34,7 @@ class _LoginState extends State<Login> {
           Container(
             height: 110,
             child: Text(
-              'Welcome Back,',
+              AppLocalizations.of(context).trans('login.header'),
               style: TextStyle(
                   fontFamily: 'Electrolize',
                   fontSize: 40,
@@ -41,18 +42,6 @@ class _LoginState extends State<Login> {
                   color: basicTheme().secondaryHeaderColor),
             ),
             padding: EdgeInsets.only(top: 50),
-          ),
-          Container(
-            height: 200,
-            child: Text(
-              'Sulanger',
-              style: TextStyle(
-                  fontFamily: 'Electrolize',
-                  fontSize: 40,
-                  fontWeight: FontWeight.bold,
-                  color: basicTheme().secondaryHeaderColor),
-            ),
-            padding: EdgeInsets.only(bottom: 30),
           ),
           Padding(
             padding: EdgeInsets.all(30.0),
@@ -69,7 +58,7 @@ class _LoginState extends State<Login> {
                   child: TextField(
                     decoration: InputDecoration(
                         border: InputBorder.none,
-                        hintText: "Email",
+                        hintText: AppLocalizations.of(context).trans('label.email'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
@@ -87,7 +76,7 @@ class _LoginState extends State<Login> {
                   child: TextField(
                     decoration: InputDecoration(
                         border: InputBorder.none,
-                        hintText: "Password",
+                        hintText: AppLocalizations.of(context).trans('label.password'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
@@ -112,7 +101,7 @@ class _LoginState extends State<Login> {
                       ),
                       child: Center(
                         child: Text(
-                          "Login",
+                           AppLocalizations.of(context).trans('login.title'),
                           style: TextStyle(
                             fontSize: 22,
                             color: Colors.white,
@@ -132,7 +121,7 @@ class _LoginState extends State<Login> {
                   child: Container(
                       child: Center(
                         child: Text(
-                          "New? Register here.",
+                          AppLocalizations.of(context).trans('register.already_have_account'),
                           style: TextStyle(
                             fontSize: 15,
                             color: basicTheme().secondaryHeaderColor,
