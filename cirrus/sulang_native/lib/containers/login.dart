@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_block.dart';
+import 'package:sulang_native/blocs/user_block.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -24,6 +25,7 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     final AuthBlock authBlock = Provider.of<AuthBlock>(context);
+    final UserBlock userBlock = Provider.of<UserBlock>(context);
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
@@ -56,7 +58,7 @@ class _LoginState extends State<Login> {
                         blurRadius: 20.0,
                         offset: Offset(0, 10))
                   ]),
-                  child: TextField(
+                  child: TextFormField(
                     decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: AppLocalizations.of(context).trans('label.email'),
@@ -67,6 +69,8 @@ class _LoginState extends State<Login> {
                     onChanged: (value) => {
                       authBlock.handleEmailChange(value)
                     },
+                    // TODO: Adjust validator
+                    validator: (val) => val.length < 6 ? 'Email too short.' : null,
                   ),
                 ),
                 Container(
@@ -77,7 +81,7 @@ class _LoginState extends State<Login> {
                         blurRadius: 20.0,
                         offset: Offset(0, 10))
                   ]),
-                  child: TextField(
+                  child: TextFormField(
                     decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: AppLocalizations.of(context).trans('label.password'),
@@ -88,13 +92,15 @@ class _LoginState extends State<Login> {
                      onChanged: (value) => {
                       authBlock.handlePasswordChange(value)
                     },
+                    // TODO: Adjust validator
+                    validator: (val) => val.length < 6 ? 'Password too short.' : null,
+                    obscureText: true,
                   ),
                 ),
                 SizedBox(
                   height: 30,
                 ),
                 FlatButton(
-                  // height: 50,
                   clipBehavior: Clip.antiAlias,
                   child: Container(
                       padding: EdgeInsets.all(10),
@@ -118,7 +124,12 @@ class _LoginState extends State<Login> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    authBlock.handleLogin()
+                    authBlock.handleLogin().then((result) => {
+                      if (result != null) {
+                        userBlock.handleUserAuthChange(result),
+                        Navigator.pushNamed(context, '/explore')
+                      }
+                    })
                   },
                 ),
                 FlatButton(

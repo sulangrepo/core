@@ -39,11 +39,17 @@ class AuthBlock extends ChangeNotifier {
         },
         body: map,
       );
+
       if (res.statusCode == 200) {
-        print(res.body);
         final UserAuth userData = userAuthFromJson(res.body);
         return userData;
+      } else {
+        // handle
+        // res.reasonPhrase
+        return null;
       }
-    } catch (e) {}
+    } catch (e) {
+      // ignore
+    }
   }
 }
