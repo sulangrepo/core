@@ -35,6 +35,7 @@ class _LoginState extends State<Login> {
             height: 150,
             child: Text(
               AppLocalizations.of(context).trans('login.header'),
+              textAlign: TextAlign.center,
               style: TextStyle(
                   fontFamily: 'Electrolize',
                   fontSize: 40,
@@ -63,6 +64,9 @@ class _LoginState extends State<Login> {
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
                     controller: usernameController,
+                    onChanged: (value) => {
+                      authBlock.handleEmailChange(value)
+                    },
                   ),
                 ),
                 Container(
@@ -81,6 +85,9 @@ class _LoginState extends State<Login> {
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
                     controller: passwordController,
+                     onChanged: (value) => {
+                      authBlock.handlePasswordChange(value)
+                    },
                   ),
                 ),
                 SizedBox(
@@ -111,9 +118,7 @@ class _LoginState extends State<Login> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    // print(usernameController.value.text),
-                    // print(passwordController.value.text)
-                    // Handle API call here.
+                    authBlock.handleLogin()
                   },
                 ),
                 FlatButton(
