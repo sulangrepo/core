@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_block.dart';
+import 'package:sulang_native/blocs/user_block.dart';
 import 'package:sulang_native/containers/explore.dart';
 import 'package:sulang_native/containers/login.dart';
 import 'package:sulang_native/containers/register.dart';
@@ -19,7 +20,8 @@ class SulangNative extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<AuthBlock>.value(value: AuthBlock())
+        ChangeNotifierProvider<AuthBlock>.value(value: AuthBlock()),
+        ChangeNotifierProvider<UserBlock>.value(value: UserBlock()),
       ],
       child: MaterialApp(
       title: 'Sulang',
