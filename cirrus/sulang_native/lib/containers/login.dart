@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sulang_native/app_localizations.dart';
-import 'package:sulang_native/blocs/auth_block.dart';
-import 'package:sulang_native/blocs/user_block.dart';
+import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -24,8 +24,8 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
-    final AuthBlock authBlock = Provider.of<AuthBlock>(context);
-    final UserBlock userBlock = Provider.of<UserBlock>(context);
+    final AuthBloc authBloc = Provider.of<AuthBloc>(context);
+    final UserBloc userBloc = Provider.of<UserBloc>(context);
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
@@ -67,7 +67,7 @@ class _LoginState extends State<Login> {
                             fontFamily: 'Electrolize')),
                     controller: usernameController,
                     onChanged: (value) => {
-                      authBlock.handleEmailChange(value)
+                      authBloc.handleEmailChange(value)
                     },
                     // TODO: Adjust validator
                     validator: (val) => val.length < 6 ? 'Email too short.' : null,
@@ -90,7 +90,7 @@ class _LoginState extends State<Login> {
                             fontFamily: 'Electrolize')),
                     controller: passwordController,
                      onChanged: (value) => {
-                      authBlock.handlePasswordChange(value)
+                      authBloc.handlePasswordChange(value)
                     },
                     // TODO: Adjust validator
                     validator: (val) => val.length < 6 ? 'Password too short.' : null,
@@ -124,9 +124,9 @@ class _LoginState extends State<Login> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    authBlock.handleLogin().then((result) => {
+                    authBloc.handleLogin().then((result) => {
                       if (result != null) {
-                        userBlock.handleUserAuthChange(result),
+                        userBloc.handleUserAuthChange(result),
                         Navigator.pushNamed(context, '/explore')
                       }
                     })
