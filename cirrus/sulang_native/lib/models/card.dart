@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-Card cardFromJson(String str) => Card.fromJson(json.decode(str));
+CardData cardFromJson(String str) => CardData.fromJson(json.decode(str));
 
-String cardToJson(Card data) => json.encode(data.toJson());
+String cardToJson(CardData data) => json.encode(data.toJson());
 
-class Card {
-    Card({
+class CardData {
+    CardData({
         this.id,
         this.en,
         this.es,
@@ -35,7 +35,7 @@ class Card {
     Id favorites;
     bool premium;
 
-    factory Card.fromJson(Map<String, dynamic> json) => Card(
+    factory CardData.fromJson(Map<String, dynamic> json) => CardData(
         id: Id.fromJson(json["_id"]),
         en: En.fromJson(json["en"]),
         es: En.fromJson(json["es"]),
