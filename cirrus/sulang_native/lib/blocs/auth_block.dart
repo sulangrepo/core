@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:sulang_native/models/user_auth.dart';
 
 class AuthBlock extends ChangeNotifier {
   String _email = "";
@@ -25,21 +26,24 @@ class AuthBlock extends ChangeNotifier {
 
   Future handleLogin() async {
     final String url = "http://localhost:8080/api/login";
-    
     final Map<String, dynamic> map = {};
     map['email'] = _email;
     map['password'] = _password;
-    final res = await http.post(
-      url,
-      headers: {
-        "Accept": "Application/json",
-        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+
+    try {
+      final res = await http.post(
+        url,
+        headers: {
+          "Accept": "Application/json",
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
         },
-      body: map,
+        body: map,
       );
-      print(res.body);
-      var toJson = jsonDecode(res.body);
-      // print(toJson);
-      return toJson;
+      if (res.statusCode == 200) {
+        print(res.body);
+        final UserAuth userData = userAuthFromJson(res.body);
+        return userData;
+      }
+    } catch (e) {}
   }
 }
