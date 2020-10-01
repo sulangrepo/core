@@ -34,23 +34,25 @@ class _ExploreState extends State<Explore> {
             return ListView.builder(
               itemCount: 364,
               itemBuilder: (BuildContext context, int index) {
-                final String imagePath =
-                    snapshot.data[index].image.split("/")[2];
-                print(imagePath);
+                final String imagePath = snapshot.data[index].image.split("/")[2];
                 final String assetName = 'images/$imagePath';
                 final Widget svg = SvgPicture.asset(
                   assetName,
-                  semanticsLabel: 'Acme Logo',
+                  semanticsLabel: imagePath,
                 );
                 return ListTile(
+                    onTap: () => {
+                      Navigator.pushNamed(context, "/explore/${snapshot.data[index].id}")
+                    },
+                    
                     title: Text(snapshot.data[index].en.word),
                     subtitle: Text(snapshot.data[index].zhT.word),
                     leading: ConstrainedBox(
                       constraints: BoxConstraints(
-                        minWidth: 44,
-                        minHeight: 44,
-                        maxWidth: 44,
-                        maxHeight: 44,
+                        minWidth: 35,
+                        minHeight: 35,
+                        maxWidth: 35,
+                        maxHeight: 35,
                       ),
                       child: svg,
                     ));
