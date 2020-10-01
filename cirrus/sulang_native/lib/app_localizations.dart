@@ -17,7 +17,6 @@ class AppLocalizations {
   Map<String,String> _localizedStrings;
 
   Future<bool> load() async {
-    print(locale.languageCode);
     String jsonString = await rootBundle.loadString('i18n/${locale.languageCode}.json');
     Map<String, dynamic> jsonMap = json.decode(jsonString);
 
