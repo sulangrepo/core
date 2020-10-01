@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sulang_native/blocs/auth_block.dart';
+import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -22,7 +22,7 @@ class _Register extends State<Register> {
 
   @override
   Widget build(BuildContext context) {
-    final AuthBlock authBlock = Provider.of<AuthBlock>(context);
+    final AuthBloc authBloc = Provider.of<AuthBloc>(context);
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
