@@ -6,8 +6,10 @@ import 'package:sulang_native/models/user_auth.dart';
 class AuthBloc extends ChangeNotifier {
   String _email = "";
   String _password = "";
+  String _cookie = "";
 
   String get email => _email;
+  String get cookie => _cookie;
 
   set email(String value) {
     _email = value;
@@ -21,6 +23,19 @@ class AuthBloc extends ChangeNotifier {
 
   handlePasswordChange(String value) {
     _password = value;
+    notifyListeners();
+  }
+
+    set cookie(String value) {
+    _cookie = value;
+    notifyListeners();
+  }
+
+  void updateCookie(http.Response response) {
+    String rawCookie = response.headers['set-cookie'].split(";")[0];
+    if (rawCookie != null) {
+      _cookie = rawCookie;
+    }
     notifyListeners();
   }
 
@@ -41,6 +56,7 @@ class AuthBloc extends ChangeNotifier {
       );
 
       if (res.statusCode == 200) {
+        updateCookie(res);
         final UserAuth userData = userAuthFromJson(res.body);
         return userData;
       } else {

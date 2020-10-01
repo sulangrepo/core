@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'dart:ffi';
+
 CardData cardFromJson(String str) => CardData.fromJson(json.decode(str));
 
 String cardToJson(CardData data) => json.encode(data.toJson());
@@ -21,7 +23,7 @@ class CardData {
         this.premium,
     });
 
-    Id id;
+    Int64 id;
     En en;
     En es;
     En ko;
@@ -32,11 +34,11 @@ class CardData {
     String category;
     String classification;
     String image;
-    Id favorites;
+    Int64 favorites;
     bool premium;
 
     factory CardData.fromJson(Map<String, dynamic> json) => CardData(
-        id: Id.fromJson(json["_id"]),
+        id: json["id"],
         en: En.fromJson(json["en"]),
         es: En.fromJson(json["es"]),
         ko: En.fromJson(json["ko"]),
@@ -47,12 +49,12 @@ class CardData {
         category: json["category"],
         classification: json["classification"],
         image: json["image"],
-        favorites: Id.fromJson(json["favorites"]),
+        favorites: json["favorites"],
         premium: json["premium"],
     );
 
     Map<String, dynamic> toJson() => {
-        "_id": id.toJson(),
+        "id": id,
         "en": en.toJson(),
         "es": es.toJson(),
         "ko": ko.toJson(),
@@ -63,7 +65,7 @@ class CardData {
         "category": category,
         "classification": classification,
         "image": image,
-        "favorites": favorites.toJson(),
+        "favorites": favorites,
         "premium": premium,
     };
 }
@@ -82,32 +84,16 @@ class En {
     String rom;
 
     factory En.fromJson(Map<String, dynamic> json) => En(
-        word: json["word"],
-        alt: json["alt"],
-        definition: json["definition"],
+        word: json["word"] == null ? null : json["word"],
+        alt: json["alt"] == null ? null : json["alt"],
+        definition: json["definition"] == null ? null : json["definition"],
         rom: json["rom"] == null ? null : json["rom"],
     );
 
     Map<String, dynamic> toJson() => {
-        "word": word,
-        "alt": alt,
-        "definition": definition,
+        "word": word == null ? null : word,
+        "alt": alt == null ? null : alt,
+        "definition": definition == null ? null : definition,
         "rom": rom == null ? null : rom,
-    };
-}
-
-class Id {
-    Id({
-        this.numberLong,
-    });
-
-    String numberLong;
-
-    factory Id.fromJson(Map<String, dynamic> json) => Id(
-        numberLong: json["\u0024numberLong"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "\u0024numberLong": numberLong,
     };
 }

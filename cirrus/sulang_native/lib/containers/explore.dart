@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:provider/provider.dart';
+import 'package:sulang_native/api/card_api.dart';
+import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/card_data_bloc.dart';
+import 'package:sulang_native/blocs/user_bloc.dart';
 
 class Explore extends StatefulWidget {
   @override
@@ -8,8 +14,55 @@ class Explore extends StatefulWidget {
 class _ExploreState extends State<Explore> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      
-    );
+    final UserBloc userBloc = Provider.of<UserBloc>(context);
+    final AuthBloc authBloc = Provider.of<AuthBloc>(context);
+    final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
+
+    if (cardDataBloc.cardData == null) {
+      return Scaffold(
+          body: FutureBuilder(
+        future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
+        builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            if (snapshot.data == null) {
+              return Container(
+                child: Center(
+                  child: CircularProgressIndicator(),
+                ),
+              );
+            }
+            return ListView.builder(
+              itemCount: 364,
+              itemBuilder: (BuildContext context, int index) {
+                final String imagePath =
+                    snapshot.data[index].image.split("/")[2];
+                print(imagePath);
+                final String assetName = 'images/$imagePath';
+                final Widget svg = SvgPicture.asset(
+                  assetName,
+                  semanticsLabel: 'Acme Logo',
+                );
+                return ListTile(
+                    title: Text(snapshot.data[index].en.word),
+                    subtitle: Text(snapshot.data[index].zhT.word),
+                    leading: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 44,
+                        maxWidth: 44,
+                        maxHeight: 44,
+                      ),
+                      child: svg,
+                    ));
+              },
+            );
+          } else {
+            return CircularProgressIndicator();
+          }
+        },
+      ));
+    } else {
+      return Container();
+    }
   }
 }
