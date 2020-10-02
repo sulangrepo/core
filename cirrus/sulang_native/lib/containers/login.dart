@@ -127,7 +127,7 @@ class _LoginState extends State<Login> {
                     authBloc.handleLogin().then((result) => {
                       if (result != null) {
                         userBloc.handleUserAuthChange(result),
-                        Navigator.pushNamed(context, '/explore')
+                        Navigator.pushNamed(context, '/home')
                       }
                     })
                   },
