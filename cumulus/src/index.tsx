@@ -10,6 +10,7 @@ import App from './App';
 import registerServiceWorker from './registerServiceWorker';
 import { ContextProvider } from './context/Context';
 import TranslationProvider from './components/TranslationProvider/TranslationProvider';
+import { TourComponent } from './components';
 
 require('dotenv').config();
 
@@ -33,6 +34,7 @@ ReactDOM.render(
             <TranslationProvider>
                 <Elements stripe={stripePromise}>
                     <App />
+                    <TourComponent />
                 </Elements>
             </TranslationProvider>
         </ContextProvider>

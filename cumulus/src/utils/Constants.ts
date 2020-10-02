@@ -1,3 +1,4 @@
+import { TFunction } from 'i18next';
 /* eslint-disable no-useless-escape */
 import { Language } from '../entities/API';
 import { getLanguageByCode } from './Utils';
@@ -277,3 +278,182 @@ export const DEFAULT_LANGUAGE = ((): Language => {
 
     return result;
 })();
+
+export const ExploreTour = (trans: TFunction): Array<any> => {
+    return (
+        [
+            {
+                selector: '.company-logo',
+                content : `🎉 ${trans('welcome_tutorial.explore.content_1')} 🌐`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.tutorial-card',
+                content : `${trans('welcome_tutorial.explore.content_2')} ✨`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.favorited-icon',
+                content : `${trans('welcome_tutorial.explore.content_3')} 😍`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.audio-button-male',
+                content : `${trans('welcome_tutorial.explore.content_4')} 🎧`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.select-category-filter',
+                content : `${trans('welcome_tutorial.explore.content_5')} 💯`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.header-profile-image',
+                content : `${trans('welcome_tutorial.explore.content_6')} 😉`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.lang-label',
+                content : `${trans('welcome_tutorial.explore.content_7')} 🈂️`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+        ]
+    );
+};
+
+export const PracticeTour = (trans: TFunction): Array<any> => {
+    return (
+        [
+            {
+                selector: '.playlist-holder',
+                content : `🎉 ${trans('welcome_tutorial.practice.content_1')}`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+        ]
+    );
+};
+
+export const PlaylistTour = (trans: TFunction): Array<any> => {
+    return (
+        [
+            {
+                selector: '.playlist-name-input',
+                content : `${trans('welcome_tutorial.playlist.content_2')} 🖌`,
+                observe : '.playlist-name-input',
+                action  : (node) => {
+                    // by using this, focus trap is temporary disabled
+                    node.focus();
+                },
+                stepInteraction: true,
+                style          : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.word-list-tutorial',
+                content : `${trans('welcome_tutorial.playlist.content_3')} 📖`,
+                action  : (node) => {
+                    // by using this, focus trap is temporary disabled
+                    node.focus();
+                },
+                stepInteraction: true,
+                style          : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.create-button-active',
+                content : `${trans('welcome_tutorial.playlist.content_4')} ✅`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+        ]
+    );
+};
+
+export const GamesTour = (trans: TFunction): Array<any> => {
+    return (
+        [
+            {
+                selector: '.select-game-title',
+                content : `${trans('welcome_tutorial.games.content_1')} 👾`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.game-title-fc',
+                content : `${trans('welcome_tutorial.games.content_2')} 🔃`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.game-title-mc',
+                content : `${trans('welcome_tutorial.games.content_3')} 📚`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.game-title-wf',
+                content : `${trans('welcome_tutorial.games.content_4')} 💎`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+        ]
+    );
+};
+
+export const ProfileTour = (trans: TFunction): Array<any> => {
+    return (
+        [
+            {
+                selector: '.user-data-form-wrapper',
+                content : `${trans('welcome_tutorial.profile.content_1')} 👤`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.overlay',
+                content : `${trans('welcome_tutorial.profile.content_2')} 🕶`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.upload-image-button',
+                content : `${trans('welcome_tutorial.profile.content_3')} 🌥`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+            {
+                selector: '.save-new-image-button',
+                content : `${trans('welcome_tutorial.profile.content_4')} 🥂`,
+                style   : {
+                    backgroundColor: '#f5f0e2',
+                },
+            },
+        ]
+    );
+};
