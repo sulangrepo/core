@@ -1,0 +1,37 @@
+@import 'variables.scss';
+
+.sulang-tour {
+    font-family: $base-font;
+    span {
+        background-color: $salmon;
+    }
+    button {
+        outline: none;
+    }
+}
+
+.start-tour-button {
+    background-color: inherit;
+    border: none;
+    outline: none;
+}
+
+.tutorial-next-button {
+    outline: none;
+    background-color: $salmon;
+    border: none;
+    border-radius: 5px;
+    width: auto;
+    margin: 0 auto; // auto left/right margins
+    display: block;
+    cursor: pointer;
+}
+
+.reactour__dot,
+.cdOtsY {
+    color: red;
+}
+
+.reactour__dot--is-active {
+    background-color: red;
+}

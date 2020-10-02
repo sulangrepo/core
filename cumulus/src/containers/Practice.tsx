@@ -10,6 +10,7 @@ import { context, Context } from '../context/Context';
 import playlistsAPI from '../controllers/playlistsAPI';
 import { WordPlaylist } from '../entities/API';
 import { capitalizeFirst, parseError } from '../utils/Utils';
+import { PracticeTour } from '../utils/Constants';
 
 const modalStyle = makeStyles((theme) => {
     return {
@@ -72,7 +73,14 @@ const Practice: React.FC = () => {
         if (appContext.state.userInfo && !appContext.state.userPlaylists) {
             appContext.actions.fetchUserPlaylists(appContext.state.userInfo.id);
         }
+
     }, [appContext.actions, history.location.pathname, appContext.state.userInfo, appContext.state.userPlaylists]);
+
+    useEffect(() => {
+        if (appContext.state.userInfo) {
+            appContext.actions.setCurrentTourSteps(PracticeTour(trans));
+        }
+    }, []);
 
     const PlaylistMenu = (
         <Menu className="profile-panel">

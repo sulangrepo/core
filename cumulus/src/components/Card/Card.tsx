@@ -24,6 +24,7 @@ const audioMale = require('../../images/audio_male.png');
 const audioFemale = require('../../images/audio_female.png');
 
 interface CardProps extends React.Props<any> {
+  key: string;
   cardData: CardStructure;
   wordAction: WordAction | null;
   wordActionSet: Array<WordAction>|undefined;

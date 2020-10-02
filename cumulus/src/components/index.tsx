@@ -8,3 +8,4 @@ export { default as Flashcard } from './Games/Flashcard';
 export { default as MultipleChoice } from './Games/MultipleChoice';
 export { default as MatchFlip } from './Games/MatchFlip';
 export { default as BreadCrumbsBar } from './BreadcrumbBar/BreadcrumbBar';
+export { default as TourComponent } from './Tour/Tour';

@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import ReactGA from 'react-ga';
 import { withRouter, RouteComponentProps } from 'react-router-dom';
 import { isNull } from 'util';
+import { useTranslation } from 'react-i18next';
 import wordsAPI from '../controllers/wordsAPI';
 import {
     CardStructure, Language, UserData, WordPlaylist, WordAction,
 } from '../entities/API';
 import {
     DEFAULT_LANGUAGE,
+    ExploreTour,
     LANGUAGE_SET,
 } from '../utils/Constants';
 import usersAPI from '../controllers/usersAPI';
@@ -43,6 +45,9 @@ interface ContextAction {
   setCurrentlyStudyingLanguage: (langauge: string)=> void;
   setWordActionSet: (set: Array<WordAction>)=> void;
   shuffleCards: ()=> void;
+  setTourOpenStatus: (open: boolean)=> void;
+  closeTour: ()=> void;
+  setCurrentTourSteps: (tourSteps: Array<any>)=> void;
 }
 
 interface ContextProviderStateBase {
@@ -68,6 +73,8 @@ interface ContextProviderStateBase {
   callerResource: string;
   manualProfileImage: string;
   darkModeOn: boolean;
+  isTourOpen: boolean|undefined;
+  currentTourSteps: Array<any>;
 }
 export interface Context {
   state: ContextProviderStateBase;
@@ -99,6 +106,9 @@ export const ContextProvider = withRouter(
         const [feedbackOpen, setFeedbackOpen] = useState<boolean>(false);
         const [errorExists, setErrorExists] = useState<boolean>(false);
         const [callerResource, setCallerResource] = useState<string>('');
+        const [isTourOpen, setIsTourOpen] = useState<boolean>(false);
+        const { t: trans } = useTranslation(currentLanguage.code);
+        const [currentTourSteps, setCurrentTourSteps] = useState(ExploreTour(trans));
 
         const fetchAllWords = async () => {
             try {
@@ -223,6 +233,8 @@ export const ContextProvider = withRouter(
             currentlyStudyingLanguage,
             userPlaylists,
             wordActionSet,
+            isTourOpen,
+            currentTourSteps,
         };
 
         const filterCards = async (
@@ -263,6 +275,28 @@ export const ContextProvider = withRouter(
             setselectedCard(cardData[id]);
         };
 
+        const closeTour = async () => {
+            if (userInfo) {
+                try {
+                    const updateResponse = await usersAPI.updateUser({
+                        id          : userInfo.id,
+                        tourComplete: true,
+                    });
+                    if (updateResponse.status === 204) {
+                        // do nothing
+                    }
+                } catch (error) {
+                    // do nothing
+                }
+            }
+            setIsTourOpen(false);
+            // perform API call
+        };
+
+        const setTourOpenStatus = (open: boolean) => {
+            setIsTourOpen(open);
+        };
+
         return (
             <context.Provider
                 value={{
@@ -294,6 +328,9 @@ export const ContextProvider = withRouter(
                         setCurrentlyStudyingLanguage,
                         attemptCachedPreferencesFetch,
                         shuffleCards,
+                        closeTour,
+                        setTourOpenStatus,
+                        setCurrentTourSteps,
                     },
                 }}
             >
