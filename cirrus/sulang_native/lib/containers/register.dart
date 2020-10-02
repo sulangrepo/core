@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -9,20 +10,24 @@ class Register extends StatefulWidget {
 }
 
 class _Register extends State<Register> {
-  final usernameController = TextEditingController();
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   @override
   void dispose() {
     // Clean up the controller when the widget is disposed.
-    usernameController.dispose();
+    nameController.dispose();
+    emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
+    final UserBloc userBloc = Provider.of<UserBloc>(context);
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
@@ -61,7 +66,7 @@ class _Register extends State<Register> {
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
-                    controller: usernameController,
+                    controller: nameController,
                   ),
                 ),
                 Container(
@@ -79,7 +84,7 @@ class _Register extends State<Register> {
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
-                    controller: usernameController,
+                    controller: emailController,
                   ),
                 ),
                 Container(
@@ -118,7 +123,7 @@ class _Register extends State<Register> {
                       ),
                       child: Center(
                         child: Text(
-                          "Login",
+                          "Register",
                           style: TextStyle(
                             fontSize: 22,
                             color: Colors.white,
@@ -127,10 +132,13 @@ class _Register extends State<Register> {
                         ),
                       )),
                   autofocus: true,
-                  onPressed: () => {
-                    // print(usernameController.value.text),
-                    // print(passwordController.value.text)
-                    // Handle API call here.
+                 onPressed: () => {
+                    authBloc.registerUser(nameController.value, emailController.value, passwordController.value).then((result) => {
+                      if (result != null) {
+                        userBloc.handleUserAuthChange(result),
+                        Navigator.pushNamed(context, '/home')
+                      }
+                    })
                   },
                 ),
                 FlatButton(
@@ -148,7 +156,7 @@ class _Register extends State<Register> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    Navigator.pushNamed(context, '/login')
+                    Navigator.pushNamed(context, '/home')
                   },
                 )
               ],

@@ -26,7 +26,7 @@ class AuthBloc extends ChangeNotifier {
     notifyListeners();
   }
 
-    set cookie(String value) {
+  set cookie(String value) {
     _cookie = value;
     notifyListeners();
   }
@@ -56,6 +56,37 @@ class AuthBloc extends ChangeNotifier {
       );
 
       if (res.statusCode == 200) {
+        updateCookie(res);
+        final UserAuth userData = userAuthFromJson(res.body);
+        return userData;
+      } else {
+        // handle
+        // res.reasonPhrase
+        return null;
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  Future registerUser(TextEditingValue name, email, password) async {
+    final String url = "http://localhost:8080/api/users";
+    final Map<String, dynamic> map = {};
+    map['name'] = name.text;
+    map['email'] = email.text;
+    map['password'] = password.text;
+
+    try {
+      final res = await http.post(
+        url,
+        headers: {
+          "Accept": "Application/json",
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        body: map,
+      );
+
+      if (res.statusCode == 201) {
         updateCookie(res);
         final UserAuth userData = userAuthFromJson(res.body);
         return userData;

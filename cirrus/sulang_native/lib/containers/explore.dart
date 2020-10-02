@@ -32,44 +32,48 @@ class _ExploreState extends State<Explore> {
                   ),
                 );
               }
-              return ListView.builder(
-                itemCount: 364,
-                itemBuilder: (BuildContext context, int index) {
-                  final String imagePath =
-                      snapshot.data[index].image.split("/")[2];
-                  final String assetName = 'images/$imagePath';
-                  final Widget svg = SvgPicture.asset(
-                    assetName,
-                    semanticsLabel: imagePath,
-                  );
-                  return ListTile(
-                      onTap: () => {
-                            Navigator.pushNamed(
-                                context, "/explore/${snapshot.data[index].id}")
-                          },
-                      title: Text(
-                        snapshot.data[index].en.word,
-                        style: TextStyle(
-                          fontFamily: 'Electrolize',
+              if (!userBloc.userAuth.user.nativeUpdated) {
+                return Container();
+              } else {
+                return ListView.builder(
+                  itemCount: 364,
+                  itemBuilder: (BuildContext context, int index) {
+                    final String imagePath =
+                        snapshot.data[index].image.split("/")[2];
+                    final String assetName = 'images/$imagePath';
+                    final Widget svg = SvgPicture.asset(
+                      assetName,
+                      semanticsLabel: imagePath,
+                    );
+                    return ListTile(
+                        onTap: () => {
+                              Navigator.pushNamed(context,
+                                  "/explore/${snapshot.data[index].id}")
+                            },
+                        title: Text(
+                          snapshot.data[index].en.word,
+                          style: TextStyle(
+                            fontFamily: 'Electrolize',
+                          ),
                         ),
-                      ),
-                      subtitle: Text(
-                        snapshot.data[index].zhT.word,
-                        style: TextStyle(
-                          fontFamily: 'Electrolize',
+                        subtitle: Text(
+                          snapshot.data[index].zhT.word,
+                          style: TextStyle(
+                            fontFamily: 'Electrolize',
+                          ),
                         ),
-                      ),
-                      leading: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minWidth: 35,
-                          minHeight: 35,
-                          maxWidth: 35,
-                          maxHeight: 35,
-                        ),
-                        child: svg,
-                      ));
-                },
-              );
+                        leading: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: 35,
+                            minHeight: 35,
+                            maxWidth: 35,
+                            maxHeight: 35,
+                          ),
+                          child: svg,
+                        ));
+                  },
+                );
+              }
             } else {
               return CircularProgressIndicator();
             }
