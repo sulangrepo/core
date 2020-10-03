@@ -1,8 +1,15 @@
+import 'dart:convert';
+import 'dart:typed_data';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:sulang_native/api/profile_api.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/bottom_navigation_bar.dart';
+import 'package:sulang_native/components/image_uploader.dart';
+import 'package:image/image.dart' as imageUtils;
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -12,24 +19,248 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-  // final usernameController = TextEditingController();
-  // final passwordController = TextEditingController();
+    PickedFile _imageFile;
 
-  // @override
-  // void dispose() {
-  //   // Clean up the controller when the widget is disposed.
-  //   usernameController.dispose();
-  //   passwordController.dispose();
-  //   super.dispose();
-  // }
+    Future<void> _pickImage(ImageSource source, String xsrf, cookie, int userId) async {
+    PickedFile selected = await ImagePicker().getImage(source: source);
+
+    uploadProfileImage(xsrf, cookie, selected, userId);
+    setState(() {
+      _imageFile = selected;
+    });
+    
+  }
 
   @override
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
 
+    Widget _buildBox(
+        {int points, Color color, Color textColor = Colors.white}) {
+      return Expanded(
+        flex: points,
+        child: Container(
+          constraints: BoxConstraints.expand(),
+          color: color,
+          child: Center(
+            child: Text(
+              '$points',
+              style: TextStyle(fontSize: 32.0, color: textColor),
+            ),
+          ),
+        ),
+      );
+    }
+
+    Size _goldenRatio(BoxConstraints constraints) {
+      double ratio = 13.0 / 8.0;
+      if (constraints.maxHeight / constraints.maxWidth > ratio) {
+        double height = constraints.maxWidth * ratio;
+        return Size(constraints.maxWidth, height);
+      } else {
+        double width = constraints.maxHeight / ratio;
+        return Size(width, constraints.maxHeight);
+      }
+    }
+
+    Widget _centeredLayout({Widget child}) {
+      return LayoutBuilder(builder: (content, constraints) {
+        Size size = _goldenRatio(constraints);
+        return Center(
+          child: Container(
+            constraints: BoxConstraints(
+              maxWidth: size.width,
+              maxHeight: size.height,
+            ),
+            child: child,
+          ),
+        );
+      });
+    }
+
     return Scaffold(
-      body: Row(),
-    );
+        body: FutureBuilder(
+      future: retrieveProfileImage(
+          userBloc.userAuth.xsrf, authBloc.cookie, userBloc.userAuth.user.id),
+      builder: (BuildContext context, AsyncSnapshot snapshot) {
+        if (snapshot.hasData) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Container(
+                  padding: EdgeInsets.only(left: 10, top: 20),
+                  constraints: BoxConstraints.expand(),
+                  color: basicTheme().backgroundColor,
+                  child: Column(children: [
+                    Text(
+                      'Profile',
+                      style: TextStyle(
+                          fontSize: 25.0,
+                          color: basicTheme().secondaryHeaderColor,
+                          fontFamily: 'Electrolize'),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                         GestureDetector(
+                onTap: () {
+                  _pickImage(
+                    ImageSource.gallery, 
+                    userBloc.userAuth.xsrf, 
+                    authBloc.cookie, 
+                    userBloc.userAuth.user.id);
+                },
+                child:
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundColor: Colors.white,
+                          child: ClipOval(
+                            child: SizedBox(
+                              width: 90,
+                              height: 90,
+                              child: _imageFile != null &&  _imageFile.path != null ?
+                               Image.file(File(_imageFile.path),
+                                fit: BoxFit.fill) :
+                              Image.memory(snapshot.data, fit: BoxFit.fill,)
+                            ),
+                          ),
+                        ),
+                         ),
+                        Column(
+                          children: [
+                            Text(
+                              userBloc.userAuth.user.email,
+                              style: TextStyle(fontFamily: 'Electrolize'),
+                            ),
+                            Text(userBloc.userAuth.user.username != null
+                                ? userBloc.userAuth.user.username
+                                : ''),
+                            Text(userBloc.userAuth.user.learning[0] != null
+                                ? userBloc.userAuth.user.learning[0]
+                                : ''),
+                          ],
+                        )
+                      ],
+                    ),
+                  ]),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: Column(
+                  children: [
+                    _buildBox(points: 5, color: Colors.indigo),
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: Column(
+                                    children: [
+                                      _buildBox(points: 1, color: Colors.green),
+                                      _buildBox(points: 1, color: Colors.blue),
+                                    ],
+                                  ),
+                                ),
+                                _buildBox(points: 2, color: Colors.brown),
+                              ],
+                            ),
+                          ),
+                          _buildBox(points: 3, color: Colors.purple),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        } else {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Container(
+                  padding: EdgeInsets.only(left: 10, top: 20),
+                  constraints: BoxConstraints.expand(),
+                  color: basicTheme().backgroundColor,
+                  child: Column(children: [
+                    Text(
+                      'Profile',
+                      style: TextStyle(
+                          fontSize: 25.0,
+                          color: basicTheme().secondaryHeaderColor,
+                          fontFamily: 'Electrolize'),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        _centeredLayout(child: ImageCapture(snapshot.data)),
+                        Column(
+                          children: [
+                            Text(
+                              userBloc.userAuth.user.email,
+                              style: TextStyle(fontFamily: 'Electrolize'),
+                            ),
+                            Text(userBloc.userAuth.user.username != null
+                                ? userBloc.userAuth.user.username
+                                : ''),
+                            Text(userBloc.userAuth.user.learning[0] != null
+                                ? userBloc.userAuth.user.learning[0]
+                                : ''),
+                          ],
+                        )
+                      ],
+                    ),
+                  ]),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: Column(
+                  children: [
+                    _buildBox(points: 5, color: Colors.indigo),
+                    Expanded(
+                      flex: 3,
+                      child: Column(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  flex: 1,
+                                  child: Column(
+                                    children: [
+                                      _buildBox(points: 1, color: Colors.green),
+                                      _buildBox(points: 1, color: Colors.blue),
+                                    ],
+                                  ),
+                                ),
+                                _buildBox(points: 2, color: Colors.brown),
+                              ],
+                            ),
+                          ),
+                          _buildBox(points: 3, color: Colors.purple),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }
+      },
+    ));
   }
 }

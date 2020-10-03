@@ -51,7 +51,7 @@ class _LoginState extends State<Login> {
             child: Column(
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.all(5),
+                  padding: EdgeInsets.all(10),
                   decoration: BoxDecoration(color: Colors.white, boxShadow: [
                     BoxShadow(
                         color: Color.fromRGBO(143, 148, 251, 0.2),
@@ -60,6 +60,7 @@ class _LoginState extends State<Login> {
                   ]),
                   child: TextFormField(
                     decoration: InputDecoration(
+                      contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
                         hintText: AppLocalizations.of(context).trans('label.email'),
                         hintStyle: TextStyle(
@@ -83,6 +84,7 @@ class _LoginState extends State<Login> {
                   ]),
                   child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
                         hintText: AppLocalizations.of(context).trans('label.password'),
                         hintStyle: TextStyle(

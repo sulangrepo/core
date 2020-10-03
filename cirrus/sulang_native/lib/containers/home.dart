@@ -20,9 +20,6 @@ class Home extends StatelessWidget {
       Profile(),
     ];
     return Scaffold(
-    //  appBar: AppBar(
-    //    title: Text('My Flutter App'),
-    //  ),
     body: _children[navBloc.navIndex], // new
      bottomNavigationBar: BottomNavBar(),
    );
