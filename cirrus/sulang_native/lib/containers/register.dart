@@ -156,7 +156,7 @@ class _Register extends State<Register> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    Navigator.pushNamed(context, '/home')
+                    Navigator.pushNamed(context, '/login')
                   },
                 )
               ],

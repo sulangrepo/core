@@ -42,8 +42,8 @@ class AuthBloc extends ChangeNotifier {
   Future handleLogin() async {
     final String url = "http://localhost:8080/api/login";
     final Map<String, dynamic> map = {};
-    map['email'] = _email;
-    map['password'] = _password;
+    map['email'] = "mwong17@cmc.edu";
+    map['password'] = "Password1234!!!";
 
     try {
       final res = await http.post(

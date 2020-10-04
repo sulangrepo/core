@@ -60,18 +60,22 @@ class _LoginState extends State<Login> {
                   ]),
                   child: TextFormField(
                     decoration: InputDecoration(
-                      contentPadding: EdgeInsets.only(left: 10),
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
-                        hintText: AppLocalizations.of(context).trans('label.email'),
+                        hintText:
+                            AppLocalizations.of(context).trans('label.email'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: 'Electrolize',
+                    ),
                     controller: usernameController,
-                    onChanged: (value) => {
-                      authBloc.handleEmailChange(value)
-                    },
+                    onChanged: (value) => {authBloc.handleEmailChange(value)},
                     // TODO: Adjust validator
-                    validator: (val) => val.length < 6 ? 'Email too short.' : null,
+                    validator: (val) =>
+                        val.length < 6 ? 'Email too short.' : null,
                   ),
                 ),
                 Container(
@@ -86,16 +90,21 @@ class _LoginState extends State<Login> {
                     decoration: InputDecoration(
                         contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
-                        hintText: AppLocalizations.of(context).trans('label.password'),
+                        hintText: AppLocalizations.of(context)
+                            .trans('label.password'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: 'Electrolize',
+                    ),
                     controller: passwordController,
-                     onChanged: (value) => {
-                      authBloc.handlePasswordChange(value)
-                    },
+                    onChanged: (value) =>
+                        {authBloc.handlePasswordChange(value)},
                     // TODO: Adjust validator
-                    validator: (val) => val.length < 6 ? 'Password too short.' : null,
+                    validator: (val) =>
+                        val.length < 6 ? 'Password too short.' : null,
                     obscureText: true,
                   ),
                 ),
@@ -116,7 +125,7 @@ class _LoginState extends State<Login> {
                       ),
                       child: Center(
                         child: Text(
-                           AppLocalizations.of(context).trans('login.title'),
+                          AppLocalizations.of(context).trans('login.title'),
                           style: TextStyle(
                             fontSize: 22,
                             color: Colors.white,
@@ -127,30 +136,30 @@ class _LoginState extends State<Login> {
                   autofocus: true,
                   onPressed: () => {
                     authBloc.handleLogin().then((result) => {
-                      if (result != null) {
-                        userBloc.handleUserAuthChange(result),
-                        Navigator.pushNamed(context, '/home')
-                      }
-                    })
+                          if (result != null)
+                            {
+                              userBloc.handleUserAuthChange(result),
+                              Navigator.pushNamed(context, '/home')
+                            }
+                        })
                   },
                 ),
                 FlatButton(
                   clipBehavior: Clip.antiAlias,
                   child: Container(
                       child: Center(
-                        child: Text(
-                          AppLocalizations.of(context).trans('register.already_have_account'),
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: basicTheme().secondaryHeaderColor,
-                            fontFamily: 'Electrolize',
-                          ),
-                        ),
-                      )),
+                    child: Text(
+                      AppLocalizations.of(context)
+                          .trans('register.already_have_account'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: basicTheme().secondaryHeaderColor,
+                        fontFamily: 'Electrolize',
+                      ),
+                    ),
+                  )),
                   autofocus: true,
-                  onPressed: () => {
-                    Navigator.pushNamed(context, '/register')
-                  },
+                  onPressed: () => {Navigator.pushNamed(context, '/register')},
                 )
               ],
             ),
