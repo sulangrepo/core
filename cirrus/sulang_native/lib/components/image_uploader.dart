@@ -50,6 +50,9 @@ class _ImageCaptureState extends State<ImageCapture> {
     return Column(
         children: [
           Row(
+             mainAxisSize: MainAxisSize.max, 
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               GestureDetector(
                 onTap: () {
@@ -64,8 +67,8 @@ class _ImageCaptureState extends State<ImageCapture> {
                     backgroundColor: Colors.white,
                     child: ClipOval(
                       child: SizedBox(
-                        width: 90,
-                        height: 90,
+                        width: 70,
+                        height: 70,
                         child: (_imageFile != null && _imageFile.path != null
                             ? Image.file(File(_imageFile.path),
                                 fit: BoxFit.fill)

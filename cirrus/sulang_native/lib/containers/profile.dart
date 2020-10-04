@@ -19,16 +19,16 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-    PickedFile _imageFile;
+  PickedFile _imageFile;
 
-    Future<void> _pickImage(ImageSource source, String xsrf, cookie, int userId) async {
+  Future<void> _pickImage(
+      ImageSource source, String xsrf, cookie, int userId) async {
     PickedFile selected = await ImagePicker().getImage(source: source);
 
     uploadProfileImage(xsrf, cookie, selected, userId);
     setState(() {
       _imageFile = selected;
     });
-    
   }
 
   @override
@@ -89,62 +89,104 @@ class _ProfileState extends State<Profile> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                flex: 4,
+                flex: 3,
                 child: Container(
-                  padding: EdgeInsets.only(left: 10, top: 20),
+                  padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
                   color: basicTheme().backgroundColor,
-                  child: Column(children: [
-                    Text(
+                  child: Column(
+                    children: [
+                      Row(
+                           mainAxisSize: MainAxisSize.max, 
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                        Text(
                       'Profile',
                       style: TextStyle(
                           fontSize: 25.0,
                           color: basicTheme().secondaryHeaderColor,
                           fontFamily: 'Electrolize'),
                     ),
+                      ],),
                     Row(
+                      mainAxisSize: MainAxisSize.max, 
+                      mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                         GestureDetector(
-                onTap: () {
-                  _pickImage(
-                    ImageSource.gallery, 
-                    userBloc.userAuth.xsrf, 
-                    authBloc.cookie, 
-                    userBloc.userAuth.user.id);
-                },
-                child:
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundColor: Colors.white,
-                          child: ClipOval(
-                            child: SizedBox(
-                              width: 90,
-                              height: 90,
-                              child: _imageFile != null &&  _imageFile.path != null ?
-                               Image.file(File(_imageFile.path),
-                                fit: BoxFit.fill) :
-                              Image.memory(snapshot.data, fit: BoxFit.fill,)
+                        GestureDetector(
+                          onTap: () {
+                            _pickImage(
+                                ImageSource.gallery,
+                                userBloc.userAuth.xsrf,
+                                authBloc.cookie,
+                                userBloc.userAuth.user.id);
+                          },
+                          child: CircleAvatar(
+                            radius: 40,
+                            backgroundColor: Colors.white,
+                            child: ClipOval(
+                              child: SizedBox(
+                                  width: 70,
+                                  height: 70,
+                                  child: _imageFile != null &&
+                                          _imageFile.path != null
+                                      ? Image.file(File(_imageFile.path),
+                                          fit: BoxFit.fill)
+                                      : Image.memory(
+                                          snapshot.data,
+                                          fit: BoxFit.fill,
+                                        )),
                             ),
                           ),
                         ),
-                         ),
-                        Column(
-                          children: [
-                            Text(
-                              userBloc.userAuth.user.email,
-                              style: TextStyle(fontFamily: 'Electrolize'),
-                            ),
-                            Text(userBloc.userAuth.user.username != null
-                                ? userBloc.userAuth.user.username
-                                : ''),
-                            Text(userBloc.userAuth.user.learning[0] != null
-                                ? userBloc.userAuth.user.learning[0]
-                                : ''),
-                          ],
-                        )
                       ],
                     ),
+                    Container(
+                      padding: EdgeInsets.only(top: 15),
+                      child: 
+                              Row(
+                      mainAxisSize: MainAxisSize.max, 
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                              userBloc.userAuth.user.username != "" ?
+                              userBloc.userAuth.user.username : "Username not created",
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Electrolize'
+                                ),
+                            ),
+                            Text(
+                              userBloc.userAuth.user.email,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Electrolize'
+                                ),
+                            ),
+                            Text(
+                              userBloc.userAuth.user.username != null
+                                ? userBloc.userAuth.user.username
+                                : '',
+                                style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Electrolize'
+                                ),),
+                            Text(userBloc.userAuth.user.learning[0] != null
+                                ? "${userBloc.userAuth.user.native} > ${userBloc.userAuth.user.learning[0]}"
+                                : '', 
+                                style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                fontFamily: 'Electrolize'
+                                ),),
+                          ],
+                        )
+                    ,)
                   ]),
                 ),
               ),
@@ -152,7 +194,7 @@ class _ProfileState extends State<Profile> {
                 flex: 5,
                 child: Column(
                   children: [
-                    _buildBox(points: 5, color: Colors.indigo),
+                    _buildBox(points: 5, color: basicTheme().backgroundColor),
                     Expanded(
                       flex: 3,
                       child: Column(

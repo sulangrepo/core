@@ -14,10 +14,10 @@ class Home extends StatelessWidget {
     final NavBloc navBloc = Provider.of<NavBloc>(context);
     
     final List<Widget> _children = [
+      Profile(),
       Explore(),
       Practice(),
       Search(),
-      Profile(),
     ];
     return Scaffold(
     body: _children[navBloc.navIndex], // new

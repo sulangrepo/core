@@ -15,10 +15,7 @@ Future<void> uploadProfileImage(String xsrf, String cookie, PickedFile image, in
 
   final bytes = await image.readAsBytes();
   final uri = base64Encode(bytes);
-  print(base64Decode(uri));
-  print(uri);
   final url = baseURL + "/users/$userId/image";
-
   try {
     final res = await http.post(
       url,
