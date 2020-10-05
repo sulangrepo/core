@@ -20,15 +20,6 @@ import 'package:http/http.dart' as http;
         },
         body: map,
       );
-      // if (res.statusCode == 201) {
-      //   updateCookie(res);
-      //   final UserAuth userData = userAuthFromJson(res.body);
-      //   return userData;
-      // } else {
-      //   // handle
-      //   // res.reasonPhrase
-      //   return null;
-      // }
       return res;
     } catch (e) {
       // ignore
@@ -37,7 +28,7 @@ import 'package:http/http.dart' as http;
   }
 
   Future<http.Response> handleLogin() async {
-    final String url = "http://localhost:8080/api/login";
+    final url = baseURL + "/login";
     final Map<String, dynamic> map = {};
     map['email'] = "mwong17@cmc.edu";
     map['password'] = "Password1234!!!";
@@ -52,15 +43,6 @@ import 'package:http/http.dart' as http;
         body: map,
       );
       return res;
-      // if (res.statusCode == 200) {
-      //   updateCookie(res);
-      //   final UserAuth userData = userAuthFromJson(res.body);
-      //   return userData;
-      // } else {
-      //   // handle
-      //   // res.reasonPhrase
-      //   return null;
-      // }
     } catch (e) {
       // ignore
       return http.Response(null, null);
