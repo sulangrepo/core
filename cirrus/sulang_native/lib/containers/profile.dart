@@ -8,7 +8,6 @@ import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/bottom_navigation_bar.dart';
-import 'package:sulang_native/components/image_uploader.dart';
 import 'package:image/image.dart' as imageUtils;
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
@@ -67,7 +66,7 @@ class _ProfileState extends State<Profile> {
       future: retrieveProfileImage(
           userBloc.userAuth.xsrf, authBloc.cookie, userBloc.userAuth.user.id),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
-        if (snapshot.hasData) {
+        if (snapshot.connectionState == ConnectionState.done) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -116,10 +115,12 @@ class _ProfileState extends State<Profile> {
                                           _imageFile.path != null
                                       ? Image.file(File(_imageFile.path),
                                           fit: BoxFit.fill)
-                                      : Image.memory(
+                                      : snapshot.data != null ? Image.memory(
                                           snapshot.data,
                                           fit: BoxFit.fill,
-                                        )),
+                                        ) :
+                                       Image.asset('images/logo.png'), 
+                                        ),
                             ),
                           ),
                         ),
@@ -553,149 +554,7 @@ class _ProfileState extends State<Profile> {
             ],
           );
         } else {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                flex: 4,
-                child: Container(
-                  padding: EdgeInsets.only(left: 10, top: 20),
-                  constraints: BoxConstraints.expand(),
-                  color: basicTheme().backgroundColor,
-                  child: Column(children: [
-                    Text(
-                      'Profile',
-                      style: TextStyle(
-                          fontSize: 25.0,
-                          color: basicTheme().secondaryHeaderColor,
-                          fontFamily: 'Electrolize'),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _centeredLayout(child: ImageCapture(snapshot.data)),
-                        Column(
-                          children: [
-                            Text(
-                              userBloc.userAuth.user.email,
-                              style: TextStyle(fontFamily: 'Electrolize'),
-                            ),
-                            Text(userBloc.userAuth.user.username != null
-                                ? userBloc.userAuth.user.username
-                                : ''),
-                            Text(userBloc.userAuth.user.learning[0] != null
-                                ? userBloc.userAuth.user.learning[0]
-                                : ''),
-                          ],
-                        )
-                      ],
-                    ),
-                  ]),
-                ),
-              ),
-              Expanded(
-                flex: 5,
-                child: Column(
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: Container(
-                        constraints: BoxConstraints.expand(),
-                        color: Colors.indigo,
-                        child: Center(
-                          child: Text(
-                            '5',
-                            style:
-                                TextStyle(fontSize: 32.0, color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Column(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: 1,
-                                  child: Column(
-                                    children: [
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          constraints: BoxConstraints.expand(),
-                                          color: Colors.green,
-                                          child: Center(
-                                            child: Text(
-                                              '1',
-                                              style: TextStyle(
-                                                  fontSize: 32.0,
-                                                  color: Colors.white),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          constraints: BoxConstraints.expand(),
-                                          color: Colors.green,
-                                          child: Center(
-                                            child: Text(
-                                              '1',
-                                              style: TextStyle(
-                                                  fontSize: 32.0,
-                                                  color: Colors.white),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 2,
-                                  child: Container(
-                                    constraints: BoxConstraints.expand(),
-                                    color: Colors.green,
-                                    child: Center(
-                                      child: Text(
-                                        '2',
-                                        style: TextStyle(
-                                            fontSize: 32.0,
-                                            color: Colors.white),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            flex: 3,
-                            child: Container(
-                              constraints: BoxConstraints.expand(),
-                              color: Colors.green,
-                              child: Center(
-                                child: Text(
-                                  '3',
-                                  style: TextStyle(
-                                      fontSize: 32.0, color: Colors.white),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
+          return CircularProgressIndicator();
         }
       },
     ));
