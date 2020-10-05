@@ -36,23 +36,6 @@ class _ProfileState extends State<Profile> {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
 
-    Widget _buildBox(
-        {int points, Color color, Color textColor = Colors.white}) {
-      return Expanded(
-        flex: points,
-        child: Container(
-          constraints: BoxConstraints.expand(),
-          color: color,
-          child: Center(
-            child: Text(
-              '$points',
-              style: TextStyle(fontSize: 32.0, color: textColor),
-            ),
-          ),
-        ),
-      );
-    }
-
     Size _goldenRatio(BoxConstraints constraints) {
       double ratio = 13.0 / 8.0;
       if (constraints.maxHeight / constraints.maxWidth > ratio) {
@@ -89,28 +72,28 @@ class _ProfileState extends State<Profile> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
-                flex: 3,
+                flex: 1,
                 child: Container(
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
                   color: basicTheme().backgroundColor,
-                  child: Column(
-                    children: [
-                      Row(
-                           mainAxisSize: MainAxisSize.max, 
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                        Text(
-                      'Profile',
-                      style: TextStyle(
-                          fontSize: 25.0,
-                          color: basicTheme().secondaryHeaderColor,
-                          fontFamily: 'Electrolize'),
-                    ),
-                      ],),
+                  child: Column(children: [
                     Row(
-                      mainAxisSize: MainAxisSize.max, 
+                      mainAxisSize: MainAxisSize.max,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          'Profile',
+                          style: TextStyle(
+                              fontSize: 25.0,
+                              color: basicTheme().secondaryHeaderColor,
+                              fontFamily: 'Electrolize'),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
@@ -144,79 +127,423 @@ class _ProfileState extends State<Profile> {
                     ),
                     Container(
                       padding: EdgeInsets.only(top: 15),
-                      child: 
-                              Row(
-                      mainAxisSize: MainAxisSize.max, 
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                              userBloc.userAuth.user.username != "" ?
-                              userBloc.userAuth.user.username : "Username not created",
-                              style: TextStyle(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            userBloc.userAuth.user.username != ""
+                                ? userBloc.userAuth.user.username
+                                : "Username not created",
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'
-                                ),
-                            ),
-                            Text(
-                              userBloc.userAuth.user.email,
-                              style: TextStyle(
+                                fontFamily: 'Electrolize'),
+                          ),
+                          Text(
+                            userBloc.userAuth.user.email,
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'
-                                ),
-                            ),
-                            Text(
-                              userBloc.userAuth.user.username != null
+                                fontFamily: 'Electrolize'),
+                          ),
+                          Text(
+                            userBloc.userAuth.user.username != null
                                 ? userBloc.userAuth.user.username
                                 : '',
-                                style: TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'
-                                ),),
-                            Text(userBloc.userAuth.user.learning[0] != null
+                                fontFamily: 'Electrolize'),
+                          ),
+                          Text(
+                            userBloc.userAuth.user.learning[0] != null
                                 ? "${userBloc.userAuth.user.native} > ${userBloc.userAuth.user.learning[0]}"
-                                : '', 
-                                style: TextStyle(
+                                : '',
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'
-                                ),),
-                          ],
-                        )
-                    ,)
+                                fontFamily: 'Electrolize'),
+                          ),
+                        ],
+                      ),
+                    )
                   ]),
                 ),
               ),
+              Divider(
+                color: Color(0xffFAFAFA),
+                height: 10,
+                thickness: 10,
+              ),
+              // User Action Items
               Expanded(
-                flex: 5,
+                flex: 2,
                 child: Column(
                   children: [
-                    _buildBox(points: 5, color: basicTheme().backgroundColor),
                     Expanded(
-                      flex: 3,
+                      flex: 1,
+                      child: Container(
+                          constraints: BoxConstraints.expand(),
+                          color: basicTheme().backgroundColor,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            mainAxisSize: MainAxisSize.max,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Playlist data
+                                  Icon(
+                                    Icons.playlist_play,
+                                    size: 20,
+                                    color: Colors.black,
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      '10',
+                                      style: TextStyle(
+                                        fontFamily: 'Electrolize',
+                                        color:
+                                            basicTheme().secondaryHeaderColor,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                              Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Favorites data
+                                  Icon(
+                                    Icons.favorite,
+                                    size: 20,
+                                    color: Colors.black,
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      '15',
+                                      style: TextStyle(
+                                        fontFamily: 'Electrolize',
+                                        color:
+                                            basicTheme().secondaryHeaderColor,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                              Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Comments data
+                                  Icon(
+                                    Icons.comment,
+                                    size: 20,
+                                    color: Colors.black,
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      '2',
+                                      style: TextStyle(
+                                        fontFamily: 'Electrolize',
+                                        color:
+                                            basicTheme().secondaryHeaderColor,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                              Column(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                mainAxisSize: MainAxisSize.max,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  // Audio Plays data
+                                  Icon(
+                                    Icons.library_music,
+                                    size: 20,
+                                    color: Colors.black,
+                                  ),
+                                  Center(
+                                    child: Text(
+                                      '13',
+                                      style: TextStyle(
+                                        fontFamily: 'Electrolize',
+                                        color:
+                                            basicTheme().secondaryHeaderColor,
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              )
+                            ],
+                          )),
+                    ),
+                    // Navigation Items
+                    Divider(
+                      color: Color(0xffFAFAFA),
+                      height: 10,
+                      thickness: 10,
+                    ),
+                    Expanded(
+                      flex: 5,
                       child: Column(
+                        mainAxisSize: MainAxisSize.max,
                         children: [
                           Expanded(
                             flex: 2,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: 1,
-                                  child: Column(
+                            child: Container(
+                                constraints: BoxConstraints.expand(),
+                                color: basicTheme().backgroundColor,
+                                child: GestureDetector(
+                                  onTap: () => {print('invoking')},
+                                  behavior: HitTestBehavior.translucent,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    mainAxisSize: MainAxisSize.max,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                     children: [
-                                      _buildBox(points: 1, color: Colors.green),
-                                      _buildBox(points: 1, color: Colors.blue),
+                                      Row(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 10, right: 10),
+                                            child: Icon(Icons.star),
+                                          ),
+                                          Text(
+                                            'Sulang Premium Upgrade',
+                                            style: TextStyle(
+                                                fontFamily: 'Electrolize',
+                                                fontSize: 18.0,
+                                                color: Colors.black),
+                                          ),
+                                        ],
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.only(right: 10),
+                                        child: Icon(
+                                          Icons.arrow_forward_ios,
+                                          size: 12,
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                ),
-                                _buildBox(points: 2, color: Colors.brown),
-                              ],
+                                )),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Divider(
+                              color: Color(0xffFFFF),
+                              height: 3,
+                              thickness: 2,
                             ),
                           ),
-                          _buildBox(points: 3, color: Colors.purple),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              constraints: BoxConstraints.expand(),
+                              color: basicTheme().backgroundColor,
+                              child: GestureDetector(
+                                onTap: () => {print('invoking')},
+                                behavior: HitTestBehavior.translucent,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 10, right: 10),
+                                          child: Icon(Icons.favorite),
+                                        ),
+                                        Text(
+                                          'Favorites',
+                                          style: TextStyle(
+                                              fontFamily: 'Electrolize',
+                                              fontSize: 18.0,
+                                              color: Colors.black),
+                                        ),
+                                      ],
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Divider(
+                              color: Color(0xffFFFF),
+                              height: 3,
+                              thickness: 2,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              constraints: BoxConstraints.expand(),
+                              color: basicTheme().backgroundColor,
+                              child: GestureDetector(
+                                onTap: () => {print('invoking')},
+                                behavior: HitTestBehavior.translucent,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Row(children: [
+                                      Padding(
+                                        padding: EdgeInsets.only(
+                                            left: 10, right: 10),
+                                        child: Icon(Icons.playlist_play),
+                                      ),
+                                      Text(
+                                        'Playlists',
+                                        style: TextStyle(
+                                            fontFamily: 'Electrolize',
+                                            fontSize: 18.0,
+                                            color: Colors.black),
+                                      ),
+                                    ]),
+                                    Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Divider(
+                              color: Color(0xffFFFF),
+                              height: 3,
+                              thickness: 2,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              constraints: BoxConstraints.expand(),
+                              color: basicTheme().backgroundColor,
+                              child: GestureDetector(
+                                onTap: () => {print('invoking')},
+                                behavior: HitTestBehavior.translucent,
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 10, right: 10),
+                                          child: Icon(Icons.share),
+                                        ),
+                                        Text(
+                                          'Recommend Sulang',
+                                          style: TextStyle(
+                                              fontFamily: 'Electrolize',
+                                              fontSize: 18.0,
+                                              color: Colors.black),
+                                        ),
+                                      ],
+                                    ),
+                                    Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: Icon(
+                                        Icons.arrow_forward_ios,
+                                        size: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10),
+                            child: Divider(
+                              color: Color(0xffFFFF),
+                              height: 3,
+                              thickness: 2,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: Container(
+                              constraints: BoxConstraints.expand(),
+                              color: basicTheme().backgroundColor,
+                              child: GestureDetector(
+                                  onTap: () => {print('invoking')},
+                                  behavior: HitTestBehavior.translucent,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    mainAxisSize: MainAxisSize.max,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 10, right: 10),
+                                            child: Icon(Icons.settings),
+                                          ),
+                                          Text(
+                                            'Settings',
+                                            style: TextStyle(
+                                                fontFamily: 'Electrolize',
+                                                fontSize: 18.0,
+                                                color: Colors.black),
+                                          ),
+                                        ],
+                                      ),
+                                      Positioned(
+                                          right: 8,
+                                          child: Padding(
+                                            padding: EdgeInsets.only(right: 10),
+                                            child: Icon(
+                                              Icons.arrow_forward_ios,
+                                              size: 12,
+                                            ),
+                                          )),
+                                    ],
+                                  )),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -270,7 +597,20 @@ class _ProfileState extends State<Profile> {
                 flex: 5,
                 child: Column(
                   children: [
-                    _buildBox(points: 5, color: Colors.indigo),
+                    Expanded(
+                      flex: 5,
+                      child: Container(
+                        constraints: BoxConstraints.expand(),
+                        color: Colors.indigo,
+                        child: Center(
+                          child: Text(
+                            '5',
+                            style:
+                                TextStyle(fontSize: 32.0, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                    ),
                     Expanded(
                       flex: 3,
                       child: Column(
@@ -283,16 +623,71 @@ class _ProfileState extends State<Profile> {
                                   flex: 1,
                                   child: Column(
                                     children: [
-                                      _buildBox(points: 1, color: Colors.green),
-                                      _buildBox(points: 1, color: Colors.blue),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Container(
+                                          constraints: BoxConstraints.expand(),
+                                          color: Colors.green,
+                                          child: Center(
+                                            child: Text(
+                                              '1',
+                                              style: TextStyle(
+                                                  fontSize: 32.0,
+                                                  color: Colors.white),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        flex: 1,
+                                        child: Container(
+                                          constraints: BoxConstraints.expand(),
+                                          color: Colors.green,
+                                          child: Center(
+                                            child: Text(
+                                              '1',
+                                              style: TextStyle(
+                                                  fontSize: 32.0,
+                                                  color: Colors.white),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
-                                _buildBox(points: 2, color: Colors.brown),
+                                Expanded(
+                                  flex: 2,
+                                  child: Container(
+                                    constraints: BoxConstraints.expand(),
+                                    color: Colors.green,
+                                    child: Center(
+                                      child: Text(
+                                        '2',
+                                        style: TextStyle(
+                                            fontSize: 32.0,
+                                            color: Colors.white),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
-                          _buildBox(points: 3, color: Colors.purple),
+                          Expanded(
+                            flex: 3,
+                            child: Container(
+                              constraints: BoxConstraints.expand(),
+                              color: Colors.green,
+                              child: Center(
+                                child: Text(
+                                  '3',
+                                  style: TextStyle(
+                                      fontSize: 32.0, color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),

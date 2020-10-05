@@ -9,44 +9,62 @@ class BottomNavBar extends StatelessWidget {
     final NavBloc navBloc = Provider.of<NavBloc>(context);
 
     return BottomNavigationBar(
+
         currentIndex: navBloc.navIndex,
         items: [
           BottomNavigationBarItem(
-              icon: Icon(Icons.explore),
+              icon: Icon(
+                Icons.explore,
+                color: Colors.black,
+                ),
               title: Text(
                 'Explore',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
+                  color: Colors.black,
                 ),
               ),
-              backgroundColor: basicTheme().primaryColor),
+              backgroundColor: Colors.white
+              ),
           BottomNavigationBarItem(
-              icon: Icon(Icons.gamepad),
+              icon: Icon(
+                Icons.gamepad,
+                color: Colors.black,
+                ),
               title: Text(
                 'Practice',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
+                  color: Colors.black,
                 ),
               ),
-              backgroundColor: basicTheme().primaryColor),
+              backgroundColor: Colors.white),
           BottomNavigationBarItem(
-              icon: Icon(Icons.camera),
+              icon: Icon(
+                Icons.camera,
+                color: Colors.black,
+                ),
               title: Text(
                 'Search',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
+                  color: Colors.black,
                 ),
               ),
-              backgroundColor: basicTheme().primaryColor),
+              backgroundColor: Colors.white),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
+            icon: Icon(
+              Icons.person,
+              color: Colors.black,
+              ),
             title: Text(
               'Profile',
               style: TextStyle(
                 fontFamily: 'Electrolize',
+                color: Colors.black,
               ),
             ),
-            backgroundColor: basicTheme().primaryColor,
+            backgroundColor: Colors.white,
           ),
         ],
         onTap: (index) {
