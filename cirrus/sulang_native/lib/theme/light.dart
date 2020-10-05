@@ -10,7 +10,7 @@ ThemeData basicTheme() {
   final baseRed = const Color(0xfffd3168);
   final seaFoam = const Color(0xffBCE8CF);
   final lightGold = const Color(0xffFFEB74);
-
+  
   TextTheme _basicTextTheme(TextTheme base) {
     return base.copyWith(
       headline1: base.headline1.copyWith(

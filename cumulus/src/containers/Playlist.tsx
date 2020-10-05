@@ -17,6 +17,7 @@ import playlistsAPI from '../controllers/playlistsAPI';
 import { parseError, mapLangInputtoWordAndDefinition } from '../utils/Utils';
 import LoaderInner from '../components/RingLoader/LoaderInner';
 import RingLoader from '../components/RingLoader/RingLoader';
+import { PlaylistTour, GamesTour } from '../utils/Constants';
 
 const playlistStyle = makeStyles((theme) => {
     return {
@@ -87,7 +88,11 @@ const Playlist = withRouter((props: RouteComponentProps<RouteParams>) => {
                     appContext.actions.setFeedbackMessage('generic.created');
                     appContext.actions.setFeedbackOpen(true);
                     appContext.actions.setErrorExists(false);
-
+                    if (appContext.state.isTourOpen) {
+                        appContext.actions.setCurrentTourSteps(GamesTour(trans));
+                        history.push(`/practice/playlists/${playlistCreationResponse.data.id}/games`);
+                        return;
+                    }
                     history.push('/practice');
 
                 }
@@ -156,6 +161,12 @@ const Playlist = withRouter((props: RouteComponentProps<RouteParams>) => {
         [appContext.state.userInfo, props.location.pathname],
     );
 
+    useEffect(() => {
+        if (appContext.state.userInfo) {
+            appContext.actions.setCurrentTourSteps(PlaylistTour(trans));
+        }
+    }, []);
+
     return (
         <div className={`top-level-wrapper ${appContext.state.darkModeOn ? 'dark-mode-blue' : 'light-mode-background'}`}>
             <div className="create-playlist-wrapper">
@@ -213,7 +224,7 @@ const Playlist = withRouter((props: RouteComponentProps<RouteParams>) => {
                                         return (
                                             <li
                                                 key={index.toString()}
-                                                className={`${classes.listSection} ${appContext.state.darkModeOn && 'dark-mode-general-text'}`}
+                                                className={`${index === 0 ? 'tutorial-word-select' : ''} ${classes.listSection} ${appContext.state.darkModeOn && 'dark-mode-general-text'}`}
                                             >
                                                 <ul className={classes.ul}>
                                                     <ListItem
@@ -259,41 +270,40 @@ const Playlist = withRouter((props: RouteComponentProps<RouteParams>) => {
                                 { appContext.state.cardData.map((card: CardStructure, index: any) => {
                                     const nwp = appContext.state.userInfo ? mapLangInputtoWordAndDefinition(appContext.state.userInfo.native, card) : { word: '', definition: '' };
                                     const lwp = appContext.state.currentlyStudyingLanguage ? mapLangInputtoWordAndDefinition(appContext.state.currentlyStudyingLanguage, card) : { word: '', definition: '' };
-                                    return (
-                                        <li key={index.toString()} className={classes.listSection}>
-                                            <ul className={classes.ul}>
-                                                <ListItem
-                                                    className="list-item"
-                                                    key={index.toString()}
-                                                >
-                                                    <ListItemSecondaryAction>
-                                                        <img className="card-logo" alt="card-logo" src={`${process.env.REACT_APP_BASE_URL}/${card.image}`} />
-                                                        { (card.premium && appContext.state.userInfo && appContext.state.userInfo.premium) || !card.premium
-                                                            ? (
-                                                                <Checkbox
-                                                                    className={`${appContext.state.darkModeOn && 'dark-mode-wrapper-standard dark-mode-general-text'}`}
-                                                                    edge="start"
-                                                                    onChange={() => { return handleToggle(card.id, card); }}
-                                                                    checked={checkedIdSet.indexOf(card.id) !== -1}
-                                                                />
-                                                            )
-                                                            : (
-                                                                <Checkbox
-                                                                    className={`${appContext.state.darkModeOn && 'dark-mode-wrapper-standard dark-mode-general-text'}`}
-                                                                    edge="start"
-                                                                    disabled
-                                                                />
-                                                            )}
-                                                    </ListItemSecondaryAction>
-                                                    <ListItemText
-                                                        className={`word-text ${appContext.state.darkModeOn && 'dark-mode-wrapper-standard dark-mode-general-text'}`}
-                                                        primary={lwp.word}
-                                                        secondary={nwp.word}
-                                                    />
-                                                </ListItem>
-                                            </ul>
-                                        </li>
-                                    );
+                                    if ((
+                                        card.premium && appContext.state.userInfo && appContext.state.userInfo.premium) || !card.premium) {
+
+                                        return (
+                                            <li
+                                                key={index.toString()}
+                                                className={`${index === 0 ? 'tutorial-word-select' : ''} ${classes.listSection}`}
+                                            >
+                                                <ul className={`word-list-tutorial ${classes.ul}`}>
+                                                    <ListItem
+                                                        className="list-item"
+                                                        key={index.toString()}
+                                                    >
+                                                        <ListItemSecondaryAction>
+                                                            <img className="card-logo" alt="card-logo" src={`${process.env.REACT_APP_BASE_URL}/${card.image}`} />
+
+                                                            <Checkbox
+                                                                className={`${appContext.state.darkModeOn && 'dark-mode-wrapper-standard dark-mode-general-text'}`}
+                                                                edge="start"
+                                                                onChange={() => { return handleToggle(card.id, card); }}
+                                                                checked={checkedIdSet.indexOf(card.id) !== -1}
+                                                            />
+
+                                                        </ListItemSecondaryAction>
+                                                        <ListItemText
+                                                            className={`word-text ${appContext.state.darkModeOn && 'dark-mode-wrapper-standard dark-mode-general-text'}`}
+                                                            primary={lwp.word}
+                                                            secondary={nwp.word}
+                                                        />
+                                                    </ListItem>
+                                                </ul>
+                                            </li>
+                                        );
+                                    }
                                 })}
                             </List>
                         </div>

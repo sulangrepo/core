@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:sulang_native/blocs/nav_bloc.dart';
+import 'package:sulang_native/components/bottom_navigation_bar.dart';
+import 'package:sulang_native/containers/explore.dart';
+import 'package:sulang_native/containers/practice.dart';
+import 'package:sulang_native/containers/profile.dart';
+import 'package:sulang_native/containers/search.dart';
+
+class Home extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+
+    final NavBloc navBloc = Provider.of<NavBloc>(context);
+    
+    final List<Widget> _children = [
+      Profile(),
+      Explore(),
+      Practice(),
+      Search(),
+    ];
+    return Scaffold(
+    body: _children[navBloc.navIndex], // new
+     bottomNavigationBar: BottomNavBar(),
+   );
+  }
+}

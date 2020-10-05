@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:sulang_native/api/auth_api.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -51,7 +55,7 @@ class _LoginState extends State<Login> {
             child: Column(
               children: <Widget>[
                 Container(
-                  padding: EdgeInsets.all(5),
+                  padding: EdgeInsets.all(10),
                   decoration: BoxDecoration(color: Colors.white, boxShadow: [
                     BoxShadow(
                         color: Color.fromRGBO(143, 148, 251, 0.2),
@@ -60,17 +64,22 @@ class _LoginState extends State<Login> {
                   ]),
                   child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
-                        hintText: AppLocalizations.of(context).trans('label.email'),
+                        hintText:
+                            AppLocalizations.of(context).trans('label.email'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: 'Electrolize',
+                    ),
                     controller: usernameController,
-                    onChanged: (value) => {
-                      authBloc.handleEmailChange(value)
-                    },
+                    onChanged: (value) => {authBloc.handleEmailChange(value)},
                     // TODO: Adjust validator
-                    validator: (val) => val.length < 6 ? 'Email too short.' : null,
+                    validator: (val) =>
+                        val.length < 6 ? 'Email too short.' : null,
                   ),
                 ),
                 Container(
@@ -83,17 +92,23 @@ class _LoginState extends State<Login> {
                   ]),
                   child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
-                        hintText: AppLocalizations.of(context).trans('label.password'),
+                        hintText: AppLocalizations.of(context)
+                            .trans('label.password'),
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontFamily: 'Electrolize',
+                    ),
                     controller: passwordController,
-                     onChanged: (value) => {
-                      authBloc.handlePasswordChange(value)
-                    },
+                    onChanged: (value) =>
+                        {authBloc.handlePasswordChange(value)},
                     // TODO: Adjust validator
-                    validator: (val) => val.length < 6 ? 'Password too short.' : null,
+                    validator: (val) =>
+                        val.length < 6 ? 'Password too short.' : null,
                     obscureText: true,
                   ),
                 ),
@@ -114,7 +129,7 @@ class _LoginState extends State<Login> {
                       ),
                       child: Center(
                         child: Text(
-                           AppLocalizations.of(context).trans('login.title'),
+                          AppLocalizations.of(context).trans('login.title'),
                           style: TextStyle(
                             fontSize: 22,
                             color: Colors.white,
@@ -124,31 +139,31 @@ class _LoginState extends State<Login> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    authBloc.handleLogin().then((result) => {
-                      if (result != null) {
-                        userBloc.handleUserAuthChange(result),
-                        Navigator.pushNamed(context, '/explore')
-                      }
-                    })
+                    handleLogin().then((response) => {
+                          if (response != null && response.statusCode == 200){
+                              userBloc.handleUserAuthChange(UserAuth.fromJson(jsonDecode(response.body))),
+                              authBloc.updateCookie(response),
+                              Navigator.pushNamed(context, '/home')
+                            }
+                        })
                   },
                 ),
                 FlatButton(
                   clipBehavior: Clip.antiAlias,
                   child: Container(
                       child: Center(
-                        child: Text(
-                          AppLocalizations.of(context).trans('register.already_have_account'),
-                          style: TextStyle(
-                            fontSize: 15,
-                            color: basicTheme().secondaryHeaderColor,
-                            fontFamily: 'Electrolize',
-                          ),
-                        ),
-                      )),
+                    child: Text(
+                      AppLocalizations.of(context)
+                          .trans('register.already_have_account'),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: basicTheme().secondaryHeaderColor,
+                        fontFamily: 'Electrolize',
+                      ),
+                    ),
+                  )),
                   autofocus: true,
-                  onPressed: () => {
-                    Navigator.pushNamed(context, '/register')
-                  },
+                  onPressed: () => {Navigator.pushNamed(context, '/register')},
                 )
               ],
             ),
