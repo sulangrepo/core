@@ -1,5 +1,71 @@
+import 'package:flutter/material.dart';
 import 'package:sulang_native/api/request.dart';
 import 'package:http/http.dart' as http;
+
+
+  Future<http.Response> registerUser(TextEditingValue name, email, password) async {
+    final url = baseURL + "/users";
+
+    final Map<String, dynamic> map = {};
+    map['name'] = name.text;
+    map['email'] = email.text;
+    map['password'] = password.text;
+
+    try {
+      final res = await http.post(
+        url,
+        headers: {
+          "Accept": "Application/json",
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        body: map,
+      );
+      // if (res.statusCode == 201) {
+      //   updateCookie(res);
+      //   final UserAuth userData = userAuthFromJson(res.body);
+      //   return userData;
+      // } else {
+      //   // handle
+      //   // res.reasonPhrase
+      //   return null;
+      // }
+      return res;
+    } catch (e) {
+      // ignore
+      return http.Response(null, null);
+    }
+  }
+
+  Future<http.Response> handleLogin() async {
+    final String url = "http://localhost:8080/api/login";
+    final Map<String, dynamic> map = {};
+    map['email'] = "mwong17@cmc.edu";
+    map['password'] = "Password1234!!!";
+
+    try {
+      final res = await http.post(
+        url,
+        headers: {
+          "Accept": "Application/json",
+          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        body: map,
+      );
+      return res;
+      // if (res.statusCode == 200) {
+      //   updateCookie(res);
+      //   final UserAuth userData = userAuthFromJson(res.body);
+      //   return userData;
+      // } else {
+      //   // handle
+      //   // res.reasonPhrase
+      //   return null;
+      // }
+    } catch (e) {
+      // ignore
+      return http.Response(null, null);
+    }
+  }
 
 Future<http.Response> loginFBUser(String accessToken, String email, String name,
     String picture, String fbUserId) async {

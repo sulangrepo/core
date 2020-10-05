@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:sulang_native/api/auth_api.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -135,10 +139,10 @@ class _LoginState extends State<Login> {
                       )),
                   autofocus: true,
                   onPressed: () => {
-                    authBloc.handleLogin().then((result) => {
-                          if (result != null)
-                            {
-                              userBloc.handleUserAuthChange(result),
+                    handleLogin().then((response) => {
+                          if (response != null && response.statusCode == 200){
+                              userBloc.handleUserAuthChange(UserAuth.fromJson(jsonDecode(response.body))),
+                              authBloc.updateCookie(response),
                               Navigator.pushNamed(context, '/home')
                             }
                         })

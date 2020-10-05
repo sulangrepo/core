@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:sulang_native/api/auth_api.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -133,9 +137,10 @@ class _Register extends State<Register> {
                       )),
                   autofocus: true,
                  onPressed: () => {
-                    authBloc.registerUser(nameController.value, emailController.value, passwordController.value).then((result) => {
-                      if (result != null) {
-                        userBloc.handleUserAuthChange(result),
+                    registerUser(nameController.value, emailController.value, passwordController.value).then((response) => {
+                      if (response != null) {
+                        userBloc.handleUserAuthChange(UserAuth.fromJson(jsonDecode(response.body))),
+                        authBloc.updateCookie(response),
                         Navigator.pushNamed(context, '/home')
                       }
                     })
