@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sulang_native/api/profile_api.dart';
+import 'package:sulang_native/api/user_api.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
