@@ -6,6 +6,7 @@ import { Card, Toolbar } from '../components/index';
 import { Context, context } from '../context/Context';
 
 import { CardStructure, WordAction } from '../entities/API';
+import { ExploreTour } from '../utils/Constants';
 
 const cuteFox = require('../images/fox.svg');
 const search = require('../images/search.png');
@@ -64,6 +65,37 @@ export const Explore: React.FC = () => {
         }
     }, [location.pathname]);
 
+    useEffect(() => {
+        if (appContext.state.userInfo && appContext.state.isTourOpen) {
+            const updated = ExploreTour(trans);
+            updated.push({
+                selector: '',
+                content : ({ goTo }: any) => {
+                    return (
+                        <>
+                            <div>{trans('welcome_tutorial.explore.content_8')}</div>
+                            <button
+                                className="tutorial-next-button"
+                                type="button"
+                                onClick={() => {
+                                    goTo(0);
+                                    history.push('/practice');
+                                }}
+                            >
+                                {trans('games.generic.next')}
+                            </button>
+                        </>
+                    );
+                },
+                style: {
+                    backgroundColor: '#f5f0e2',
+                },
+            });
+            appContext.actions.setCurrentTourSteps(updated);
+            appContext.actions.setTourOpenStatus(true);
+        }
+    }, [location, appContext.state.userInfo]);
+
     return (
         <>
             <>
@@ -82,7 +114,10 @@ export const Explore: React.FC = () => {
                                             const genWordAction: WordAction|null = mapUserWordActionsToCard(card.id);
                                             if (history.location.pathname === '/explore') {
                                                 return (
-                                                    <div key={index.toString()}>
+                                                    <div
+                                                        className={index === 0 ? 'tutorial-card' : ''}
+                                                        key={index.toString()}
+                                                    >
                                                         <Card
                                                             key={index.toString()}
                                                             cardData={card}

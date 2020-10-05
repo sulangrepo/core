@@ -26,7 +26,7 @@ class AuthBloc extends ChangeNotifier {
     notifyListeners();
   }
 
-    set cookie(String value) {
+  set cookie(String value) {
     _cookie = value;
     notifyListeners();
   }
@@ -38,34 +38,5 @@ class AuthBloc extends ChangeNotifier {
     }
     notifyListeners();
   }
-
-  Future handleLogin() async {
-    final String url = "http://localhost:8080/api/login";
-    final Map<String, dynamic> map = {};
-    map['email'] = _email;
-    map['password'] = _password;
-
-    try {
-      final res = await http.post(
-        url,
-        headers: {
-          "Accept": "Application/json",
-          "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
-        },
-        body: map,
-      );
-
-      if (res.statusCode == 200) {
-        updateCookie(res);
-        final UserAuth userData = userAuthFromJson(res.body);
-        return userData;
-      } else {
-        // handle
-        // res.reasonPhrase
-        return null;
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
 }
+

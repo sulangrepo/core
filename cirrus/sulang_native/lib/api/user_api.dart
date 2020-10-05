@@ -1,0 +1,99 @@
+import 'dart:convert';
+import 'dart:typed_data';
+import 'package:image_picker/image_picker.dart';
+import 'package:sulang_native/api/request.dart';
+import 'package:http/http.dart' as http;
+import 'package:sulang_native/models/updatable_user_attributes.dart';
+
+Future<http.Response> updateUser(
+    String xsrf, String cookie, UpdatableUserAttributes userData) async {
+  final url = baseURL + "/users/${userData.id}";
+  try {
+    final res = await http.post(url, headers: {
+      "Accept": "Application/json",
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    }, body: {
+      "age": userData.age,
+      "name": userData.name,
+      "country": userData.country,
+      "gender": userData.gender,
+      "learning": userData.learning,
+      "native": "${userData.native}",
+      "nativeUpdated": userData.nativeUpdated,
+      "username": userData.username,
+      "suspended": userData.suspended,
+      "userActions": userData.userActions,
+      "fbUserId": userData.fbUserId,
+      "wordFlipGamesRemaining": userData.wordFlipGamesRemaining,
+      "increaseAudioPlays": userData.increaseAudioPlays,
+      "tourComplete": userData.tourComplete
+    });
+    return res;
+  } catch (e) {
+    return http.Response(null, null);
+    ;
+  }
+}
+
+Future<bool> uploadProfileImage(
+    String xsrf, String cookie, PickedFile image, int userId) async {
+  final bytes = await image.readAsBytes();
+  final uri = base64Encode(bytes);
+  final url = baseURL + "/users/$userId/image";
+  try {
+    final res = await http.post(url, headers: {
+      "Accept": "Application/json",
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    }, body: {
+      "profileImage": uri
+    });
+    if (res.statusCode == 204) {
+      return true;
+    } else {
+      return false;
+    }
+  } catch (e) {
+    return false;
+  }
+}
+
+Future<Uint8List> retrieveProfileImage(
+    String xsrf, String cookie, int userId) async {
+  final url = baseURL + "/users/$userId/image";
+  try {
+    final res = await http.get(
+      url,
+      headers: {
+        "X-Xsrf-Guard": xsrf,
+        "Cookie": cookie,
+      },
+    );
+    if (res.statusCode == 200) {
+      return base64Decode(res.body.substring(1, res.body.length - 1));
+    } else {
+      // return null;
+      return null;
+    }
+  } catch (e) {
+    // ignore
+    return null;
+  }
+}
+
+Future<http.Response> checkUsernameAvailability(
+    String xsrf, String cookie, int userId, String username) async {
+  final url = baseURL + "/users/$userId";
+  try {
+    final res = await http.post(url, headers: {
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    }, body: {
+      "username": username
+    });
+    return res;
+  } catch (e) {
+    return null;
+  }
+}

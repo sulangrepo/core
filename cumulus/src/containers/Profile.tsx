@@ -16,7 +16,7 @@ import usersAPI from '../controllers/usersAPI';
 import authAPI from '../controllers/authAPI';
 import { UpdatableUserAttributes } from '../entities/API';
 import { parseError } from '../utils/Utils';
-import { REGEX_PASSWORD } from '../utils/Constants';
+import { ProfileTour, REGEX_PASSWORD } from '../utils/Constants';
 
 
 const countriesUS = require('../utils/countries.json');
@@ -63,7 +63,6 @@ const Profile: React.FC = () => {
     const [passwordChangeValid, setPasswordChangeValid] = useState<boolean>();
     const [updatedLearningLanguageSet, setUpdatedLearningLanguageSet] = useState<Array<string>>();
     const [editingAddLanguage, setEditingAddLanguage] = useState<boolean>(false);
-
     const fileInput = createRef<HTMLInputElement>();
     const { t: trans } = useTranslation(appContext.state.currentLanguage.code);
     const location = useLocation();
@@ -142,6 +141,35 @@ const Profile: React.FC = () => {
         }
     };
 
+    const handleFinalTutorialStep = () => {
+        const updated: Array<any> = [];
+        updated.push({
+            selector: '',
+            content : () => {
+                return (
+                    <>
+                        <div>{`🎉🎊${trans('welcome_tutorial.profile.content_5')}🎉🎊`}</div>
+                        <button
+                            className="tutorial-next-button"
+                            type="button"
+                            onClick={() => {
+                                appContext.actions.closeTour();
+                                history.push('/explore');
+                            }}
+                        >
+                            {trans('home.how_it_works.explore.title')}
+                        </button>
+                    </>
+                );
+            },
+            style: {
+                backgroundColor: '#f5f0e2',
+            },
+        });
+        appContext.actions.setCurrentTourSteps(updated);
+        appContext.actions.setTourOpenStatus(true);
+    };
+
     const handleSaveNewImage = async () => {
 
         setLoading(true);
@@ -163,6 +191,10 @@ const Profile: React.FC = () => {
                         appContext.actions.checkUserAuthentication();
                         appContext.actions.setManualProfileImage(newImage);
                         setImage(newImage);
+
+                        if (appContext.state.isTourOpen) {
+                            handleFinalTutorialStep();
+                        }
                     }
                 } catch (error) {
                     appContext.actions.setCallerResource('profile');
@@ -382,6 +414,37 @@ const Profile: React.FC = () => {
         },
         [updatedLearningLanguageSet],
     );
+
+    useEffect(() => {
+        if (appContext.state.userInfo && appContext.state.isTourOpen) {
+            const updated = ProfileTour(trans);
+            updated.push({
+                selector: '',
+                content : ({ goTo }: any) => {
+                    return (
+                        <>
+                            <div>{trans('welcome_tutorial.profile.content_5')}</div>
+                            <button
+                                className="tutorial-next-button"
+                                type="button"
+                                onClick={() => {
+                                    appContext.actions.closeTour();
+                                    history.push('/explore');
+                                }}
+                            >
+                                {trans('home.how_it_works.explore.title')}
+                            </button>
+                        </>
+                    );
+                },
+                style: {
+                    backgroundColor: '#f5f0e2',
+                },
+            });
+            appContext.actions.setCurrentTourSteps(updated);
+            appContext.actions.setTourOpenStatus(true);
+        }
+    }, []);
 
     return (
         <>

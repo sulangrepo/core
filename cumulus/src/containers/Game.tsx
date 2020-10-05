@@ -10,6 +10,7 @@ import { Context, context } from '../context/Context';
 import playlistsAPI from '../controllers/playlistsAPI';
 import { parseError } from '../utils/Utils';
 import { Flashcard, MultipleChoice, MatchFlip } from '../components/index';
+import { GamesTour } from '../utils/Constants';
 
 const Game = withRouter((props: RouteComponentProps<RouteParams>) => {
 
@@ -46,6 +47,37 @@ const Game = withRouter((props: RouteComponentProps<RouteParams>) => {
         }
     },
     []);
+
+    useEffect(() => {
+        if (appContext.state.userInfo && appContext.state.isTourOpen) {
+            const updated = GamesTour(trans);
+            updated.push({
+                selector: '',
+                content : ({ goTo }: any) => {
+                    return (
+                        <>
+                            <div>{trans('welcome_tutorial.games.content_5')}</div>
+                            <button
+                                className="tutorial-next-button"
+                                type="button"
+                                onClick={() => {
+                                    goTo(0);
+                                    history.push('/profile');
+                                }}
+                            >
+                                {trans('games.generic.next')}
+                            </button>
+                        </>
+                    );
+                },
+                style: {
+                    backgroundColor: '#f5f0e2',
+                },
+            });
+            appContext.actions.setCurrentTourSteps(updated);
+            appContext.actions.setTourOpenStatus(true);
+        }
+    }, []);
     return (
         <>
             { !selectedGame

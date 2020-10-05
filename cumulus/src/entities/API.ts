@@ -92,6 +92,7 @@ export interface UserData {
   fbAccessToken: string;
   wordFlipGamesRemaining: number;
   audioPlays: AudioPlays;
+  tourComplete: boolean;
 }
 
 export interface UpdatableUserAttributes {
@@ -114,6 +115,7 @@ export interface UpdatableUserAttributes {
   userActions?: Array<UserActions>;
   fbUserId?: string;
   wordFlipGamesRemaining?: number;
+  tourComplete?: boolean;
 }
 
 export interface StripeInvoiceSettings {

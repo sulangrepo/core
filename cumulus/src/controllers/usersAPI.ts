@@ -109,6 +109,7 @@ class UserAPI {
       fbAccessToken,
       wordFlipGamesRemaining,
       increaseAudioPlays,
+      tourComplete,
       id,
 
   }: {
@@ -126,6 +127,7 @@ class UserAPI {
     fbAccessToken?: string;
     wordFlipGamesRemaining?: number;
     increaseAudioPlays?: boolean;
+    tourComplete?: boolean;
     id: number;
   }): Promise<any> {
       await sulangAPI.setAuthCredentials();
@@ -147,6 +149,7 @@ class UserAPI {
                   fbAccessToken,
                   wordFlipGamesRemaining,
                   increaseAudioPlays,
+                  tourComplete,
               },
           );
           return response;

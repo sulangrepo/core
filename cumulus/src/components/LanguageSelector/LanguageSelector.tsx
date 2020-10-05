@@ -53,7 +53,7 @@ const LanguageSelector: React.FC = () => {
                 color="inherit"
             >
                 <Translate />
-                <span className={classes.languageName}>
+                <span className={`lang-label ${classes.languageName}`}>
                     {trans(appContext.state.currentLanguage.name)}
                 </span>
                 <KeyboardArrowDown />

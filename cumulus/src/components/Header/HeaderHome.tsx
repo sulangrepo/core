@@ -34,7 +34,7 @@ import LanguageSelector from '../LanguageSelector/LanguageSelector';
 import PersistentDrawerLeft from '../Drawer/Drawer';
 import authAPI from '../../controllers/authAPI';
 import { BreadCrumbsBar } from '../index';
-import { APP_TITLE, HOMEPAGE } from '../../utils/Constants';
+import { APP_TITLE, ExploreTour, HOMEPAGE } from '../../utils/Constants';
 
 const logo = require('../../images/logo.png');
 
@@ -128,6 +128,46 @@ export const HeaderHome = (props: HeaderProps) => {
             <Menu.Item
                 className={`menu-item ${appContext.state.darkModeOn && 'dark-mode-dropdown-text'}`}
             >
+                <button
+                    type="button"
+                    className="start-tour-button"
+                    onClick={() => {
+                        const tourSteps = ExploreTour(trans);
+                        tourSteps.push({
+                            selector: '',
+                            content : ({ goTo }: any) => {
+                                return (
+                                    <>
+                                        <div>{trans('welcome_tutorial.explore.content_8')}</div>
+                                        <button
+                                            className="tutorial-next-button"
+                                            type="button"
+                                            onClick={() => {
+                                                goTo(0);
+                                                history.push('/practice');
+                                            }}
+                                        >
+                                            {trans('games.generic.next')}
+                                        </button>
+                                    </>
+                                );
+                            },
+                            style: {
+                                backgroundColor: '#f5f0e2',
+                            },
+                        });
+                        appContext.actions.setCurrentTourSteps(tourSteps);
+                        history.push('/explore');
+                        appContext.actions.setTourOpenStatus(true);
+                        return setForceOverlayVisible(false);
+                    }}
+                >
+                    {trans('welcome_tutorial.show')}
+                </button>
+            </Menu.Item>
+            <Menu.Item
+                className={`menu-item ${appContext.state.darkModeOn && 'dark-mode-dropdown-text'}`}
+            >
                 <NavLink
                     to="#"
                     onClick={() => {
@@ -147,7 +187,11 @@ export const HeaderHome = (props: HeaderProps) => {
                 <div className={appContext.state.darkModeOn ? 'unique-header dark-mode-blue' : 'unique-header light-mode-blue'}>
                     <PersistentDrawerLeft />
                     <NavLink to="/">
-                        <img className="company-logo" alt="company-logo" src={logo} />
+                        <img
+                            className="company-logo"
+                            alt="company-logo"
+                            src={logo}
+                        />
                     </NavLink>
                     <NavLink to="/" className="company-name-wrapper">
                         <span
@@ -443,7 +487,7 @@ export const HeaderHome = (props: HeaderProps) => {
                                                             && (
                                                                 <Dropdown overlay={ProfileMenu} placement="bottomCenter">
                                                                     <IconButton
-                                                                        className={forceOverlayVisible ? 'fancy-icon-1 highlighted' : 'fancy-icon-1'}
+                                                                        className={forceOverlayVisible ? 'header-profile-image fancy-icon-1 highlighted' : 'header-profile-image fancy-icon-1'}
                                                                         style={{ marginTop: '10px' }}
                                                                         color="inherit"
                                                                         onClick={() => { return setForceOverlayVisible(!forceOverlayVisible); }}

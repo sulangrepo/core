@@ -9,12 +9,12 @@ class CardDataBloc extends ChangeNotifier {
 
   List<CardData> get cardData => _cardData;
 
-  set userAuth(List<CardData> value) {
+  set cardData(List<CardData> value) {
     _cardData = value;
     notifyListeners();
   }
 
-  handleUserAuthChange(List<CardData> value) {
+  handleCardDataChange(List<CardData> value) {
     _cardData = value;
     notifyListeners();
   }
