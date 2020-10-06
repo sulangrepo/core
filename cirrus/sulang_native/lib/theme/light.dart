@@ -25,5 +25,6 @@ ThemeData basicTheme() {
     primaryColor: salmonColor,
     secondaryHeaderColor: baseNavy,
     backgroundColor: baseBackground,
+    cardColor: stripe,
   );
 }

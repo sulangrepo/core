@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -5,7 +7,7 @@ import 'package:sulang_native/api/card_api.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/components/bottom_navigation_bar.dart';
+import 'package:sulang_native/theme/light.dart';
 
 class Explore extends StatefulWidget {
   @override
@@ -13,6 +15,69 @@ class Explore extends StatefulWidget {
 }
 
 class _ExploreState extends State<Explore> {
+  Widget buildListView(AsyncSnapshot snapshot, String targetCategory) {
+    return Expanded(
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: 100,
+        shrinkWrap: true,
+        itemBuilder: (BuildContext context, int index) {
+          final category = snapshot.data[index].classification;
+          final String imagePath = snapshot.data[index].image.split("/")[2];
+          final String assetName = 'images/$imagePath';
+          final Widget svg = SvgPicture.asset(
+            assetName,
+            semanticsLabel: imagePath,
+          );
+          if (category != targetCategory) {}
+          if (category == targetCategory)
+            return Card(
+              color: basicTheme().cardColor,
+              child: InkWell(
+                splashColor: Colors.blue.withAlpha(30),
+                onTap: () => {
+                  Navigator.pushNamed(
+                      context, "/explore/${snapshot.data[index].id}")
+                },
+                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                  Row(
+                    children: [
+                      Container(
+                          width: 100,
+                          child: Center(
+                            child: Text(
+                              snapshot.data[index].en.word,
+                              overflow: TextOverflow.fade,
+                              style: TextStyle(
+                                fontFamily: 'Electrolize',
+                                color: basicTheme().backgroundColor,
+                              ),
+                            ),
+                          )),
+                    ],
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        child: svg,
+                        width: 20,
+                      ),
+                    ],
+                  ),
+                ]),
+              ),
+            );
+          else {
+            return Container();
+          }
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final UserBloc userBloc = Provider.of<UserBloc>(context);
@@ -35,43 +100,175 @@ class _ExploreState extends State<Explore> {
               if (!userBloc.userAuth.user.nativeUpdated) {
                 return Container();
               } else {
-                return ListView.builder(
-                  itemCount: 364,
-                  itemBuilder: (BuildContext context, int index) {
-                    final String imagePath =
-                        snapshot.data[index].image.split("/")[2];
-                    final String assetName = 'images/$imagePath';
-                    final Widget svg = SvgPicture.asset(
-                      assetName,
-                      semanticsLabel: imagePath,
-                    );
-                    return ListTile(
-                        onTap: () => {
-                              Navigator.pushNamed(context,
-                                  "/explore/${snapshot.data[index].id}")
-                            },
-                        title: Text(
-                          snapshot.data[index].en.word,
-                          style: TextStyle(
-                            fontFamily: 'Electrolize',
-                          ),
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  "Shopping",
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize', fontSize: 22),
+                                ),
+                              ],
+                            ),
+                            Expanded(
+                                child: Padding(
+                                    padding: EdgeInsets.only(
+                                        top: 30, left: 10, right: 10),
+                                    child: Column(
+                                      children: [
+                                        buildListView(snapshot, "shopping")
+                                      ],
+                                    )))
+                          ],
                         ),
-                        subtitle: Text(
-                          snapshot.data[index].zhT.word,
-                          style: TextStyle(
-                            fontFamily: 'Electrolize',
-                          ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Row(
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  "Social",
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize', fontSize: 22),
+                                ),
+                              ],
+                            ),
+                            Expanded(
+                                child: Padding(
+                                    padding: EdgeInsets.only(
+                                        top: 30, left: 10, right: 10),
+                                    child: Column(
+                                      children: [
+                                        buildListView(
+                                            snapshot, "social_relationships")
+                                      ],
+                                    )))
+                          ],
                         ),
-                        leading: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minWidth: 35,
-                            minHeight: 35,
-                            maxWidth: 35,
-                            maxHeight: 35,
-                          ),
-                          child: svg,
-                        ));
-                  },
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                          padding: EdgeInsets.all(20),
+                          child: Row(
+                            children: [
+                              Column(
+                                children: [
+                                  Text(
+                                    "Technology",
+                                    style: TextStyle(
+                                        fontFamily: 'Electrolize',
+                                        fontSize: 22),
+                                  ),
+                                ],
+                              ),
+                              Expanded(
+                                  child: Padding(
+                                      padding: EdgeInsets.only(
+                                          top: 30, left: 10, right: 10),
+                                      child: Column(
+                                        children: [
+                                          buildListView(snapshot, "technology")
+                                        ],
+                                      )))
+                            ],
+                          )),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Row(
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  "Food",
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize', fontSize: 22),
+                                ),
+                              ],
+                            ),
+                            Expanded(
+                                child: Padding(
+                                    padding: EdgeInsets.only(
+                                        top: 30, left: 10, right: 10),
+                                    child: Column(
+                                      children: [
+                                        buildListView(snapshot, "food")
+                                      ],
+                                    ))),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Row(
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  "Text Phrases",
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize', fontSize: 22),
+                                ),
+                              ],
+                            ),
+                            Expanded(
+                                child: Padding(
+                                    padding: EdgeInsets.only(
+                                        top: 30, left: 10, right: 10),
+                                    child: Column(
+                                      children: [
+                                        buildListView(snapshot, "phrases_text")
+                                      ],
+                                    ))),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: Row(
+                          children: [
+                            Column(
+                              children: [
+                                Text(
+                                  "Mental",
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize', fontSize: 22),
+                                ),
+                              ],
+                            ),
+                            Expanded(
+                                child: Padding(
+                                    padding: EdgeInsets.only(
+                                        top: 30, left: 10, right: 10),
+                                    child: Column(
+                                      children: [
+                                        buildListView(snapshot, "mental_personality")
+                                      ],
+                                    ))),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               }
             } else {
