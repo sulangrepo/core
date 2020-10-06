@@ -26,5 +26,6 @@ ThemeData basicTheme() {
     secondaryHeaderColor: baseNavy,
     backgroundColor: baseBackground,
     cardColor: stripe,
+    scaffoldBackgroundColor: stripe
   );
 }
