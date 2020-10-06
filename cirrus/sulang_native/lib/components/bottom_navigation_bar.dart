@@ -9,14 +9,13 @@ class BottomNavBar extends StatelessWidget {
     final NavBloc navBloc = Provider.of<NavBloc>(context);
 
     return BottomNavigationBar(
-
         currentIndex: navBloc.navIndex,
         items: [
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.explore,
                 color: basicTheme().backgroundColor,
-                ),
+              ),
               title: Text(
                 'Explore',
                 style: TextStyle(
@@ -24,13 +23,12 @@ class BottomNavBar extends StatelessWidget {
                   color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: basicTheme().cardColor
-              ),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.gamepad,
                 color: basicTheme().backgroundColor,
-                ),
+              ),
               title: Text(
                 'Practice',
                 style: TextStyle(
@@ -43,7 +41,7 @@ class BottomNavBar extends StatelessWidget {
               icon: Icon(
                 Icons.camera,
                 color: basicTheme().backgroundColor,
-                ),
+              ),
               title: Text(
                 'Search',
                 style: TextStyle(
@@ -56,7 +54,7 @@ class BottomNavBar extends StatelessWidget {
             icon: Icon(
               Icons.person,
               color: basicTheme().backgroundColor,
-              ),
+            ),
             title: Text(
               'Profile',
               style: TextStyle(
@@ -69,7 +67,20 @@ class BottomNavBar extends StatelessWidget {
         ],
         onTap: (index) {
           navBloc.handleNavChange(index);
-        }
-        );
+          switch (index) {
+            case 0:
+              Navigator.pushNamed(context, "/home");
+              break;
+            case 1:
+              Navigator.pushNamed(context, "/practice");
+              break;
+            case 2:
+              Navigator.pushNamed(context, "/search");
+              break;
+            case 3:
+              Navigator.pushNamed(context, "/profile");
+              break;
+          }
+        });
   }
 }
