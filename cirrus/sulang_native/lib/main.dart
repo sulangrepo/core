@@ -4,12 +4,9 @@ import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/nav_bloc.dart';
+import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/containers/explore.dart';
-import 'package:sulang_native/containers/home.dart';
-import 'package:sulang_native/containers/login.dart';
-import 'package:sulang_native/containers/profile.dart';
-import 'package:sulang_native/containers/register.dart';
+import 'package:sulang_native/routes/route_generator.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -27,7 +24,8 @@ class SulangNative extends StatelessWidget {
         ChangeNotifierProvider<AuthBloc>.value(value: AuthBloc()),
         ChangeNotifierProvider<UserBloc>.value(value: UserBloc()),
         ChangeNotifierProvider<CardDataBloc>.value(value: CardDataBloc()),
-        ChangeNotifierProvider<NavBloc>.value(value: NavBloc(),)
+        ChangeNotifierProvider<NavBloc>.value(value: NavBloc(),),
+        ChangeNotifierProvider<SingleCardBloc>.value(value: SingleCardBloc(),)
       ],
       child: MaterialApp(
       title: 'Sulang',
@@ -54,11 +52,7 @@ class SulangNative extends StatelessWidget {
         }
         return supportedLocales.first;
       },
-      routes: {
-        '/login': (context) => Login(),
-        '/register': (context)=> Register(),
-        '/home': (context) => Home(),
-      },
+      onGenerateRoute: RouteGenerator.generateRoute,
       )
     );
   }

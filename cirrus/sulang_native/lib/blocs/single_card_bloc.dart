@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:sulang_native/models/card.dart';
+import 'package:sulang_native/models/card_set.dart';
 
 class SingleCardBloc extends ChangeNotifier {
-  CardData _cardData;
+  CardSet _cardSet;
 
-  CardData get cardData => _cardData;
+  CardSet get cardSet => _cardSet;
 
-  set cardData(CardData value) {
-    _cardData = value;
+  set cardSet(CardSet value) {
+    _cardSet = value;
     notifyListeners();
   }
 
-  handleCardDataChange(CardData value) {
-    _cardData = value;
+  handleSingleCardChange(CardSet value) {
+    _cardSet = value;
     notifyListeners();
   }
 }

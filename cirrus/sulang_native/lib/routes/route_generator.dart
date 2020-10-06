@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:sulang_native/containers/card.dart';
+import 'package:sulang_native/containers/home.dart';
+import 'package:sulang_native/containers/login.dart';
+// SRC: https://resocoder.com/2019/04/27/flutter-routes-navigation-parameters-named-routes-ongenerateroute/
+class RouteGenerator {
+ static Route<dynamic> generateRoute(RouteSettings settings) {
+    // Getting arguments passed in while calling Navigator.pushNamed
+    final args = settings.arguments;
+
+    switch (settings.name) {
+      case '/':
+        return MaterialPageRoute(builder: (_) => Login());
+      case '/login':
+          return MaterialPageRoute(builder: (_) => Login());
+      case '/home':
+          return MaterialPageRoute(builder: (_) => Home());
+      case '/card':
+          return MaterialPageRoute(builder: (_) => SingleCardView(data: args));
+      default:
+        // If there is no such named route in the switch statement, e.g. /third
+        return _errorRoute();
+    }
+  }
+
+  static Route<dynamic> _errorRoute() {
+    return MaterialPageRoute(builder: (_) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text('Error'),
+        ),
+        body: Center(
+          child: Text('ERROR'),
+        ),
+      );
+    });
+  }
+
+}
+

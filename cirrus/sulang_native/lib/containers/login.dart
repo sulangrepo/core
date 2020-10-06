@@ -143,7 +143,7 @@ class _LoginState extends State<Login> {
                           if (response != null && response.statusCode == 200){
                               userBloc.handleUserAuthChange(UserAuth.fromJson(jsonDecode(response.body))),
                               authBloc.updateCookie(response),
-                              Navigator.pushNamed(context, '/home')
+                              Navigator.pushNamed(context, '/home', arguments: "")
                             }
                         })
                   },
