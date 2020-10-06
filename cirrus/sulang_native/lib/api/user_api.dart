@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
+import 'package:sulang_native/api/constants.dart';
 import 'package:sulang_native/api/request.dart';
 import 'package:http/http.dart' as http;
 import 'package:sulang_native/models/updatable_user_attributes.dart';
 
 Future<http.Response> updateUser(
     String xsrf, String cookie, UpdatableUserAttributes userData) async {
-  final url = baseURL + "/users/${userData.id}";
+  final url = BASE_URL + "/users/${userData.id}";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -40,7 +41,7 @@ Future<bool> uploadProfileImage(
     String xsrf, String cookie, PickedFile image, int userId) async {
   final bytes = await image.readAsBytes();
   final uri = base64Encode(bytes);
-  final url = baseURL + "/users/$userId/image";
+  final url = BASE_URL + "/users/$userId/image";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -61,7 +62,7 @@ Future<bool> uploadProfileImage(
 
 Future<Uint8List> retrieveProfileImage(
     String xsrf, String cookie, int userId) async {
-  final url = baseURL + "/users/$userId/image";
+  final url = BASE_URL + "/users/$userId/image";
   try {
     final res = await http.get(
       url,
@@ -84,7 +85,7 @@ Future<Uint8List> retrieveProfileImage(
 
 Future<http.Response> checkUsernameAvailability(
     String xsrf, String cookie, int userId, String username) async {
-  final url = baseURL + "/users/$userId";
+  final url = BASE_URL + "/users/$userId";
   try {
     final res = await http.post(url, headers: {
       "X-Xsrf-Guard": xsrf,

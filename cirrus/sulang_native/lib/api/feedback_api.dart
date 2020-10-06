@@ -1,9 +1,10 @@
+import 'package:sulang_native/api/constants.dart';
 import 'package:sulang_native/api/request.dart';
 import 'package:http/http.dart' as http;
 
 Future<http.Response> createNewWordFeedback(String xsrf, String cookie,
     String userId, String suggestedWord, String suggestedDefNative) async {
-  final url = baseURL + "/feedback/new";
+  final url = BASE_URL + "/feedback/new";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -27,7 +28,7 @@ Future<http.Response> createdTargetedWordFeedback(
     int wordId,
     String suggestedWord,
     String suggestedDefNative) async {
-  final url = baseURL + "/feedback/targeted";
+  final url = BASE_URL + "/feedback/targeted";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",

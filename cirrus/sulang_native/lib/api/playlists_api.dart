@@ -1,11 +1,11 @@
-import 'package:sulang_native/api/request.dart';
+import 'package:sulang_native/api/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/models/user.dart';
 
 Future<http.Response> createPlaylist(String xsrf, String cookie, int userId,
     String name, List<CardData> cardData) async {
-  final url = baseURL + "/playlists";
+  final url = BASE_URL + "/playlists";
   try {
     final res = http.post(
       url,
@@ -29,7 +29,7 @@ Future<http.Response> createPlaylist(String xsrf, String cookie, int userId,
 
 Future<http.Response> fetchPlaylist(
     String xsrf, String cookie, int playlistId) async {
-  final url = baseURL + "/playlists/$playlistId";
+  final url = BASE_URL + "/playlists/$playlistId";
   try {
     final res = http.get(
       url,
@@ -48,7 +48,7 @@ Future<http.Response> fetchPlaylist(
 
 Future<http.Response> fetchUserPlaylists(
     String xsrf, String cookie, int userId, int playlistId) async {
-  final url = baseURL + "/users/$userId/playlists/$playlistId";
+  final url = BASE_URL + "/users/$userId/playlists/$playlistId";
   try {
     final res = http.get(
       url,
@@ -80,7 +80,7 @@ Future<http.Response> updatePlaylist(
   Timestamp bestWFCompletionTime,
   int wordAccuracyScore,
 ) async {
-  final url = baseURL + "/users/$userId/playlists/$playlistId";
+  final url = BASE_URL + "/users/$userId/playlists/$playlistId";
   try {
     final res = http.patch(url, headers: {
       "Accept": "Application/json",
@@ -106,7 +106,7 @@ Future<http.Response> updatePlaylist(
 
 Future<http.Response> deletePlaylist(
     String xsrf, String cookie, int playlistId) async {
-  final url = baseURL + "/playlists/$playlistId";
+  final url = BASE_URL + "/playlists/$playlistId";
   try {
     final res = http.delete(
       url,
