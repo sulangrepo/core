@@ -1,10 +1,10 @@
-import 'package:sulang_native/api/request.dart';
+import 'package:sulang_native/api/constants.dart';
 import 'package:sulang_native/models/card.dart';
 import 'package:http/http.dart' as http;
 import 'package:sulang_native/models/card_set.dart';
 
 Future<List<CardSet>> fetchCards(String xsrf, String cookie) async {
-  final url = baseURL + "/words";
+  final url = BASE_URL + "/words";
   try {
     final res = await http.get(
       url,
@@ -29,7 +29,7 @@ Future<List<CardSet>> fetchCards(String xsrf, String cookie) async {
 }
 
 Future<List<CardSet>> fetchCardsWithKeywordSearch(String xsrf, String cookie, String nativeLanguage, String learningLanguage, String search) async {
-  final url = baseURL + "/search?nativeLanguage=$nativeLanguage&learningLanguage=$learningLanguage&search=$search";
+  final url = BASE_URL + "/search?nativeLanguage=$nativeLanguage&learningLanguage=$learningLanguage&search=$search";
   try {
     final res = await http.get(
       url,
@@ -54,7 +54,7 @@ Future<List<CardSet>> fetchCardsWithKeywordSearch(String xsrf, String cookie, St
 }
 
 Future<CardData> fetchCard(String xsrf, String cookie, int id) async {
-  final url = baseURL + "/words/$id";
+  final url = BASE_URL + "/words/$id";
   try {
     final res = await http.get(
       url,

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sulang_native/api/request.dart';
+import 'package:sulang_native/api/constants.dart';
 import 'package:http/http.dart' as http;
 
 
   Future<http.Response> registerUser(TextEditingValue name, email, password) async {
-    final url = baseURL + "/users";
+    final url = BASE_URL + "/users";
 
     final Map<String, dynamic> map = {};
     map['name'] = name.text;
@@ -28,7 +28,7 @@ import 'package:http/http.dart' as http;
   }
 
   Future<http.Response> handleLogin() async {
-    final url = baseURL + "/login";
+    final url = BASE_URL + "/login";
     final Map<String, dynamic> map = {};
     map['email'] = "mwong17@cmc.edu";
     map['password'] = "Password1234!!!";
@@ -51,7 +51,7 @@ import 'package:http/http.dart' as http;
 
 Future<http.Response> loginFBUser(String accessToken, String email, String name,
     String picture, String fbUserId) async {
-  final url = baseURL + "/login/feedback";
+  final url = BASE_URL + "/login/feedback";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -69,7 +69,7 @@ Future<http.Response> loginFBUser(String accessToken, String email, String name,
 }
 
 Future<http.Response> getGoogleAuthURL() async {
-  final url = baseURL + "/login/login/google";
+  final url = BASE_URL + "/login/login/google";
   try {
     final res = await http.post(
       url,
@@ -84,7 +84,7 @@ Future<http.Response> getGoogleAuthURL() async {
 }
 
 Future<http.Response> loginGoogleUser(String code, String state) async {
-  final url = baseURL + "/login/google";
+  final url = BASE_URL + "/login/google";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -99,7 +99,7 @@ Future<http.Response> loginGoogleUser(String code, String state) async {
 }
 
 Future<http.Response> logoutUser() async {
-  final url = baseURL + "/logout";
+  final url = BASE_URL + "/logout";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
@@ -112,7 +112,7 @@ Future<http.Response> logoutUser() async {
 
 Future<http.Response> handleUserPasswordChange(String xsrf, String cookie,
     String email, String oldPassword, String newPassword) async {
-  final url = baseURL + "/passwordChange";
+  final url = BASE_URL + "/passwordChange";
   try {
     final res = await http.post(url, headers: {
       "Accept": "Application/json",
