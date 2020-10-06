@@ -15,56 +15,56 @@ class BottomNavBar extends StatelessWidget {
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.explore,
-                color: Colors.black,
+                color: basicTheme().backgroundColor,
                 ),
               title: Text(
                 'Explore',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white
+              backgroundColor: basicTheme().cardColor
               ),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.gamepad,
-                color: Colors.black,
+                color: basicTheme().backgroundColor,
                 ),
               title: Text(
                 'Practice',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.camera,
-                color: Colors.black,
+                color: basicTheme().backgroundColor,
                 ),
               title: Text(
                 'Search',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
             icon: Icon(
               Icons.person,
-              color: Colors.black,
+              color: basicTheme().backgroundColor,
               ),
             title: Text(
               'Profile',
               style: TextStyle(
                 fontFamily: 'Electrolize',
-                color: Colors.black,
+                color: basicTheme().backgroundColor,
               ),
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: basicTheme().cardColor,
           ),
         ],
         onTap: (index) {
