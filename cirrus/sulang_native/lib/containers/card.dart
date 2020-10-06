@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:sulang_native/components/bottom_navigation_bar.dart';
 import 'package:sulang_native/models/card_set.dart';
 
 class SingleCardView extends StatelessWidget {
   final CardSet data;
-
   SingleCardView({
     Key key,
     @required this.data,
@@ -11,11 +11,11 @@ class SingleCardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(data);
     return Scaffold(
       body: Container(
         child: Text(data.en.word),
-      ), // new
+      ),
+      bottomNavigationBar: BottomNavBar(), // new
     );
   }
 }
