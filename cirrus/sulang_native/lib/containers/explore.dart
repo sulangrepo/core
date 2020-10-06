@@ -105,7 +105,17 @@ class _ExploreState extends State<Explore> {
                     hasScrollBody: false,
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height*1.3,
-                      child: Column(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
+                            colors: [
+                            basicTheme().scaffoldBackgroundColor,
+                            basicTheme().primaryColor,
+                          ])
+                        ),
+                        child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.max,
                         children: [
@@ -117,12 +127,19 @@ class _ExploreState extends State<Explore> {
                                 children: [
                                   Column(
                                     children: [
+                                      Container(
+                                      width: 100,
+                                      child: 
                                       Text(
                                         "Shopping",
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
-                                            fontSize: 22),
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w600,
+                                            color: basicTheme().backgroundColor
+                                            ),
                                       ),
+                                      )
                                     ],
                                   ),
                                   Expanded(
@@ -146,12 +163,19 @@ class _ExploreState extends State<Explore> {
                                 children: [
                                   Column(
                                     children: [
+                                      Container(
+                                        width: 100,
+                                        child: 
                                       Text(
                                         "Social",
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
-                                            fontSize: 22),
-                                      ),
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w600,
+                                            color: basicTheme().backgroundColor
+                                            ),
+                                      ),                                                                                
+                                      )
                                     ],
                                   ),
                                   Expanded(
@@ -175,12 +199,18 @@ class _ExploreState extends State<Explore> {
                                   children: [
                                     Column(
                                       children: [
-                                        Text(
-                                          "Technology",
+                                        Container(width: 100,
+                                        child: Text(
+                                          "Tech",
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
-                                              fontSize: 22),
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w600,
+                                              color: basicTheme().backgroundColor
+                                              ),
                                         ),
+                                        
+                                        )
                                       ],
                                     ),
                                     Expanded(
@@ -203,12 +233,18 @@ class _ExploreState extends State<Explore> {
                                 children: [
                                   Column(
                                     children: [
+                                      Container(width: 100,
+                                      child:
                                       Text(
                                         "Food",
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
-                                            fontSize: 22),
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w600,
+                                            color: basicTheme().backgroundColor
+                                            ),
                                       ),
+                                      )
                                     ],
                                   ),
                                   Expanded(
@@ -231,12 +267,18 @@ class _ExploreState extends State<Explore> {
                                 children: [
                                   Column(
                                     children: [
-                                      Text(
+                                      Container(width: 100,
+                                      child: Text(
                                         "Text Phrases",
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
-                                            fontSize: 22),
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w600,
+                                            color: basicTheme().backgroundColor
+                                            ),
                                       ),
+                                      
+                                      )
                                     ],
                                   ),
                                   Expanded(
@@ -260,12 +302,19 @@ class _ExploreState extends State<Explore> {
                                 children: [
                                   Column(
                                     children: [
-                                      Text(
+                                      Container(
+                                        width: 100,
+                                      child: Text(
                                         "Mental",
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
-                                            fontSize: 22),
+                                            fontSize: 20,
+                                            color: basicTheme().backgroundColor,
+                                            fontWeight: FontWeight.w600
+                                            ),
                                       ),
+
+                                      )
                                     ],
                                   ),
                                   Expanded(
@@ -286,6 +335,7 @@ class _ExploreState extends State<Explore> {
                       ),
                     ),
                   )
+                  ),
                 ]);
               }
             } else {
