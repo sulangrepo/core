@@ -15,6 +15,7 @@ class Explore extends StatefulWidget {
 }
 
 class _ExploreState extends State<Explore> {
+
   Widget buildListView(AsyncSnapshot snapshot, String targetCategory) {
     return Expanded(
       child: ListView.builder(
@@ -29,7 +30,6 @@ class _ExploreState extends State<Explore> {
             assetName,
             semanticsLabel: imagePath,
           );
-          if (category != targetCategory) {}
           if (category == targetCategory)
             return Card(
               color: basicTheme().cardColor,
@@ -78,6 +78,43 @@ class _ExploreState extends State<Explore> {
     );
   }
 
+  Widget buildSingleRow(AsyncSnapshot snapshot, String headerTitle, String catagory) {
+                          return Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.all(20),
+                              child: Row(
+                                children: [
+                                  Column(
+                                    children: [
+                                      Container(width: 120,
+                                      child:
+                                      Text(
+                                        headerTitle,
+                                        style: TextStyle(
+                                            fontFamily: 'Electrolize',
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w600,
+                                            color: basicTheme().backgroundColor
+                                            ),
+                                      ),
+                                      )
+                                    ],
+                                  ),
+                                  Expanded(
+                                      child: Padding(
+                                          padding: EdgeInsets.only(
+                                              top: 30, left: 10, right: 10),
+                                          child: Column(
+                                            children: [
+                                              buildListView(snapshot, catagory)
+                                            ],
+                                          ))),
+                                ],
+                              ),
+                            ),
+                          );
+  }
+
   @override
   Widget build(BuildContext context) {
     final UserBloc userBloc = Provider.of<UserBloc>(context);
@@ -104,7 +141,7 @@ class _ExploreState extends State<Explore> {
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: SizedBox(
-                      height: MediaQuery.of(context).size.height*1.3,
+                      height: MediaQuery.of(context).size.height*2.5,
                       child: Container(
                         decoration: BoxDecoration(
                           gradient: new LinearGradient(
@@ -119,218 +156,18 @@ class _ExploreState extends State<Explore> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         mainAxisSize: MainAxisSize.max,
                         children: [
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                      width: 100,
-                                      child: 
-                                      Text(
-                                        "Shopping",
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w600,
-                                            color: basicTheme().backgroundColor
-                                            ),
-                                      ),
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(
-                                                  snapshot, "shopping")
-                                            ],
-                                          )))
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                        width: 100,
-                                        child: 
-                                      Text(
-                                        "Social",
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w600,
-                                            color: basicTheme().backgroundColor
-                                            ),
-                                      ),                                                                                
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(snapshot,
-                                                  "social_relationships")
-                                            ],
-                                          )))
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                                padding: EdgeInsets.all(20),
-                                child: Row(
-                                  children: [
-                                    Column(
-                                      children: [
-                                        Container(width: 100,
-                                        child: Text(
-                                          "Tech",
-                                          style: TextStyle(
-                                              fontFamily: 'Electrolize',
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.w600,
-                                              color: basicTheme().backgroundColor
-                                              ),
-                                        ),
-                                        
-                                        )
-                                      ],
-                                    ),
-                                    Expanded(
-                                        child: Padding(
-                                            padding: EdgeInsets.only(
-                                                top: 30, left: 10, right: 10),
-                                            child: Column(
-                                              children: [
-                                                buildListView(
-                                                    snapshot, "technology")
-                                              ],
-                                            )))
-                                  ],
-                                )),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(width: 100,
-                                      child:
-                                      Text(
-                                        "Food",
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w600,
-                                            color: basicTheme().backgroundColor
-                                            ),
-                                      ),
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(snapshot, "food")
-                                            ],
-                                          ))),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(width: 100,
-                                      child: Text(
-                                        "Text Phrases",
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w600,
-                                            color: basicTheme().backgroundColor
-                                            ),
-                                      ),
-                                      
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(
-                                                  snapshot, "phrases_text")
-                                            ],
-                                          ))),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(
-                                        width: 100,
-                                      child: Text(
-                                        "Mental",
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            color: basicTheme().backgroundColor,
-                                            fontWeight: FontWeight.w600
-                                            ),
-                                      ),
-
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(snapshot,
-                                                  "mental_personality")
-                                            ],
-                                          ))),
-                                ],
-                              ),
-                            ),
-                          ),
+                          buildSingleRow(snapshot, "Shopping", "shopping"),
+                          buildSingleRow(snapshot, "Social", "social_relationships"),
+                          buildSingleRow(snapshot, "Text Phrases", "phrases_text"),
+                          buildSingleRow(snapshot, "Appearance", "physical_appearance"),
+                          buildSingleRow(snapshot, "Personality", "mental_personality"),
+                          buildSingleRow(snapshot, "Emotion", "mental_emotion"),
+                          buildSingleRow(snapshot, "Tech", "technology"),
+                          buildSingleRow(snapshot, "Food", "food"),
+                          buildSingleRow(snapshot, "Work", "work"),
+                          buildSingleRow(snapshot, "Giongo", "giongo"),
+                          buildSingleRow(snapshot, "Gitaigo", "gitaigo"),
+                          buildSingleRow(snapshot, "Kansai-ben", "kansai_ben"),
                         ],
                       ),
                     ),
