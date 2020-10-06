@@ -6,7 +6,9 @@ import 'package:provider/provider.dart';
 import 'package:sulang_native/api/card_api.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
+import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/theme/light.dart';
 
 class Explore extends StatefulWidget {
@@ -36,8 +38,9 @@ class _ExploreState extends State<Explore> {
               child: InkWell(
                 splashColor: Colors.blue.withAlpha(30),
                 onTap: () => {
+                  SingleCardBloc().handleSingleCardChange(snapshot.data[index]),
                   Navigator.pushNamed(
-                      context, "/explore/${snapshot.data[index].id}")
+                      context, "/card", arguments: snapshot.data[index])
                 },
                 child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                   Row(
@@ -120,6 +123,7 @@ class _ExploreState extends State<Explore> {
     final UserBloc userBloc = Provider.of<UserBloc>(context);
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
+    final SingleCardBloc singleCardBloc = Provider.of<SingleCardBloc>(context);
 
     if (cardDataBloc.cardData == null) {
       return Scaffold(
