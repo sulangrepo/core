@@ -33,8 +33,18 @@ class _LoginState extends State<Login> {
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
-      backgroundColor: basicTheme().backgroundColor,
-      body: Column(
+      body: Container(
+        decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
+                            colors: [
+                            basicTheme().scaffoldBackgroundColor,
+                            basicTheme().primaryColor,
+                          ]
+                          ),
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
@@ -46,7 +56,7 @@ class _LoginState extends State<Login> {
                   fontFamily: 'Electrolize',
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  color: basicTheme().secondaryHeaderColor),
+                  color: basicTheme().backgroundColor),
             ),
             padding: EdgeInsets.only(top: 50),
           ),
@@ -154,10 +164,11 @@ class _LoginState extends State<Login> {
                       child: Center(
                     child: Text(
                       AppLocalizations.of(context)
-                          .trans('register.already_have_account'),
+                          .trans('login.no_account'),
                       style: TextStyle(
                         fontSize: 15,
                         color: basicTheme().secondaryHeaderColor,
+                        fontWeight: FontWeight.w500,
                         fontFamily: 'Electrolize',
                       ),
                     ),
@@ -169,6 +180,7 @@ class _LoginState extends State<Login> {
             ),
           )
         ],
+      ),
       ),
     );
   }
