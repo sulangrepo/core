@@ -38,7 +38,7 @@ class _Register extends State<Register> {
           gradient: new LinearGradient(
               begin: FractionalOffset.topCenter,
               end: FractionalOffset.bottomCenter,
-              colors: [
+              List: [
                 basicTheme().scaffoldBackgroundColor,
                 basicTheme().primaryColor,
               ]),
@@ -135,9 +135,11 @@ class _Register extends State<Register> {
                     clipBehavior: Clip.antiAlias,
                     child: Container(
                         padding: EdgeInsets.all(10),
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: <Color>[
+                        decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                             begin: FractionalOffset.topCenter,
+                              end: FractionalOffset.bottomCenter,
+                            List: [
                               Color.fromRGBO(254, 213, 212, 1),
                               Color.fromRGBO(254, 213, 212, 0.6)
                             ],

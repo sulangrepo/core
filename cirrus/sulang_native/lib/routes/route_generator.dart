@@ -4,6 +4,8 @@ import 'package:sulang_native/containers/home.dart';
 import 'package:sulang_native/containers/login.dart';
 import 'package:sulang_native/containers/profile.dart';
 import 'package:sulang_native/containers/register.dart';
+import 'package:sulang_native/containers/settings.dart';
+import 'package:sulang_native/containers/subscription.dart';
 // SRC: https://resocoder.com/2019/04/27/flutter-routes-navigation-parameters-named-routes-ongenerateroute/
 class RouteGenerator {
  static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -27,6 +29,10 @@ class RouteGenerator {
           return MaterialPageRoute(builder: (_) => Home());
       case '/card':
           return MaterialPageRoute(builder: (_) => SingleCardView(data: args));
+      case '/subscription':
+        return MaterialPageRoute(builder: (_) => Subscription());
+      case '/settings':
+        return MaterialPageRoute(builder: (_) => Settings());
       default:
         // If there is no such named route in the switch statement, e.g. /third
         return _errorRoute();
