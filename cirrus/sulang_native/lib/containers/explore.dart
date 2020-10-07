@@ -8,6 +8,7 @@ import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/theme/light.dart';
 
@@ -134,7 +135,7 @@ class _ExploreState extends State<Explore> {
               if (snapshot.data == null) {
                 return Container(
                   child: Center(
-                    child: CircularProgressIndicator(),
+                    child: SulangProgressIndicator(),
                   ),
                 );
               }
@@ -180,7 +181,7 @@ class _ExploreState extends State<Explore> {
                 ]);
               }
             } else {
-              return CircularProgressIndicator();
+              return SulangProgressIndicator();
             }
           },
         ),
