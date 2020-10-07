@@ -7,6 +7,7 @@ import 'package:sulang_native/blocs/nav_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/ui_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/containers/login.dart';
 import 'package:sulang_native/routes/route_generator.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -32,8 +33,7 @@ class SulangNative extends StatelessWidget {
       child: MaterialApp(
       title: 'Sulang',
       theme: basicTheme(),
-      home: MyHomePage(title: 'Sulang Home Page'),
-      initialRoute: '/login',
+      home: Login(),
       supportedLocales: [
         Locale('en', 'US'),
         Locale('ja', 'JA'),
