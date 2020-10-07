@@ -72,8 +72,9 @@ class _Register extends State<Register> {
                         blurRadius: 20.0,
                         offset: Offset(0, 10))
                   ]),
-                  child: TextField(
+                  child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
                         hintText: "Name",
                         hintStyle: TextStyle(
@@ -90,8 +91,9 @@ class _Register extends State<Register> {
                         blurRadius: 20.0,
                         offset: Offset(0, 10))
                   ]),
-                  child: TextField(
+                  child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
                         hintText: "Email",
                         hintStyle: TextStyle(
@@ -108,14 +110,16 @@ class _Register extends State<Register> {
                         blurRadius: 20.0,
                         offset: Offset(0, 10))
                   ]),
-                  child: TextField(
+                  child: TextFormField(
                     decoration: InputDecoration(
+                        contentPadding: EdgeInsets.only(left: 10),
                         border: InputBorder.none,
                         hintText: "Password",
                         hintStyle: TextStyle(
                             color: Colors.grey[400],
                             fontFamily: 'Electrolize')),
                     controller: passwordController,
+                    obscureText: true,
                   ),
                 ),
                 SizedBox(

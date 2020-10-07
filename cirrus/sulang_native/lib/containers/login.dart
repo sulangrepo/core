@@ -35,152 +35,154 @@ class _LoginState extends State<Login> {
       resizeToAvoidBottomPadding: false,
       body: Container(
         decoration: BoxDecoration(
-                          gradient: new LinearGradient(
-                            begin: FractionalOffset.topCenter,
-                            end: FractionalOffset.bottomCenter,
-                            colors: [
-                            basicTheme().scaffoldBackgroundColor,
-                            basicTheme().primaryColor,
-                          ]
-                          ),
+          gradient: new LinearGradient(
+              begin: FractionalOffset.topCenter,
+              end: FractionalOffset.bottomCenter,
+              colors: [
+                basicTheme().scaffoldBackgroundColor,
+                basicTheme().primaryColor,
+              ]),
         ),
         child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          Container(
-            height: 150,
-            child: Text(
-              AppLocalizations.of(context).trans('login.header'),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontFamily: 'Electrolize',
-                  fontSize: 40,
-                  fontWeight: FontWeight.bold,
-                  color: basicTheme().backgroundColor),
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              height: 150,
+              child: Text(
+                AppLocalizations.of(context).trans('login.header'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontFamily: 'Electrolize',
+                    fontSize: 40,
+                    fontWeight: FontWeight.bold,
+                    color: basicTheme().backgroundColor),
+              ),
+              padding: EdgeInsets.only(top: 50),
             ),
-            padding: EdgeInsets.only(top: 50),
-          ),
-          Padding(
-            padding: EdgeInsets.all(30.0),
-            child: Column(
-              children: <Widget>[
-                Container(
-                  padding: EdgeInsets.all(10),
-                  decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                    BoxShadow(
-                        color: Color.fromRGBO(143, 148, 251, 0.2),
-                        blurRadius: 20.0,
-                        offset: Offset(0, 10))
-                  ]),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 10),
-                        border: InputBorder.none,
-                        hintText:
-                            AppLocalizations.of(context).trans('label.email'),
-                        hintStyle: TextStyle(
-                            color: Colors.grey[400],
-                            fontFamily: 'Electrolize')),
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontFamily: 'Electrolize',
-                    ),
-                    controller: usernameController,
-                    onChanged: (value) => {authBloc.handleEmailChange(value)},
-                    // TODO: Adjust validator
-                    validator: (val) =>
-                        val.length < 6 ? 'Email too short.' : null,
-                  ),
-                ),
-                Container(
-                  padding: EdgeInsets.all(8.0),
-                  decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                    BoxShadow(
-                        color: Color.fromRGBO(143, 148, 251, 0.2),
-                        blurRadius: 20.0,
-                        offset: Offset(0, 10))
-                  ]),
-                  child: TextFormField(
-                    decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 10),
-                        border: InputBorder.none,
-                        hintText: AppLocalizations.of(context)
-                            .trans('label.password'),
-                        hintStyle: TextStyle(
-                            color: Colors.grey[400],
-                            fontFamily: 'Electrolize')),
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontFamily: 'Electrolize',
-                    ),
-                    controller: passwordController,
-                    onChanged: (value) =>
-                        {authBloc.handlePasswordChange(value)},
-                    // TODO: Adjust validator
-                    validator: (val) =>
-                        val.length < 6 ? 'Password too short.' : null,
-                    obscureText: true,
-                  ),
-                ),
-                SizedBox(
-                  height: 30,
-                ),
-                FlatButton(
-                  clipBehavior: Clip.antiAlias,
-                  child: Container(
-                      padding: EdgeInsets.all(10),
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: <Color>[
-                            Color.fromRGBO(254, 213, 212, 1),
-                            Color.fromRGBO(254, 213, 212, 0.6)
-                          ],
-                        ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          AppLocalizations.of(context).trans('login.title'),
-                          style: TextStyle(
-                            fontSize: 22,
-                            color: Colors.white,
-                            fontFamily: 'Electrolize',
-                          ),
-                        ),
-                      )),
-                  autofocus: true,
-                  onPressed: () => {
-                    handleLogin().then((response) => {
-                          if (response != null && response.statusCode == 200){
-                              userBloc.handleUserAuthChange(UserAuth.fromJson(jsonDecode(response.body))),
-                              authBloc.updateCookie(response),
-                              Navigator.pushNamed(context, '/home', arguments: "")
-                            }
-                        })
-                  },
-                ),
-                FlatButton(
-                  clipBehavior: Clip.antiAlias,
-                  child: Container(
-                      child: Center(
-                    child: Text(
-                      AppLocalizations.of(context)
-                          .trans('login.no_account'),
+            Padding(
+              padding: EdgeInsets.all(30.0),
+              child: Column(
+                children: <Widget>[
+                  Container(
+                    padding: EdgeInsets.all(10),
+                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
+                      BoxShadow(
+                          color: Color.fromRGBO(143, 148, 251, 0.2),
+                          blurRadius: 20.0,
+                          offset: Offset(0, 10))
+                    ]),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                          contentPadding: EdgeInsets.only(left: 10),
+                          border: InputBorder.none,
+                          hintText:
+                              AppLocalizations.of(context).trans('label.email'),
+                          hintStyle: TextStyle(
+                              color: Colors.grey[400],
+                              fontFamily: 'Electrolize')),
                       style: TextStyle(
-                        fontSize: 15,
-                        color: basicTheme().secondaryHeaderColor,
-                        fontWeight: FontWeight.w500,
+                        color: Colors.black,
                         fontFamily: 'Electrolize',
                       ),
+                      controller: usernameController,
+                      onChanged: (value) => {authBloc.handleEmailChange(value)},
+                      // TODO: Adjust validator
+                      validator: (val) =>
+                          val.length < 6 ? 'Email too short.' : null,
                     ),
-                  )),
-                  autofocus: true,
-                  onPressed: () => {Navigator.pushNamed(context, '/register')},
-                )
-              ],
-            ),
-          )
-        ],
-      ),
+                  ),
+                  Container(
+                    padding: EdgeInsets.all(8.0),
+                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
+                      BoxShadow(
+                          color: Color.fromRGBO(143, 148, 251, 0.2),
+                          blurRadius: 20.0,
+                          offset: Offset(0, 10))
+                    ]),
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                          contentPadding: EdgeInsets.only(left: 10),
+                          border: InputBorder.none,
+                          hintText: AppLocalizations.of(context)
+                              .trans('label.password'),
+                          hintStyle: TextStyle(
+                              color: Colors.grey[400],
+                              fontFamily: 'Electrolize')),
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontFamily: 'Electrolize',
+                      ),
+                      controller: passwordController,
+                      onChanged: (value) =>
+                          {authBloc.handlePasswordChange(value)},
+                      // TODO: Adjust validator
+                      validator: (val) =>
+                          val.length < 6 ? 'Password too short.' : null,
+                      obscureText: true,
+                    ),
+                  ),
+                  SizedBox(
+                    height: 30,
+                  ),
+                  FlatButton(
+                    clipBehavior: Clip.antiAlias,
+                    child: Container(
+                        padding: EdgeInsets.all(10),
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: <Color>[
+                              Color.fromRGBO(254, 213, 212, 1),
+                              Color.fromRGBO(254, 213, 212, 0.6)
+                            ],
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            AppLocalizations.of(context).trans('login.title'),
+                            style: TextStyle(
+                              fontSize: 22,
+                              color: Colors.white,
+                              fontFamily: 'Electrolize',
+                            ),
+                          ),
+                        )),
+                    autofocus: true,
+                    onPressed: () => {
+                      handleLogin().then((response) => {
+                            if (response != null && response.statusCode == 200)
+                              {
+                                userBloc.handleUserAuthChange(UserAuth.fromJson(
+                                    jsonDecode(response.body))),
+                                authBloc.updateCookie(response),
+                                Navigator.pushNamed(context, '/home',
+                                    arguments: "")
+                              }
+                          })
+                    },
+                  ),
+                  FlatButton(
+                    clipBehavior: Clip.antiAlias,
+                    child: Container(
+                        child: Center(
+                      child: Text(
+                        AppLocalizations.of(context).trans('login.no_account'),
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: basicTheme().secondaryHeaderColor,
+                          fontWeight: FontWeight.w500,
+                          fontFamily: 'Electrolize',
+                        ),
+                      ),
+                    )),
+                    autofocus: true,
+                    onPressed: () =>
+                        {Navigator.pushNamed(context, '/register')},
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
