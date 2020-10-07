@@ -68,15 +68,6 @@ class _ProfileState extends State<Profile> {
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           return Container(
-            decoration: BoxDecoration(
-                          gradient: new LinearGradient(
-                            begin: FractionalOffset.topCenter,
-                            end: FractionalOffset.bottomCenter,
-                            colors: [
-                            basicTheme().scaffoldBackgroundColor,
-                            basicTheme().primaryColor,
-                          ]),
-            ),
             child: 
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
