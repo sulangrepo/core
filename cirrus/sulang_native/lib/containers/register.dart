@@ -35,21 +35,30 @@ class _Register extends State<Register> {
 
     return Scaffold(
       resizeToAvoidBottomPadding: false,
-      backgroundColor: basicTheme().backgroundColor,
-      body: Column(
+      body: Container(
+        decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
+                            colors: [
+                            basicTheme().scaffoldBackgroundColor,
+                            basicTheme().primaryColor,
+                          ]),
+        ),
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Container(
-            height: 110,
-            child: Text(
+            height: 200,
+            child: Center(child:Text(
               'Welcome To Sulang!',
               style: TextStyle(
                   fontFamily: 'Electrolize',
                   fontSize: 40,
                   fontWeight: FontWeight.bold,
-                  color: basicTheme().secondaryHeaderColor),
-            ),
-            padding: EdgeInsets.only(top: 50),
+                  color: basicTheme().backgroundColor),
+            )),
+            padding: EdgeInsets.all(50),
           ),
           Padding(
             padding: EdgeInsets.all(30.0),
@@ -155,6 +164,7 @@ class _Register extends State<Register> {
                           style: TextStyle(
                             fontSize: 15,
                             color: basicTheme().secondaryHeaderColor,
+                            fontWeight: FontWeight.w500,
                             fontFamily: 'Electrolize',
                           ),
                         ),
@@ -168,6 +178,7 @@ class _Register extends State<Register> {
             ),
           )
         ],
+      ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sulang_native/containers/card.dart';
 import 'package:sulang_native/containers/home.dart';
 import 'package:sulang_native/containers/login.dart';
+import 'package:sulang_native/containers/register.dart';
 // SRC: https://resocoder.com/2019/04/27/flutter-routes-navigation-parameters-named-routes-ongenerateroute/
 class RouteGenerator {
  static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -13,6 +14,8 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => Login());
       case '/login':
           return MaterialPageRoute(builder: (_) => Login());
+      case '/register':
+          return MaterialPageRoute(builder: (_) => Register());
       case '/home':
           return MaterialPageRoute(builder: (_) => Home());
       case '/card':
