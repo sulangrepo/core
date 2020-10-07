@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:sulang_native/api/auth_api.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';

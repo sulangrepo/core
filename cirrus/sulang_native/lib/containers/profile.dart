@@ -67,15 +67,34 @@ class _ProfileState extends State<Profile> {
           userBloc.userAuth.xsrf, authBloc.cookie, userBloc.userAuth.user.id),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
-          return Column(
+          return Container(
+            decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
+                            colors: [
+                            basicTheme().scaffoldBackgroundColor,
+                            basicTheme().primaryColor,
+                          ]),
+            ),
+            child: 
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 flex: 1,
                 child: Container(
+                  decoration: BoxDecoration(
+                          gradient: new LinearGradient(
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
+                            colors: [
+                            basicTheme().scaffoldBackgroundColor,
+                            basicTheme().primaryColor,
+                          ])
+                  ),
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
-                  color: basicTheme().backgroundColor,
                   child: Column(children: [
                     Row(
                       mainAxisSize: MainAxisSize.max,
@@ -86,7 +105,7 @@ class _ProfileState extends State<Profile> {
                           'Profile',
                           style: TextStyle(
                               fontSize: 25.0,
-                              color: basicTheme().secondaryHeaderColor,
+                              color: basicTheme().backgroundColor,
                               fontFamily: 'Electrolize'),
                         ),
                       ],
@@ -106,7 +125,7 @@ class _ProfileState extends State<Profile> {
                           },
                           child: CircleAvatar(
                             radius: 40,
-                            backgroundColor: Colors.white,
+                            backgroundColor: basicTheme().backgroundColor,
                             child: ClipOval(
                               child: SizedBox(
                                   width: 70,
@@ -174,7 +193,7 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
               Divider(
-                color: Color(0xffFAFAFA),
+                color: basicTheme().scaffoldBackgroundColor,
                 height: 10,
                 thickness: 10,
               ),
@@ -187,7 +206,7 @@ class _ProfileState extends State<Profile> {
                       flex: 1,
                       child: Container(
                           constraints: BoxConstraints.expand(),
-                          color: basicTheme().backgroundColor,
+                          color: basicTheme().primaryColor,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             mainAxisSize: MainAxisSize.max,
@@ -203,7 +222,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.playlist_play,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -227,7 +246,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.favorite,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -251,7 +270,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.comment,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -275,7 +294,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.library_music,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -294,7 +313,7 @@ class _ProfileState extends State<Profile> {
                     ),
                     // Navigation Items
                     Divider(
-                      color: Color(0xffFAFAFA),
+                      color: basicTheme().scaffoldBackgroundColor,
                       height: 10,
                       thickness: 10,
                     ),
@@ -307,7 +326,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                                 constraints: BoxConstraints.expand(),
-                                color: basicTheme().backgroundColor,
+                                color: basicTheme().primaryColor,
                                 child: GestureDetector(
                                   onTap: () => {print('invoking')},
                                   behavior: HitTestBehavior.translucent,
@@ -323,14 +342,17 @@ class _ProfileState extends State<Profile> {
                                           Padding(
                                             padding: EdgeInsets.only(
                                                 left: 10, right: 10),
-                                            child: Icon(Icons.star),
+                                            child: Icon(
+                                              Icons.star,
+                                              color: basicTheme().secondaryHeaderColor,
+                                              ),
                                           ),
                                           Text(
                                             'Sulang Premium Upgrade',
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: Colors.black),
+                                                color: basicTheme().secondaryHeaderColor),
                                           ),
                                         ],
                                       ),
@@ -338,6 +360,7 @@ class _ProfileState extends State<Profile> {
                                         padding: EdgeInsets.only(right: 10),
                                         child: Icon(
                                           Icons.arrow_forward_ios,
+                                          color: basicTheme().secondaryHeaderColor,
                                           size: 12,
                                         ),
                                       ),
@@ -357,7 +380,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -372,14 +395,17 @@ class _ProfileState extends State<Profile> {
                                         Padding(
                                           padding: EdgeInsets.only(
                                               left: 10, right: 10),
-                                          child: Icon(Icons.favorite),
+                                          child: Icon(
+                                            Icons.favorite,
+                                            color: basicTheme().secondaryHeaderColor,
+                                            ),
                                         ),
                                         Text(
                                           'Favorites',
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: Colors.black),
+                                              color: basicTheme().secondaryHeaderColor),
                                         ),
                                       ],
                                     ),
@@ -387,6 +413,7 @@ class _ProfileState extends State<Profile> {
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
+                                        color: basicTheme().buttonColor,
                                         size: 12,
                                       ),
                                     ),
@@ -407,7 +434,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -428,7 +455,8 @@ class _ProfileState extends State<Profile> {
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
-                                            color: Colors.black),
+                                            color: basicTheme().secondaryHeaderColor
+                                            ),
                                       ),
                                     ]),
                                     Padding(
@@ -455,7 +483,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -477,7 +505,8 @@ class _ProfileState extends State<Profile> {
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: Colors.black),
+                                              color: basicTheme().secondaryHeaderColor
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -505,7 +534,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                   onTap: () => {print('invoking')},
                                   behavior: HitTestBehavior.translucent,
@@ -528,7 +557,8 @@ class _ProfileState extends State<Profile> {
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: Colors.black),
+                                                color: basicTheme().secondaryHeaderColor
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -552,6 +582,7 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
             ],
+          )
           );
         } else {
           return CircularProgressIndicator();
