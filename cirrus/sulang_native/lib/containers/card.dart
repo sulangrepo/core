@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:sulang_native/components/bottom_navigation_bar.dart';
+import 'package:sulang_native/components/top_navigation_bar.dart';
 import 'package:sulang_native/models/card_set.dart';
 import 'package:sulang_native/theme/light.dart';
 
@@ -21,6 +22,10 @@ class SingleCardView extends StatelessWidget {
     );
 
     return Scaffold(
+      appBar: PreferredSize(
+          preferredSize: Size.fromHeight(50.0), //
+          child: TopNavBar(title: data.en.word)
+      ),
       body: Container(
         padding: EdgeInsets.only(top: 100, left: 10, right: 10, bottom: 100),
         decoration: BoxDecoration(

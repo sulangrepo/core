@@ -4,6 +4,7 @@ import 'package:sulang_native/blocs/nav_bloc.dart';
 import 'package:sulang_native/components/bottom_navigation_bar.dart';
 import 'package:sulang_native/components/top_navigation_bar.dart';
 import 'package:sulang_native/containers/explore.dart';
+import 'package:sulang_native/containers/helpers.dart';
 import 'package:sulang_native/containers/practice.dart';
 import 'package:sulang_native/containers/profile.dart';
 import 'package:sulang_native/containers/search.dart';
@@ -19,10 +20,11 @@ class Home extends StatelessWidget {
       Search(),
       Profile(),
     ];
+
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(50.0), //
-          child: TopNavBar()),
+          child: TopNavBar(title: retrieveRouteNameFromIndex(navBloc.navIndex))),
       body: _children[navBloc.navIndex], // new
       bottomNavigationBar: BottomNavBar(),
     );

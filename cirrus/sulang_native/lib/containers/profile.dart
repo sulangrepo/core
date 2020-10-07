@@ -1,14 +1,11 @@
-import 'dart:convert';
-import 'dart:typed_data';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sulang_native/api/user_api.dart';
-import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/components/bottom_navigation_bar.dart';
 import 'package:image/image.dart' as imageUtils;
+import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -87,20 +84,6 @@ class _ProfileState extends State<Profile> {
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
                   child: Column(children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Profile',
-                          style: TextStyle(
-                              fontSize: 25.0,
-                              color: basicTheme().backgroundColor,
-                              fontFamily: 'Electrolize'),
-                        ),
-                      ],
-                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -576,7 +559,7 @@ class _ProfileState extends State<Profile> {
           )
           );
         } else {
-          return CircularProgressIndicator();
+          return SulangProgressIndicator();
         }
       },
     ));
