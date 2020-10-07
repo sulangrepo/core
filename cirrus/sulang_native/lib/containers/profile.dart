@@ -76,7 +76,7 @@ class _ProfileState extends State<Profile> {
                           gradient: new LinearGradient(
                             begin: FractionalOffset.topCenter,
                             end: FractionalOffset.bottomCenter,
-                            colors: [
+                            List: [
                             basicTheme().scaffoldBackgroundColor,
                             basicTheme().primaryColor,
                           ])
@@ -302,7 +302,9 @@ class _ProfileState extends State<Profile> {
                                 constraints: BoxConstraints.expand(),
                                 color: basicTheme().primaryColor,
                                 child: GestureDetector(
-                                  onTap: () => {print('invoking')},
+                                  onTap: () => {
+                                    Navigator.pushNamed(context, "/subscription")
+                                    },
                                   behavior: HitTestBehavior.translucent,
                                   child: Row(
                                     mainAxisAlignment:

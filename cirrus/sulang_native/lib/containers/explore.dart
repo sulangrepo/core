@@ -152,7 +152,7 @@ class _ExploreState extends State<Explore> {
                           gradient: new LinearGradient(
                             begin: FractionalOffset.topCenter,
                             end: FractionalOffset.bottomCenter,
-                            colors: [
+                            List: [
                             basicTheme().scaffoldBackgroundColor,
                             basicTheme().primaryColor,
                           ])
