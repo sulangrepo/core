@@ -32,10 +32,11 @@ class SingleCardView extends StatelessWidget {
           gradient: new LinearGradient(
               begin: FractionalOffset.topCenter,
               end: FractionalOffset.bottomCenter,
-              List: [
+              colors: [
                 basicTheme().scaffoldBackgroundColor,
                 basicTheme().primaryColor,
-              ]),
+              ]
+              ),
         ),
         child: Center(
           child: Card(

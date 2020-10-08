@@ -4,11 +4,12 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/stripe/stripe-go"
-	"github.com/stripe/stripe-go/customer"
-	"github.com/stripe/stripe-go/paymentmethod"
-	"github.com/stripe/stripe-go/setupintent"
-	"github.com/stripe/stripe-go/sub"
+	"github.com/stripe/stripe-go/v71"
+	"github.com/stripe/stripe-go/v71/checkout/session"
+	"github.com/stripe/stripe-go/v71/customer"
+	"github.com/stripe/stripe-go/v71/paymentmethod"
+	"github.com/stripe/stripe-go/v71/setupintent"
+	"github.com/stripe/stripe-go/v71/sub"
 	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/config"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
@@ -513,4 +514,60 @@ func RetrieveUserPaymentMethods(ctx *gin.Context) {
 
 	pms := paymentMethodHelper(params.StripeID)
 	api_helper.SendRequestedObject(ctx, pms)
+}
+
+// CreateSessionForMobile creates a checkout session for mobile users
+func CreateSessionForMobile(ctx *gin.Context) {
+	stripe.Key = config.GetString("stripe.secret_key")
+	cc := GetClientContext(ctx)
+
+	userID, err := strconv.ParseUint(ctx.Params.ByName("id"), 10, 64)
+	if err != nil {
+		logger.Error("[API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
+		return
+	}
+
+	sess := mongodb.NewSession()
+	defer sess.Close()
+
+	if userID != cc.user.ID {
+		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
+		return
+	}
+
+	u, err := sess.GetUser(cc.user.ID)
+	if err != nil {
+		if err == mongodb.ErrorNotFound {
+			logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
+			return
+		}
+		logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
+		return
+	}
+	quant := int64(1)
+
+	params := &stripe.CheckoutSessionParams{
+		PaymentMethodTypes: stripe.StringSlice([]string{
+			"card",
+		}),
+		Mode: stripe.String(string(stripe.CheckoutSessionModeSubscription)),
+		LineItems: []*stripe.CheckoutSessionLineItemParams{
+			{
+				// Replace `price_...` with the actual price ID for your subscription
+				// you created in step 2 of this guide.
+				Quantity: &quant,
+				Price:    stripe.String("plan_H5Rm2Xjz2Wjsqv"),
+				// Description: &des,
+			},
+		},
+		SuccessURL: stripe.String("https://example.com/success"),
+		CancelURL:  stripe.String("https://example.com/cancel"),
+	}
+
+	s, _ := session.New(params)
+	api_helper.SendRequestedObject(ctx, s)
 }

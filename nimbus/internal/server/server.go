@@ -88,6 +88,7 @@ func NewAPIServer() *gin.Engine {
 	// stripe subscription endpoints
 	subscriptions := stripe.Group("/subscriptions")
 	subscriptions.POST("", sapi.CreateSubscription)
+	subscriptions.POST("/:id/session", sapi.CreateSessionForMobile)
 	subscriptions.GET("/:id", sapi.RetrieveUserSubscription)
 	subscriptions.GET("/:id/payment-methods", sapi.RetrieveUserPaymentMethods)
 	subscriptions.PATCH("/:id/cancel", sapi.CancelUserSubscription)

@@ -38,7 +38,7 @@ class _LoginState extends State<Login> {
           gradient: new LinearGradient(
               begin: FractionalOffset.topCenter,
               end: FractionalOffset.bottomCenter,
-              List: [
+              colors: [
                 basicTheme().scaffoldBackgroundColor,
                 basicTheme().primaryColor,
               ]),
@@ -131,7 +131,7 @@ class _LoginState extends State<Login> {
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            List: <Color>[
+                            colors: [
                               Color.fromRGBO(254, 213, 212, 1),
                               Color.fromRGBO(254, 213, 212, 0.6)
                             ],
