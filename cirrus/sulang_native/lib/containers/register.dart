@@ -38,7 +38,7 @@ class _Register extends State<Register> {
           gradient: new LinearGradient(
               begin: FractionalOffset.topCenter,
               end: FractionalOffset.bottomCenter,
-              List: [
+              colors: [
                 basicTheme().scaffoldBackgroundColor,
                 basicTheme().primaryColor,
               ]),
@@ -139,7 +139,7 @@ class _Register extends State<Register> {
                           gradient: new LinearGradient(
                              begin: FractionalOffset.topCenter,
                               end: FractionalOffset.bottomCenter,
-                            List: [
+                            colors: [
                               Color.fromRGBO(254, 213, 212, 1),
                               Color.fromRGBO(254, 213, 212, 0.6)
                             ],

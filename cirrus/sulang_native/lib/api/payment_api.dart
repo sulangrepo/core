@@ -54,6 +54,24 @@ Future<http.Response> createAndSetupIntent(String xsrf, String cookie,
   }
 }
 
+
+Future<http.Response> createCheckoutSession(String xsrf, String cookie,
+    int userId) async {
+  final url = BASE_URL + "/stripe/subscriptions/$userId/session";
+  try {
+    final res = await http.post(url, headers: {
+      "Accept": "Application/json",
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    },
+    );
+    print(res);
+    return res;
+  } catch (e) {
+    return http.Response(null, null);
+  }
+}
+
 Future<http.Response> confirmSetupIntent(String xsrf, String cookie,
     String setupIntentId, String paymentMethodId) async {
   final url = BASE_URL + "/stripe/setupIntents/confirm";

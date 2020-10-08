@@ -16,13 +16,14 @@ require (
 	github.com/json-iterator/go v1.1.10 // indirect
 	github.com/rakyll/statik v0.1.7
 	github.com/spf13/viper v1.7.1
-	github.com/stripe/stripe-go v68.4.0+incompatible
+	github.com/stripe/stripe-go v70.15.0+incompatible
+	github.com/stripe/stripe-go/v71 v71.48.0
 	github.com/tidwall/pretty v1.0.2 // indirect
 	github.com/ugorji/go v1.1.9 // indirect
 	github.com/xdg/stringprep v1.0.0 // indirect
 	github.com/xordataexchange/crypt v0.0.3-0.20170626215501-b2862e3d0a77 // indirect
 	go.mongodb.org/mongo-driver v1.4.1
-	golang.org/x/crypto v0.0.0-20200820211705-5c72a883971a
+	golang.org/x/crypto v0.0.0-20201002170205-7f63de1d35b0
 	golang.org/x/oauth2 v0.0.0-20190604053449-0f29369cfe45
 	golang.org/x/sys v0.0.0-20200926100807-9d91bd62050c // indirect
 	google.golang.org/api v0.15.0 // indirect

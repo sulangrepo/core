@@ -76,7 +76,7 @@ class _ProfileState extends State<Profile> {
                           gradient: new LinearGradient(
                             begin: FractionalOffset.topCenter,
                             end: FractionalOffset.bottomCenter,
-                            List: [
+                            colors: [
                             basicTheme().scaffoldBackgroundColor,
                             basicTheme().primaryColor,
                           ])
