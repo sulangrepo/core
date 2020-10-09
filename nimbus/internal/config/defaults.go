@@ -3,7 +3,7 @@ package config
 type conf map[string]interface{}
 
 // ProdModeEnabled is used for globally controlling config type
-var ProdModeEnabled = false
+var ProdModeEnabled = true
 
 var prodConfig = conf{
 	"api": conf{
@@ -30,9 +30,9 @@ var prodConfig = conf{
 		"db_name": "sulangdb",
 	},
 	"stripe": conf{
-		"api_key":          "pk_live_pFf5CjRhFjAQ0u323bqYpRRw00F1BjMGzU",
-		"secret_key":       "sk_live_M1XNt7jCX7Rvi8MfKuKaxuRa00tLrsmGVo",
-		"premium_plan_key": "plan_H5R4bSyagtX2Om",
+		"api_key":          "pk_live_51HUF1CK1Px5vjUzBzaxEPoTShLfygzHRnHuw3meWcIB7XeXNKOmEg3sXbgah7rJXjvUSsWFyHpjBbLb0d38e9Yv100dYACNvJV",
+		"secret_key":       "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",
+		"premium_plan_key": "price_1HUFLZK1Px5vjUzBo0out7Wa",
 	},
 	"ses": conf{
 		"hostname":         "https://sulang.io",
@@ -70,9 +70,9 @@ var devConfig = conf{
 		"db_name": "sulangdb-dev",
 	},
 	"stripe": conf{
-		"api_key":          "pk_test_e5IjrBGv5sZ1nvammsoxO2zg008U8BXUz0",
-		"secret_key":       "sk_test_Aza55rCQcU4PrHdojaCXZ7WB001GDAeqTM",
-		"premium_plan_key": "plan_H5Rm2Xjz2Wjsqv",
+		"api_key":          "pk_test_51HUF1CK1Px5vjUzBgshtAzS76g69NwSkm6XItGbyss8WA0ddImgEIaY0OAGzqzlQx7sDM5IqxUM778a0jhdPq8Nm00xl12847h",
+		"secret_key":       "sk_test_51HUF1CK1Px5vjUzB8jayfkoXKllzkBrIng6GoIemiLEMDOST5yV50B6UyfiOmqBDx55bKeRDLvAOPBHIVRYBgBuK004WUNbwJa",
+		"premium_plan_key": "price_1HUFLOK1Px5vjUzB5BHdWxaM",
 	},
 	"ses": conf{
 		"hostname":         "https://sulang.io",
@@ -83,3 +83,6 @@ var devConfig = conf{
 		"channel":     "#users",
 	},
 }
+
+// REACT_APP_GA_TRACKING_ID = "G-931TCPXP9L";
+// REACT_APP_FACEBOOK_APP_ID = "2483426378423934";

@@ -2,15 +2,15 @@
 set -exou pipefail
 
 BUCKET_NAME=$1
-RELEASE="v1.0.3-rc-1"
+RELEASE="v1.0.5-rc-2"
 rm -rf workdir
 mkdir -p workdir
-FE=$(cd client/ && pwd)
+FE=$(cd cumulus/ && pwd)
 
 rsync -av --progress ${FE} ./workdir --exclude node_modules
 cp -r ${FE} ./workdir/
 
-cd ./workdir/client
+cd ./workdir/cumulus
 
 echo installing dependencies...
 npm install

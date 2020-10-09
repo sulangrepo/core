@@ -10,7 +10,7 @@ import (
 	"github.com/sulangrepo/core/nimbus/internal/config"
 )
 
-var version = "v1.0.4-rc-1"
+var version = "v1.0.5-rc-2"
 
 // NewAPIServer exported
 func NewAPIServer() *gin.Engine {
