@@ -31,12 +31,13 @@ class AuthBloc extends ChangeNotifier {
     notifyListeners();
   }
 
-  void updateCookie(http.Response response) {
+  updateCookie(http.Response response) {
     String rawCookie = response.headers['set-cookie'].split(";")[0];
     if (rawCookie != null) {
       _cookie = rawCookie;
     }
     notifyListeners();
   }
+
 }
 

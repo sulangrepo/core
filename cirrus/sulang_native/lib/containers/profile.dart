@@ -1,11 +1,15 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sulang_native/api/payment_api.dart';
 import 'package:sulang_native/api/user_api.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:image/image.dart' as imageUtils;
 import 'package:sulang_native/components/progress_indicator.dart';
+import 'package:sulang_native/models/stripe.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -31,6 +35,8 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
+    final StripeSessionBloc stripeSessionBloc =
+        Provider.of<StripeSessionBloc>(context);
 
     Size _goldenRatio(BoxConstraints constraints) {
       double ratio = 13.0 / 8.0;
@@ -65,22 +71,20 @@ class _ProfileState extends State<Profile> {
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
           return Container(
-            child: 
-          Column(
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 flex: 1,
                 child: Container(
                   decoration: BoxDecoration(
-                          gradient: new LinearGradient(
-                            begin: FractionalOffset.topCenter,
-                            end: FractionalOffset.bottomCenter,
-                            colors: [
-                            basicTheme().scaffoldBackgroundColor,
-                            basicTheme().primaryColor,
-                          ])
-                  ),
+                      gradient: new LinearGradient(
+                          begin: FractionalOffset.topCenter,
+                          end: FractionalOffset.bottomCenter,
+                          colors: [
+                        basicTheme().scaffoldBackgroundColor,
+                        basicTheme().primaryColor,
+                      ])),
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
                   child: Column(children: [
@@ -102,18 +106,19 @@ class _ProfileState extends State<Profile> {
                             backgroundColor: basicTheme().backgroundColor,
                             child: ClipOval(
                               child: SizedBox(
-                                  width: 70,
-                                  height: 70,
-                                  child: _imageFile != null &&
-                                          _imageFile.path != null
-                                      ? Image.file(File(_imageFile.path),
-                                          fit: BoxFit.fill)
-                                      : snapshot.data != null ? Image.memory(
-                                          snapshot.data,
-                                          fit: BoxFit.fill,
-                                        ) :
-                                       Image.asset('images/logo.png'), 
-                                        ),
+                                width: 70,
+                                height: 70,
+                                child: _imageFile != null &&
+                                        _imageFile.path != null
+                                    ? Image.file(File(_imageFile.path),
+                                        fit: BoxFit.fill)
+                                    : snapshot.data != null
+                                        ? Image.memory(
+                                            snapshot.data,
+                                            fit: BoxFit.fill,
+                                          )
+                                        : Image.asset('images/logo.png'),
+                              ),
                             ),
                           ),
                         ),
@@ -303,8 +308,21 @@ class _ProfileState extends State<Profile> {
                                 color: basicTheme().primaryColor,
                                 child: GestureDetector(
                                   onTap: () => {
-                                    Navigator.pushNamed(context, "/subscription")
-                                    },
+                                    createCheckoutSession(
+                                            userBloc.userAuth.xsrf,
+                                            authBloc.cookie,
+                                            userBloc.userAuth.user.id)
+                                        .then((response) {
+                                      StripeSession data =
+                                          StripeSession.fromJson(
+                                              jsonDecode(response.body));
+                                      stripeSessionBloc
+                                          .handleSessionIdChange(data.id);
+
+                                      Navigator.pushNamed(
+                                          context, "/subscription");
+                                    })
+                                  },
                                   behavior: HitTestBehavior.translucent,
                                   child: Row(
                                     mainAxisAlignment:
@@ -320,15 +338,17 @@ class _ProfileState extends State<Profile> {
                                                 left: 10, right: 10),
                                             child: Icon(
                                               Icons.star,
-                                              color: basicTheme().secondaryHeaderColor,
-                                              ),
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor,
+                                            ),
                                           ),
                                           Text(
                                             'Sulang Premium Upgrade',
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: basicTheme().secondaryHeaderColor),
+                                                color: basicTheme()
+                                                    .secondaryHeaderColor),
                                           ),
                                         ],
                                       ),
@@ -336,7 +356,8 @@ class _ProfileState extends State<Profile> {
                                         padding: EdgeInsets.only(right: 10),
                                         child: Icon(
                                           Icons.arrow_forward_ios,
-                                          color: basicTheme().secondaryHeaderColor,
+                                          color:
+                                              basicTheme().secondaryHeaderColor,
                                           size: 12,
                                         ),
                                       ),
@@ -373,15 +394,17 @@ class _ProfileState extends State<Profile> {
                                               left: 10, right: 10),
                                           child: Icon(
                                             Icons.favorite,
-                                            color: basicTheme().secondaryHeaderColor,
-                                            ),
+                                            color: basicTheme()
+                                                .secondaryHeaderColor,
+                                          ),
                                         ),
                                         Text(
                                           'Favorites',
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: basicTheme().secondaryHeaderColor),
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor),
                                         ),
                                       ],
                                     ),
@@ -431,8 +454,8 @@ class _ProfileState extends State<Profile> {
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
-                                            color: basicTheme().secondaryHeaderColor
-                                            ),
+                                            color: basicTheme()
+                                                .secondaryHeaderColor),
                                       ),
                                     ]),
                                     Padding(
@@ -481,8 +504,8 @@ class _ProfileState extends State<Profile> {
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: basicTheme().secondaryHeaderColor
-                                              ),
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor),
                                         ),
                                       ],
                                     ),
@@ -533,8 +556,8 @@ class _ProfileState extends State<Profile> {
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: basicTheme().secondaryHeaderColor
-                                                ),
+                                                color: basicTheme()
+                                                    .secondaryHeaderColor),
                                           ),
                                         ],
                                       ),
@@ -558,8 +581,7 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
             ],
-          )
-          );
+          ));
         } else {
           return SulangProgressIndicator();
         }

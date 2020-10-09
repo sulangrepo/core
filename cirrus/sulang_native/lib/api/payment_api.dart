@@ -65,7 +65,28 @@ Future<http.Response> createCheckoutSession(String xsrf, String cookie,
       "Cookie": cookie,
     },
     );
-    print(res);
+    return res;
+  } catch (e) {
+    return http.Response(null, null);
+  }
+}
+Future<http.Response> emptyFuture() async {
+  return http.Response(null, null);
+}
+
+
+
+Future<http.Response> retrieveCheckoutSession(String xsrf, String cookie,
+    int userId, String sessionId) async {
+  print(sessionId);
+  final url = BASE_URL + "/stripe/subscriptions/$userId/session?sessionId=$sessionId";
+  try {
+    final res = await http.get(url, headers: {
+      "Accept": "Application/json",
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    },
+    );
     return res;
   } catch (e) {
     return http.Response(null, null);

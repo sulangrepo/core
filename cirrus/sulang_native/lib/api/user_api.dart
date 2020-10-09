@@ -1,20 +1,28 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:image_picker/image_picker.dart';
 import 'package:sulang_native/api/constants.dart';
+import 'package:sulang_native/api/payment_api.dart';
 import 'package:sulang_native/api/request.dart';
 import 'package:http/http.dart' as http;
+import 'package:sulang_native/models/stripe.dart';
 import 'package:sulang_native/models/updatable_user_attributes.dart';
 
 Future<http.Response> updateUser(
     String xsrf, String cookie, UpdatableUserAttributes userData) async {
   final url = BASE_URL + "/users/${userData.id}";
+
+  print("INVOKING PATCH");
+  print(url);
+  print(userData.stripeId);
   try {
-    final res = await http.post(url, headers: {
-      "Accept": "Application/json",
+    print("TRYING CALL");
+    final res = await http.patch(url, headers: {
+      'Content-type': 'application/json',
       "X-Xsrf-Guard": xsrf,
       "Cookie": cookie,
-    }, body: {
+    }, body: jsonEncode({
       "age": userData.age,
       "name": userData.name,
       "country": userData.country,
@@ -28,12 +36,16 @@ Future<http.Response> updateUser(
       "fbUserId": userData.fbUserId,
       "wordFlipGamesRemaining": userData.wordFlipGamesRemaining,
       "increaseAudioPlays": userData.increaseAudioPlays,
-      "tourComplete": userData.tourComplete
-    });
+      "tourComplete": userData.tourComplete,
+      "stripeId": userData.stripeId
+    }));
+    print("CALL DATA");
+    print(res.statusCode);
+    print(res.reasonPhrase);
     return res;
   } catch (e) {
-    return http.Response(null, null);
-    ;
+    print(e);
+    // return http.Response(null, null);
   }
 }
 
@@ -97,4 +109,20 @@ Future<http.Response> checkUsernameAvailability(
   } catch (e) {
     return null;
   }
+}
+
+Future<http.Response> handleUserPremiumUpdateAfterCheckout(
+    String xsrf, String cookie, String sessionId, int userId) async {
+  // first retrieve the session...ugh...
+  retrieveCheckoutSession(xsrf, cookie, userId, sessionId)
+      .then((response) {
+    StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
+    // perform user update then push
+    updateUser(xsrf, cookie,
+        UpdatableUserAttributes(
+          premium: true, 
+          stripeId: data.customer['id'],
+          id: userId,
+          ));
+  });
 }

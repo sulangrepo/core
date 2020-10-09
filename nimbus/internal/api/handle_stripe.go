@@ -564,10 +564,74 @@ func CreateSessionForMobile(ctx *gin.Context) {
 				// Description: &des,
 			},
 		},
-		SuccessURL: stripe.String("https://example.com/success"),
-		CancelURL:  stripe.String("https://example.com/cancel"),
+		CustomerEmail: &u.Email,
+		SuccessURL:    stripe.String("http://localhost:3000/success"),
+		CancelURL:     stripe.String("http://localhost:3000/cancel"),
 	}
 
-	s, _ := session.New(params)
+	s, err := session.New(params)
+	if err != nil {
+		logger.Error("Error creating a new session: %s", err.Error())
+	}
+	// update customer data to hold this session id
+	uf := mongodb.UpdateFields{}
+	uf.Set("StripeSessionId", s.ID)
+
+	u, err = sess.UpdateUser(u.ID, uf)
+	if err != nil {
+		logger.Error("[API] Failed to update paying customer [%s] after creation: %s", u.Email, err.Error())
+		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
+		return
+	}
+
+	api_helper.SendRequestedObject(ctx, s)
+}
+
+// RetrieveSessionForMobile retrieves the user's session for checkout
+func RetrieveSessionForMobile(ctx *gin.Context) {
+	var params struct {
+		SessionID string `form:"sessionId" binding:"required"`
+	}
+
+	if ctx.Bind(&params) != nil {
+		return
+	}
+
+	stripe.Key = config.GetString("stripe.secret_key")
+	cc := GetClientContext(ctx)
+
+	userID, err := strconv.ParseUint(ctx.Params.ByName("id"), 10, 64)
+	if err != nil {
+		logger.Error("[API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
+		return
+	}
+
+	sess := mongodb.NewSession()
+	defer sess.Close()
+
+	if userID != cc.user.ID {
+		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
+		return
+	}
+
+	u, err := sess.GetUser(cc.user.ID)
+	if err != nil {
+		if err == mongodb.ErrorNotFound {
+			logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
+			return
+		}
+		logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
+		return
+	}
+
+	s, _ := session.Get(
+		params.SessionID,
+		nil,
+	)
+
 	api_helper.SendRequestedObject(ctx, s)
 }
