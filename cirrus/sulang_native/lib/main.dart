@@ -6,6 +6,7 @@ import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/nav_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
+import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/ui_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/containers/login.dart';
@@ -29,7 +30,8 @@ class SulangNative extends StatelessWidget {
         ChangeNotifierProvider<UIBloc>.value(value: UIBloc()),
         ChangeNotifierProvider<CardDataBloc>.value(value: CardDataBloc()),
         ChangeNotifierProvider<NavBloc>.value(value: NavBloc(),),
-        ChangeNotifierProvider<SingleCardBloc>.value(value: SingleCardBloc(),)
+        ChangeNotifierProvider<SingleCardBloc>.value(value: SingleCardBloc(),),
+        ChangeNotifierProvider<StripeSessionBloc>.value(value: StripeSessionBloc())
       ],
       child: MaterialApp(
       title: 'Sulang',

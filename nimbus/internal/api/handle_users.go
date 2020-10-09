@@ -155,6 +155,7 @@ func FindUserByEmail(ctx *gin.Context) {
 
 // UpdateUser handles update of user attributes.
 func UpdateUser(ctx *gin.Context) {
+	fmt.Println("INVOKING UPDATE HANDLER")
 	var params struct {
 		Age                    uint64   `json:"age"`
 		Name                   string   `json:"name"`
@@ -167,11 +168,15 @@ func UpdateUser(ctx *gin.Context) {
 		Suspended              *bool    `json:"suspended"`
 		WordFlipGamesRemaining *uint64  `json:"wordFlipGamesRemaining"`
 		IncreaseAudioPlays     *bool    `json:"increaseAudioPlays"`
+		StripeID               string   `json:"stripeId"`
 	}
 
 	if ctx.Bind(&params) != nil {
 		return
 	}
+
+	fmt.Println("INVOKING UPDATE HANDLER")
+	fmt.Println(params.StripeID)
 
 	cc := GetClientContext(ctx)
 
@@ -244,6 +249,10 @@ func UpdateUser(ctx *gin.Context) {
 
 	if params.Gender != "" {
 		u.Set("Gender", params.Gender)
+	}
+
+	if params.StripeID != "" {
+		u.Set("StripeID", params.StripeID)
 	}
 
 	if params.Learning != nil {
