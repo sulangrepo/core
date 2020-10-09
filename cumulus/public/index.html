@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="expires" content="0">
+    <meta http-equiv="expires" content="0" />
     <meta name="theme-color" content="#FED5D4" />
     <meta property="fb:app_id" content="2483426378423934" />
     <meta property="og:url" content="https://sulang.io" />
@@ -43,6 +43,19 @@
     <div id="fb-root"></div>
     <div id="root"></div>
     <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-179717221-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "UA-179717221-1");
+    </script>
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=G-0X2RY5QV9V"

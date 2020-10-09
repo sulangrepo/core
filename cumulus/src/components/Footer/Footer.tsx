@@ -8,7 +8,6 @@ import {
   INSTAGRAM_LINK,
   FACEBOOK_GROUP_LINK,
   MAIL_TO_REF,
-  MEDIUM_LINK,
   PRIVACY_POLICY,
   COOKIE_POLICY,
   TERMS_AND_CONDITIONS,
@@ -60,20 +59,6 @@ export const Footer: React.FC = () => {
               target="_blank"
             >
               <Instagram className="footer-social" />
-            </a>
-            <a
-              rel="noopener noreferrer"
-              className="medium-svg"
-              href={MEDIUM_LINK}
-              onClick={() => {
-                ReactGA.event({
-                  category: "Medium Link",
-                  action: "User clicked the Medium link.",
-                });
-              }}
-              target="_blank"
-            >
-              <Book className="footer-social" />
             </a>
           </div>
         </div>
