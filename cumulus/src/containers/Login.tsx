@@ -13,6 +13,7 @@ import { parseError } from '../utils/Utils';
 import authAPI from '../controllers/authAPI';
 import { UserData, FacebookLoginData } from '../entities/API';
 import usersAPI from '../controllers/usersAPI';
+import { Helmet } from 'react-helmet';
 
 const gImage = require('../images/google.png');
 
@@ -152,6 +153,11 @@ const Login: React.FC<LoginProps> = (props: LoginProps) => {
     }
 
     return (
+        <>
+        <Helmet>
+            <title>Login</title>
+            <meta name="description" content="Already have a Sulang account? Login now!" />
+        </Helmet>
         <div className="relogin-wrapper">
             <div className="welcome-back-header">{trans('login.header')}</div>
             <div className="sign-up-form-wrapper">
@@ -258,6 +264,7 @@ const Login: React.FC<LoginProps> = (props: LoginProps) => {
                 </button>
             </div>
         </div>
+        </>
     );
 };
 
