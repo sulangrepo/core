@@ -118,6 +118,9 @@ const Register: React.FC = () => {
         <div className="welcome-register-header">
           {trans("register.welcome_header")}
         </div>
+        <div className="welcome-register-description">
+        {trans("register.is_free")}
+        </div>
         <div className="sign-up-form-wrapper">
           <Form className="ant-advanced-search-form">
             <Form.Item>
