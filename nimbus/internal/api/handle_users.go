@@ -167,6 +167,7 @@ func UpdateUser(ctx *gin.Context) {
 		Suspended              *bool    `json:"suspended"`
 		WordFlipGamesRemaining *uint64  `json:"wordFlipGamesRemaining"`
 		IncreaseAudioPlays     *bool    `json:"increaseAudioPlays"`
+		StripeID               string   `json:"stripeId"`
 	}
 
 	if ctx.Bind(&params) != nil {
@@ -244,6 +245,10 @@ func UpdateUser(ctx *gin.Context) {
 
 	if params.Gender != "" {
 		u.Set("Gender", params.Gender)
+	}
+
+	if params.StripeID != "" {
+		u.Set("StripeID", params.StripeID)
 	}
 
 	if params.Learning != nil {

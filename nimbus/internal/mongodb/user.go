@@ -20,6 +20,7 @@ type (
 	User struct {
 		ID                     uint64     `bson:"_id,omitempty" json:"id"`
 		StripeID               string     `bson:"stripeId,omitempty" json:"stripeId"`
+		StripeSessionID        string     `bson:"stripeSessionId,omitempty" json:"stripeSessionId"`
 		FBUserID               string     `bson:"fbUserId" json:"fbUserId"`
 		FBAccessToken          string     `bson:"fbAccessToken" json:"fbAccessToken"`
 		GoogleUserID           string     `bson:"googleUserId" json:"googleUserId"`
@@ -301,6 +302,9 @@ func (s *Session) UpdateUser(id uint64, u UpdateFields) (*User, error) {
 	}
 	if u.Has("StripeID") {
 		fields["stripeId"] = u.Get("StripeID")
+	}
+	if u.Has("StripeSessionId") {
+		fields["stripeSessionId"] = u.Get("StripeSessionId")
 	}
 	if u.Has("FBUserID") {
 		fields["fbUserId"] = u.Get("FBUserID")

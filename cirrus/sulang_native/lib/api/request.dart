@@ -1,9 +1,8 @@
 import 'package:http/http.dart' as http;
-
-final baseURL = "http://localhost:8080/api";
+import 'package:sulang_native/api/constants.dart';
 
 postForm(String path, Map<String, dynamic> postData) {
-  final url = baseURL + path;
+  final url = BASE_URL + path;
 
   try {
     final res = http.post(
@@ -21,7 +20,7 @@ postForm(String path, Map<String, dynamic> postData) {
 }
 
 request(String path, String xsrf) {
-  final url = baseURL + path;
+  final url = BASE_URL + path;
 
   try {
     final res = http.get(

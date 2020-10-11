@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:sulang_native/components/bottom_navigation_bar.dart';
+import 'package:sulang_native/components/top_navigation_bar.dart';
+import 'package:sulang_native/models/card_set.dart';
+import 'package:sulang_native/theme/light.dart';
+
+class SingleCardView extends StatelessWidget {
+  final CardSet data;
+  SingleCardView({
+    Key key,
+    @required this.data,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final String imagePath = data.image.split("/")[2];
+    final String assetName = 'images/$imagePath';
+    final Widget svgCard = SvgPicture.asset(
+      assetName,
+      semanticsLabel: imagePath,
+    );
+
+    return Scaffold(
+      appBar: PreferredSize(
+          preferredSize: Size.fromHeight(50.0), //
+          child: TopNavBar(title: data.en.word)
+      ),
+      body: Container(
+        padding: EdgeInsets.only(top: 100, left: 10, right: 10, bottom: 100),
+        decoration: BoxDecoration(
+          gradient: new LinearGradient(
+              begin: FractionalOffset.topCenter,
+              end: FractionalOffset.bottomCenter,
+              colors: [
+                basicTheme().scaffoldBackgroundColor,
+                basicTheme().primaryColor,
+              ]
+              ),
+        ),
+        child: Center(
+          child: Card(
+            child: Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.max,
+                children: <Widget>[
+                  ListTile(
+                    leading: Container(
+                      child: svgCard,
+                      width: 40,
+                    ),
+                    title: Text(
+                      data.en.word,
+                      style: TextStyle(
+                        fontFamily: 'Electrolize',
+                        fontSize: 23,
+                        color: basicTheme().backgroundColor,
+                      ),
+                      ),
+                    subtitle: Text(
+                      data.en.definition,
+                      style: TextStyle(
+                        fontFamily: 'Electrolize',
+                        color: basicTheme().backgroundColor),
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: <Widget>[
+                      RaisedButton(
+                        child: Container(
+                          child: Image.asset("images/audio_male.png"),
+                          width: 20,
+                        ),
+                        onPressed: () {/* ... */},
+                      ),
+                      const SizedBox(width: 8),
+                      RaisedButton(
+                        child: Container(
+                          child: Image.asset("images/audio_female.png"),
+                          width: 20,
+                        ),
+                        onPressed: () {/* ... */},
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        // ]),
+      ),
+      bottomNavigationBar: BottomNavBar(), // new
+    );
+  }
+}

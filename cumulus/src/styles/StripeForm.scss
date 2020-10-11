@@ -3,6 +3,7 @@
 
 .payment-section {
     font-family: $base-font;
+    
     .Form {
         font-family: $base-font;
         animation: fade 200ms ease-out;
@@ -23,6 +24,11 @@
         box-shadow: 0 6px 9px rgba(50, 50, 93, 0.06), 0 2px 5px rgba(0, 0, 0, 0.08),
             inset 0 1px 0 $base-background;
         border-radius: 4px;
+        @media screen and (max-width: $mobile-break) {
+            margin: 0;
+            padding: 0px 10px;
+            width: 100vw;
+        }
     }
       
     .FormRow {
