@@ -557,11 +557,8 @@ func CreateSessionForMobile(ctx *gin.Context) {
 		Mode: stripe.String(string(stripe.CheckoutSessionModeSubscription)),
 		LineItems: []*stripe.CheckoutSessionLineItemParams{
 			{
-				// Replace `price_...` with the actual price ID for your subscription
-				// you created in step 2 of this guide.
 				Quantity: &quant,
-				Price:    stripe.String("plan_H5Rm2Xjz2Wjsqv"),
-				// Description: &des,
+				Price:    stripe.String(config.GetString("stripe.premium_plan_key")),
 			},
 		},
 		CustomerEmail: &u.Email,

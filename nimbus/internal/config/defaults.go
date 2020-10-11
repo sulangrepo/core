@@ -3,7 +3,7 @@ package config
 type conf map[string]interface{}
 
 // ProdModeEnabled is used for globally controlling config type
-var ProdModeEnabled = true
+var ProdModeEnabled = false
 
 var prodConfig = conf{
 	"api": conf{
@@ -84,5 +84,5 @@ var devConfig = conf{
 	},
 }
 
-// REACT_APP_GA_TRACKING_ID = "G-931TCPXP9L";
+// REACT_APP_GA_TRACKING_ID = "UA-179717221-1";
 // REACT_APP_FACEBOOK_APP_ID = "2483426378423934";
