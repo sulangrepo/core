@@ -34,6 +34,7 @@ class SulangNative extends StatelessWidget {
         ChangeNotifierProvider<StripeSessionBloc>.value(value: StripeSessionBloc())
       ],
       child: MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Sulang',
       theme: basicTheme(),
       home: Login(),
