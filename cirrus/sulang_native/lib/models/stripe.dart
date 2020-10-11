@@ -945,3 +945,123 @@ class BillingDetails {
         "phone": phone,
     };
 }
+
+// To parse this JSON data, do
+//
+//     final stripeSession = stripeSessionFromJson(jsonString);
+
+StripeSession stripeSessionFromJson(String str) => StripeSession.fromJson(json.decode(str));
+
+String stripeSessionToJson(StripeSession data) => json.encode(data.toJson());
+
+class StripeSession {
+    StripeSession({
+        this.id,
+        this.object,
+        this.allowPromotionCodes,
+        this.amountSubtotal,
+        this.amountTotal,
+        this.billingAddressCollection,
+        this.cancelUrl,
+        this.clientReferenceId,
+        this.currency,
+        this.customer,
+        this.customerEmail,
+        this.livemode,
+        this.locale,
+        this.metadata,
+        this.mode,
+        this.paymentIntent,
+        this.paymentMethodTypes,
+        this.paymentStatus,
+        this.setupIntent,
+        this.shipping,
+        this.shippingAddressCollection,
+        this.submitType,
+        this.subscription,
+        this.successUrl,
+        this.totalDetails,
+    });
+
+    String id;
+    String object;
+    dynamic allowPromotionCodes;
+    dynamic amountSubtotal;
+    dynamic amountTotal;
+    dynamic billingAddressCollection;
+    String cancelUrl;
+    dynamic clientReferenceId;
+    dynamic currency;
+    dynamic customer;
+    dynamic customerEmail;
+    bool livemode;
+    dynamic locale;
+    Metadata metadata;
+    String mode;
+    String paymentIntent;
+    List<String> paymentMethodTypes;
+    String paymentStatus;
+    dynamic setupIntent;
+    dynamic shipping;
+    dynamic shippingAddressCollection;
+    dynamic submitType;
+    dynamic subscription;
+    String successUrl;
+    dynamic totalDetails;
+
+    factory StripeSession.fromJson(Map<String, dynamic> json) => StripeSession(
+        id: json["id"],
+        object: json["object"],
+        allowPromotionCodes: json["allow_promotion_codes"],
+        amountSubtotal: json["amount_subtotal"],
+        amountTotal: json["amount_total"],
+        billingAddressCollection: json["billing_address_collection"],
+        cancelUrl: json["cancel_url"],
+        clientReferenceId: json["client_reference_id"],
+        currency: json["currency"],
+        customer: json["customer"],
+        customerEmail: json["customer_email"],
+        livemode: json["livemode"],
+        locale: json["locale"],
+        metadata: Metadata.fromJson(json["metadata"]),
+        mode: json["mode"],
+        paymentIntent: json["payment_intent"],
+        paymentMethodTypes: List<String>.from(json["payment_method_types"].map((x) => x)),
+        paymentStatus: json["payment_status"],
+        setupIntent: json["setup_intent"],
+        shipping: json["shipping"],
+        shippingAddressCollection: json["shipping_address_collection"],
+        submitType: json["submit_type"],
+        subscription: json["subscription"],
+        successUrl: json["success_url"],
+        totalDetails: json["total_details"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "id": id,
+        "object": object,
+        "allow_promotion_codes": allowPromotionCodes,
+        "amount_subtotal": amountSubtotal,
+        "amount_total": amountTotal,
+        "billing_address_collection": billingAddressCollection,
+        "cancel_url": cancelUrl,
+        "client_reference_id": clientReferenceId,
+        "currency": currency,
+        "customer": customer,
+        "customer_email": customerEmail,
+        "livemode": livemode,
+        "locale": locale,
+        "metadata": metadata.toJson(),
+        "mode": mode,
+        "payment_intent": paymentIntent,
+        "payment_method_types": List<dynamic>.from(paymentMethodTypes.map((x) => x)),
+        "payment_status": paymentStatus,
+        "setup_intent": setupIntent,
+        "shipping": shipping,
+        "shipping_address_collection": shippingAddressCollection,
+        "submit_type": submitType,
+        "subscription": subscription,
+        "success_url": successUrl,
+        "total_details": totalDetails,
+    };
+}

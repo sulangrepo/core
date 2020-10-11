@@ -9,67 +9,78 @@ class BottomNavBar extends StatelessWidget {
     final NavBloc navBloc = Provider.of<NavBloc>(context);
 
     return BottomNavigationBar(
-
         currentIndex: navBloc.navIndex,
         items: [
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.explore,
-                color: Colors.black,
-                ),
+                color: basicTheme().backgroundColor,
+              ),
               title: Text(
                 'Explore',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white
-              ),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.gamepad,
-                color: Colors.black,
-                ),
+                color: basicTheme().backgroundColor,
+              ),
               title: Text(
                 'Practice',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
               icon: Icon(
                 Icons.camera,
-                color: Colors.black,
-                ),
+                color: basicTheme().backgroundColor,
+              ),
               title: Text(
                 'Search',
                 style: TextStyle(
                   fontFamily: 'Electrolize',
-                  color: Colors.black,
+                  color: basicTheme().backgroundColor,
                 ),
               ),
-              backgroundColor: Colors.white),
+              backgroundColor: basicTheme().cardColor),
           BottomNavigationBarItem(
             icon: Icon(
               Icons.person,
-              color: Colors.black,
-              ),
+              color: basicTheme().backgroundColor,
+            ),
             title: Text(
               'Profile',
               style: TextStyle(
                 fontFamily: 'Electrolize',
-                color: Colors.black,
+                color: basicTheme().backgroundColor,
               ),
             ),
-            backgroundColor: Colors.white,
+            backgroundColor: basicTheme().cardColor,
           ),
         ],
         onTap: (index) {
           navBloc.handleNavChange(index);
-        }
-        );
+          switch (index) {
+            case 0:
+              Navigator.pushNamed(context, "/home");
+              break;
+            case 1:
+              Navigator.pushNamed(context, "/practice");
+              break;
+            case 2:
+              Navigator.pushNamed(context, "/search");
+              break;
+            case 3:
+              Navigator.pushNamed(context, "/profile");
+              break;
+          }
+        });
   }
 }

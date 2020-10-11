@@ -1,15 +1,15 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sulang_native/api/payment_api.dart';
 import 'package:sulang_native/api/user_api.dart';
-import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/components/bottom_navigation_bar.dart';
-import 'package:sulang_native/components/image_uploader.dart';
 import 'package:image/image.dart' as imageUtils;
+import 'package:sulang_native/components/progress_indicator.dart';
+import 'package:sulang_native/models/stripe.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
 
@@ -35,6 +35,8 @@ class _ProfileState extends State<Profile> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
+    final StripeSessionBloc stripeSessionBloc =
+        Provider.of<StripeSessionBloc>(context);
 
     Size _goldenRatio(BoxConstraints constraints) {
       double ratio = 13.0 / 8.0;
@@ -67,31 +69,25 @@ class _ProfileState extends State<Profile> {
       future: retrieveProfileImage(
           userBloc.userAuth.xsrf, authBloc.cookie, userBloc.userAuth.user.id),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
-        if (snapshot.hasData) {
-          return Column(
+        if (snapshot.connectionState == ConnectionState.done) {
+          return Container(
+              child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(
                 flex: 1,
                 child: Container(
+                  decoration: BoxDecoration(
+                      gradient: new LinearGradient(
+                          begin: FractionalOffset.topCenter,
+                          end: FractionalOffset.bottomCenter,
+                          colors: [
+                        basicTheme().scaffoldBackgroundColor,
+                        basicTheme().primaryColor,
+                      ])),
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
-                  color: basicTheme().backgroundColor,
                   child: Column(children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.max,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Profile',
-                          style: TextStyle(
-                              fontSize: 25.0,
-                              color: basicTheme().secondaryHeaderColor,
-                              fontFamily: 'Electrolize'),
-                        ),
-                      ],
-                    ),
                     Row(
                       mainAxisSize: MainAxisSize.max,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -107,19 +103,22 @@ class _ProfileState extends State<Profile> {
                           },
                           child: CircleAvatar(
                             radius: 40,
-                            backgroundColor: Colors.white,
+                            backgroundColor: basicTheme().backgroundColor,
                             child: ClipOval(
                               child: SizedBox(
-                                  width: 70,
-                                  height: 70,
-                                  child: _imageFile != null &&
-                                          _imageFile.path != null
-                                      ? Image.file(File(_imageFile.path),
-                                          fit: BoxFit.fill)
-                                      : Image.memory(
-                                          snapshot.data,
-                                          fit: BoxFit.fill,
-                                        )),
+                                width: 70,
+                                height: 70,
+                                child: _imageFile != null &&
+                                        _imageFile.path != null
+                                    ? Image.file(File(_imageFile.path),
+                                        fit: BoxFit.fill)
+                                    : snapshot.data != null
+                                        ? Image.memory(
+                                            snapshot.data,
+                                            fit: BoxFit.fill,
+                                          )
+                                        : Image.asset('images/logo.png'),
+                              ),
                             ),
                           ),
                         ),
@@ -173,7 +172,7 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
               Divider(
-                color: Color(0xffFAFAFA),
+                color: basicTheme().scaffoldBackgroundColor,
                 height: 10,
                 thickness: 10,
               ),
@@ -186,7 +185,7 @@ class _ProfileState extends State<Profile> {
                       flex: 1,
                       child: Container(
                           constraints: BoxConstraints.expand(),
-                          color: basicTheme().backgroundColor,
+                          color: basicTheme().primaryColor,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             mainAxisSize: MainAxisSize.max,
@@ -202,7 +201,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.playlist_play,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -226,7 +225,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.favorite,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -250,7 +249,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.comment,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -274,7 +273,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.library_music,
                                     size: 20,
-                                    color: Colors.black,
+                                    color: basicTheme().secondaryHeaderColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -293,7 +292,7 @@ class _ProfileState extends State<Profile> {
                     ),
                     // Navigation Items
                     Divider(
-                      color: Color(0xffFAFAFA),
+                      color: basicTheme().scaffoldBackgroundColor,
                       height: 10,
                       thickness: 10,
                     ),
@@ -306,9 +305,24 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                                 constraints: BoxConstraints.expand(),
-                                color: basicTheme().backgroundColor,
+                                color: basicTheme().primaryColor,
                                 child: GestureDetector(
-                                  onTap: () => {print('invoking')},
+                                  onTap: () => {
+                                    createCheckoutSession(
+                                            userBloc.userAuth.xsrf,
+                                            authBloc.cookie,
+                                            userBloc.userAuth.user.id)
+                                        .then((response) {
+                                      StripeSession data =
+                                          StripeSession.fromJson(
+                                              jsonDecode(response.body));
+                                      stripeSessionBloc
+                                          .handleSessionIdChange(data.id);
+
+                                      Navigator.pushNamed(
+                                          context, "/subscription");
+                                    })
+                                  },
                                   behavior: HitTestBehavior.translucent,
                                   child: Row(
                                     mainAxisAlignment:
@@ -322,14 +336,19 @@ class _ProfileState extends State<Profile> {
                                           Padding(
                                             padding: EdgeInsets.only(
                                                 left: 10, right: 10),
-                                            child: Icon(Icons.star),
+                                            child: Icon(
+                                              Icons.star,
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor,
+                                            ),
                                           ),
                                           Text(
                                             'Sulang Premium Upgrade',
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: Colors.black),
+                                                color: basicTheme()
+                                                    .secondaryHeaderColor),
                                           ),
                                         ],
                                       ),
@@ -337,6 +356,8 @@ class _ProfileState extends State<Profile> {
                                         padding: EdgeInsets.only(right: 10),
                                         child: Icon(
                                           Icons.arrow_forward_ios,
+                                          color:
+                                              basicTheme().secondaryHeaderColor,
                                           size: 12,
                                         ),
                                       ),
@@ -356,7 +377,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -371,14 +392,19 @@ class _ProfileState extends State<Profile> {
                                         Padding(
                                           padding: EdgeInsets.only(
                                               left: 10, right: 10),
-                                          child: Icon(Icons.favorite),
+                                          child: Icon(
+                                            Icons.favorite,
+                                            color: basicTheme()
+                                                .secondaryHeaderColor,
+                                          ),
                                         ),
                                         Text(
                                           'Favorites',
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: Colors.black),
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor),
                                         ),
                                       ],
                                     ),
@@ -386,6 +412,7 @@ class _ProfileState extends State<Profile> {
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
+                                        color: basicTheme().buttonColor,
                                         size: 12,
                                       ),
                                     ),
@@ -406,7 +433,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -427,7 +454,8 @@ class _ProfileState extends State<Profile> {
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
-                                            color: Colors.black),
+                                            color: basicTheme()
+                                                .secondaryHeaderColor),
                                       ),
                                     ]),
                                     Padding(
@@ -454,7 +482,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -476,7 +504,8 @@ class _ProfileState extends State<Profile> {
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: Colors.black),
+                                              color: basicTheme()
+                                                  .secondaryHeaderColor),
                                         ),
                                       ],
                                     ),
@@ -504,7 +533,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().backgroundColor,
+                              color: basicTheme().primaryColor,
                               child: GestureDetector(
                                   onTap: () => {print('invoking')},
                                   behavior: HitTestBehavior.translucent,
@@ -527,7 +556,8 @@ class _ProfileState extends State<Profile> {
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
-                                                color: Colors.black),
+                                                color: basicTheme()
+                                                    .secondaryHeaderColor),
                                           ),
                                         ],
                                       ),
@@ -551,151 +581,9 @@ class _ProfileState extends State<Profile> {
                 ),
               ),
             ],
-          );
+          ));
         } else {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                flex: 4,
-                child: Container(
-                  padding: EdgeInsets.only(left: 10, top: 20),
-                  constraints: BoxConstraints.expand(),
-                  color: basicTheme().backgroundColor,
-                  child: Column(children: [
-                    Text(
-                      'Profile',
-                      style: TextStyle(
-                          fontSize: 25.0,
-                          color: basicTheme().secondaryHeaderColor,
-                          fontFamily: 'Electrolize'),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        _centeredLayout(child: ImageCapture(snapshot.data)),
-                        Column(
-                          children: [
-                            Text(
-                              userBloc.userAuth.user.email,
-                              style: TextStyle(fontFamily: 'Electrolize'),
-                            ),
-                            Text(userBloc.userAuth.user.username != null
-                                ? userBloc.userAuth.user.username
-                                : ''),
-                            Text(userBloc.userAuth.user.learning[0] != null
-                                ? userBloc.userAuth.user.learning[0]
-                                : ''),
-                          ],
-                        )
-                      ],
-                    ),
-                  ]),
-                ),
-              ),
-              Expanded(
-                flex: 5,
-                child: Column(
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: Container(
-                        constraints: BoxConstraints.expand(),
-                        color: Colors.indigo,
-                        child: Center(
-                          child: Text(
-                            '5',
-                            style:
-                                TextStyle(fontSize: 32.0, color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Column(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  flex: 1,
-                                  child: Column(
-                                    children: [
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          constraints: BoxConstraints.expand(),
-                                          color: Colors.green,
-                                          child: Center(
-                                            child: Text(
-                                              '1',
-                                              style: TextStyle(
-                                                  fontSize: 32.0,
-                                                  color: Colors.white),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          constraints: BoxConstraints.expand(),
-                                          color: Colors.green,
-                                          child: Center(
-                                            child: Text(
-                                              '1',
-                                              style: TextStyle(
-                                                  fontSize: 32.0,
-                                                  color: Colors.white),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 2,
-                                  child: Container(
-                                    constraints: BoxConstraints.expand(),
-                                    color: Colors.green,
-                                    child: Center(
-                                      child: Text(
-                                        '2',
-                                        style: TextStyle(
-                                            fontSize: 32.0,
-                                            color: Colors.white),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            flex: 3,
-                            child: Container(
-                              constraints: BoxConstraints.expand(),
-                              color: Colors.green,
-                              child: Center(
-                                child: Text(
-                                  '3',
-                                  style: TextStyle(
-                                      fontSize: 32.0, color: Colors.white),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          );
+          return SulangProgressIndicator();
         }
       },
     ));

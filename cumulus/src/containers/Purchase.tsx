@@ -7,6 +7,7 @@ import {
 } from '@material-ui/icons';
 import { Context, context } from '../context/Context';
 import CheckoutForm from './Checkout';
+import { Helmet } from "react-helmet";
 
 const sweetTooth = require('../images/sweet_tooth.svg');
 
@@ -28,6 +29,10 @@ const Purchase: React.FC = () => {
     }, [history.location.pathname]);
 
     return (
+        <>
+        <Helmet>
+        <meta name="description" content="Want more features? Upgrade to Sulang Premium today!" />
+      </Helmet>
         <div className="view-1-purchase">
             <div className="main-section-1">
                 <div className="slogan">{trans('purchase.sulang_premium')}</div>
@@ -98,6 +103,7 @@ const Purchase: React.FC = () => {
                 </div>
             </div>
         </div>
+        </>
     );
 };
 

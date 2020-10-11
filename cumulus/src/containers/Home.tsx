@@ -5,7 +5,6 @@ import { NavLink, useHistory } from 'react-router-dom';
 import { ArrowBack, ArrowForward } from '@material-ui/icons';
 import { Context, context } from '../context/Context';
 import { FEEDBACKSET } from '../utils/Constants';
-
 const translation = require('../images/fluent.svg');
 const earth = require('../images/living_the_life.svg');
 const dutch = require('../images/chatty.svg');
