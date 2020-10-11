@@ -2,7 +2,7 @@
 set -exou pipefail
 
 BUCKET_NAME=$1
-RELEASE="v1.0.5-rc-6"
+RELEASE="v1.0.5-rc-7"
 rm -rf workdir
 mkdir -p workdir
 FE=$(cd cumulus/ && pwd)
