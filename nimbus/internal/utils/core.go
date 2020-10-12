@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io/ioutil"
-	"log"
 	"os"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
@@ -252,7 +251,9 @@ func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
 	}
 
 	file, err := os.Create("emailList.csv")
-	checkError("Cannot create file", err)
+	if err != nil {
+		logger.Fatal("failed to create CSV file: %s", err.Error())
+	}
 	defer file.Close()
 
 	writer := csv.NewWriter(file)
@@ -261,18 +262,12 @@ func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
 	for _, user := range users {
 		err := writer.Write([]string{user.Email})
 		if err != nil {
-			logger.Fatal("Cannot write to file", err)
+			logger.Fatal("Cannot write to file %s", err.Error())
 			return err
 		}
 	}
 	logger.Info("Successfully wrote CSV to local directory.")
 	return nil
-}
-
-func checkError(message string, err error) {
-	if err != nil {
-		log.Fatal(message, err)
-	}
 }
 
 func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
