@@ -144,6 +144,32 @@ func (s *Session) FindUserByEmail(email string) (*User, error) {
 	return u, nil
 }
 
+// FindUsers is a mongo handle used internally
+func (s *Session) FindUsers() ([]User, error) {
+	var userSet []User
+	var cond bson.M
+
+	opts := options.Find()
+
+	cursor, err := s.mongoDB.Collection(colUsers).Find(*s.ctx, cond, opts)
+	for cursor.Next(*s.ctx) {
+		user := User{}
+		cursor.Decode(&user)
+		userSet = append(userSet, user)
+	}
+	if err != nil {
+		logger.Error("[MONGO] Failed to find words: %s", err.Error())
+		return nil, err
+	}
+
+	// Need this to properly return an empty slice.
+	if userSet == nil {
+		return []User{}, nil
+	}
+
+	return userSet, nil
+}
+
 // CreateUser handles initial user creation via standard password.
 func (s *Session) CreateUser(email, password, name string) (*User, error) {
 
