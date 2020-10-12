@@ -1,9 +1,12 @@
 package utils
 
 import (
+	"encoding/csv"
 	"encoding/json"
 	"errors"
 	"io/ioutil"
+	"log"
+	"os"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
@@ -238,6 +241,38 @@ func SeedRootPlaylist(sess *mongodb.Session) {
 	}
 
 	sess.CreatePlaylistBackdoor(35, "Food!", fws)
+}
+
+// RetrieveUserEmailsAndWriteCSV writes a CSV for all user emails
+func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
+	users, err := sess.FindUsers()
+	if err != nil {
+		logger.Error("Failed to find users: %s", err.Error())
+		return err
+	}
+
+	file, err := os.Create("emailList.csv")
+	checkError("Cannot create file", err)
+	defer file.Close()
+
+	writer := csv.NewWriter(file)
+	defer writer.Flush()
+
+	for _, user := range users {
+		err := writer.Write([]string{user.Email})
+		if err != nil {
+			logger.Fatal("Cannot write to file", err)
+			return err
+		}
+	}
+	logger.Info("Successfully wrote CSV to local directory.")
+	return nil
+}
+
+func checkError(message string, err error) {
+	if err != nil {
+		log.Fatal(message, err)
+	}
 }
 
 func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
