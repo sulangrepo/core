@@ -30,19 +30,14 @@ jobs:
 
         - name: Check out source code
           uses: actions/checkout@v2
-
-        - name: Generate
-          run: |
-            go generate ./...
           
         - name: Get Go dependencies
           run: |
             go get -v -t -d ./...
-
-        - name: Run go vet
+        - name: sulang
+          working-directory: nimbus
           run: |
-            go vet ./nimbus/...
-
-        - name: Run go test
-          run: |
-            go test ./nimbus/...
+            go generate ./...
+            go vet ./...
+            go test ./...
+          

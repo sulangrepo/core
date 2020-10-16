@@ -1,6 +1,6 @@
 module github.com/sulangrepo/core
 
-go 1.13
+go 1.15
 
 require (
 	github.com/DataDog/zstd v1.4.5 // indirect
