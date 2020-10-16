@@ -23,6 +23,7 @@ The following content acts as a guide for developers working on web services, na
     - [Backend Setup](#backend-setup)
     - [Backend Development Guidelines](#backend-development-guidelines)
     - [Database Setup](#database-setup)
+    - [TODOS](#todos)
 - [Author](#author)
 
 ## Prerequisites
@@ -217,6 +218,9 @@ This will launch the application.
 <div align="center">
 <img src="./cirrus/sulang_native/images/native_view.png" style="max-width: 200px">
 </div>
+
+### TODOS
+It's worth mentioning that all services (cumulus, nimbus, and cirrus) each have a TODO.txt file in their respective directories. This needs to be ported to something like Asana or Trello, but we are not large enough of a team to use something like this, yet.
 
 ## Author
 | [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|
