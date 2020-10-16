@@ -1,0 +1,20 @@
+TODOS for the Flutter Application
+
+Many of these features are duplicates of what currently live in the web app.
+For a reference on this, either sign up on the website and look at these features, or 
+run the web app locally.
+
+HIGH PRIORITY
+- Do not show payment upgrade options if the user is premium.
+- Show "locked" cards for non-premium users.
+- Integrate audio fetch calls (S3) for word audio play.
+- Implement a word search feature in the search container.
+- Build a games section.
+- Build a playlist section.
+
+MEDIUM PRIORITY
+- Clean up the themes file, and make this more intuitive.
+
+LOWER PRIORIRTY (BUT STILL NEEDED)
+- Adjust the splashscreen logo, and customize it to use 'Electrolize' font.
+- Turn all text into translation references (only some exist)

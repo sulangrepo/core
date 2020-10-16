@@ -6,9 +6,11 @@
   <br>
 </h1>
 
-<h4 align="center">Sulang is a web application built for language learners interested in becoming native in a language by focusing on content not taught in traditional textbooks. The sulang repository contains all source code, deploy scripts, and utils proprietary to <a href="https://sulang.io/" target="_blank">sulang.io</a>.</h4> 
+<h4 align="center">Sulang is a service built for language learners interested in becoming native in a language by focusing on content not taught in traditional textbooks. The sulang repository contains all source code, deploy scripts, and utils proprietary to <a href="https://sulang.io/" target="_blank">Sulang, LLC</a>.</h4> 
 
-For running the application locally, please follow these instructions. :us::jp::kr::cn::es:
+<h5 align="center">This code is proprietary and subject to the terms and conditions defined in Company's Terms & Conditions.</h5>
+
+The following content acts as a guide for developers working on web services, native apps, or other internal tools :us::jp::kr::cn::es:
 
 <img src="./cumulus/public/images/explore.png" width="850" alt="explore">
 
@@ -21,6 +23,7 @@ For running the application locally, please follow these instructions. :us::jp::
     - [Backend Setup](#backend-setup)
     - [Backend Development Guidelines](#backend-development-guidelines)
     - [Database Setup](#database-setup)
+    - [TODOS](#todos)
 - [Author](#author)
 
 ## Prerequisites
@@ -206,6 +209,18 @@ cd cirrus/sulang_native && flutter run
 ```
 
 This will launch the application.
+
+- Before you're fully ready to explore, there is one last thing you will need to do, and that's create a test user. Once the UI loads, you can navigate the the "Register" page by clicking the 'No account?' link.
+
+- Make an account that you can use for future logins and then head over to `auth/auth_api.dart`. You will see that credentials are hard-coded to make the hotreload process a lot less painful. There's probably a better way to do this, and feel free to provide a suggestion for this if you have one.
+
+- Hit explore and you should see something like this:
+<div align="center">
+<img src="./cirrus/sulang_native/images/native_view.png" style="max-width: 200px">
+</div>
+
+### TODOS
+It's worth mentioning that all services (cumulus, nimbus, and cirrus) each have a TODO.txt file in their respective directories. This needs to be ported to something like Asana or Trello, but we are not large enough of a team to use something like this, yet.
 
 ## Author
 | [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|

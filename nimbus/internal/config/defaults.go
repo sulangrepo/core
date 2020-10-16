@@ -3,7 +3,7 @@ package config
 type conf map[string]interface{}
 
 // ProdModeEnabled is used for globally controlling config type
-var ProdModeEnabled = true
+var ProdModeEnabled = false
 
 var prodConfig = conf{
 	"api": conf{
