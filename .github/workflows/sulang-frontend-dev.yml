@@ -4,7 +4,7 @@ name: Building and pushing Sulang frontend builds to S3 and invalidating Cloudfr
 on:
   push: # covers tags and branches
     branches:
-      - repo/reorganize
+      - master
     paths:
       - cumulus/**
 
@@ -12,7 +12,7 @@ env:
   AWS_DEFAULT_REGION: us-west-2
 
 jobs:
-  mcrmt-frontend-dev-build-and-push:
+  sulang-frontend-dev-build-and-push:
     env:
       AWS_ACCOUNT_ID: ${{ secrets.SULANG_DEV_AWS_ACCOUNT_ID }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_DEV_AWS_ACCESS_KEY_ID }}

@@ -3,15 +3,15 @@ name: Building and pushing Sulang frontend builds to S3 and invalidating Cloudfr
 
 on:
   push: # covers tags and branches
-  tags:
-    # Assuming following tag pattern always come on the release-* branches
-    - v[0-9]+.[0-9]+-sulang-[0-9]+
+    tags:
+     # Assuming following tag pattern always come on the release-* branches
+     - v[0-9]+.[0-9]+-sulang-[0-9]+
 
 env:
   AWS_DEFAULT_REGION: us-west-2
 
 jobs:
-  mcrmt-frontend-prod-build-and-push:
+  sulang-frontend-prod-build-and-push:
     env:
       AWS_ACCOUNT_ID: ${{ secrets.SULANG_DEV_AWS_ACCOUNT_ID }}
       AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_DEV_AWS_ACCESS_KEY_ID }}
