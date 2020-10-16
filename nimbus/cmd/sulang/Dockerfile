@@ -1,6 +1,6 @@
 # Start from the latest golang base image
 FROM golang:1.14 AS builder
-ARG VERSION="v1.0.5-rc-2"
+ARG VERSION=""
 ARG GITHUB_TOKEN
 WORKDIR /go/src/github.com/sulangrepo/core
 COPY go.mod go.mod

@@ -4,7 +4,7 @@ name: Building and pushing Sulang backend images to ECR, and uploading deploymen
 on:
   push:
     branches:
-      - repo/reorganize
+      - master
     paths:
       - nimbus/**
 
@@ -43,16 +43,16 @@ jobs:
               -f $SULANG_DOCKERFILE_PATH/Dockerfile .
           done
 
-      # - name: Push built images to ECR
-      #   run: |
-      #     for SERVICE in $SERVICES; do
-      #       REPOSITORY=${ECR_REPOSITORY_PREFIX}${SERVICE}
-      #       docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:${{ github.sha }}
-      #       docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:latest
-      #     done
+      - name: Push built images to ECR
+        run: |
+          for SERVICE in $SERVICES; do
+            REPOSITORY=${ECR_REPOSITORY_PREFIX}${SERVICE}
+            docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:${{ github.sha }}
+            docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$REPOSITORY:latest
+          done
 
-      # - name: Push deployment file to S3
-      #   run: |
-      #     echo ${{ github.sha }} > revision.txt
-      #     zip deploy.zip revision.txt
-      #     aws s3 cp deploy.zip s3://sulang-dev-devops/deployment/sulang/
+      - name: Push deployment file to S3
+        run: |
+          echo ${{ github.sha }} > revision.txt
+          zip deploy.zip revision.txt
+          aws s3 cp deploy.zip s3://sulang-dev-devops/deployment/sulang/
