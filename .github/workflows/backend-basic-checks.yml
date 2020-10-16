@@ -31,6 +31,10 @@ jobs:
         - name: Check out source code
           uses: actions/checkout@v2
 
+        - name: Configure for go modules
+          run: |
+            git config --global url."https://git:${{ secrets.SULANG_COMMON_GITHUB_TOKEN }}@github.com/sulangrepo".insteadOf "https://github.com/sulangrepo"
+
         - name: Generate
           run: |
             go generate ./...
