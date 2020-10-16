@@ -4,7 +4,7 @@ name: Building and pushing Sulang frontend builds to S3 and invalidating Cloudfr
 on:
   push: # covers tags and branches
     branches:
-      - master
+      - release-*
     paths:
       - cumulus/**
 

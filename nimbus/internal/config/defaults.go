@@ -26,7 +26,7 @@ var prodConfig = conf{
 		"use_syslog":             false,
 	},
 	"sulangdb": conf{
-		"uri":     "mongodb+srv://mattthewong:123Rty678@sulang.tnezn.mongodb.net/sulang?retryWrites=true&w=majority",
+		"uri":     "mongodb+srv://sulang-prod:tbeGd4q8CuDIDeky@sulang.tnezn.mongodb.net/sulang?retryWrites=true&w=majority",
 		"db_name": "sulangdb",
 	},
 	"stripe": conf{
