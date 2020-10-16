@@ -12,12 +12,7 @@ import 'package:sulang_native/models/updatable_user_attributes.dart';
 Future<http.Response> updateUser(
     String xsrf, String cookie, UpdatableUserAttributes userData) async {
   final url = BASE_URL + "/users/${userData.id}";
-
-  print("INVOKING PATCH");
-  print(url);
-  print(userData.stripeId);
   try {
-    print("TRYING CALL");
     final res = await http.patch(url, headers: {
       'Content-type': 'application/json',
       "X-Xsrf-Guard": xsrf,
@@ -39,13 +34,10 @@ Future<http.Response> updateUser(
       "tourComplete": userData.tourComplete,
       "stripeId": userData.stripeId
     }));
-    print("CALL DATA");
-    print(res.statusCode);
-    print(res.reasonPhrase);
     return res;
   } catch (e) {
     print(e);
-    // return http.Response(null, null);
+    return http.Response(null, null);
   }
 }
 
@@ -114,15 +106,14 @@ Future<http.Response> checkUsernameAvailability(
 Future<http.Response> handleUserPremiumUpdateAfterCheckout(
     String xsrf, String cookie, String sessionId, int userId) async {
   // first retrieve the session...ugh...
-  retrieveCheckoutSession(xsrf, cookie, userId, sessionId)
-      .then((response) {
-    StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
-    // perform user update then push
-    updateUser(xsrf, cookie,
+  http.Response response = await retrieveCheckoutSession(xsrf, cookie, userId, sessionId);
+  StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
+  http.Response updateResponse  = await updateUser(xsrf, cookie,
         UpdatableUserAttributes(
           premium: true, 
           stripeId: data.customer['id'],
           id: userId,
-          ));
-  });
+  ));
+  
+  return updateResponse;
 }
