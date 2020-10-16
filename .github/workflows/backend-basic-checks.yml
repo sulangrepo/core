@@ -34,19 +34,13 @@ jobs:
         - name: Configure for go modules
           run: |
             git config --global url."https://git:${{ secrets.SULANG_COMMON_GITHUB_TOKEN }}@github.com/sulangrepo".insteadOf "https://github.com/sulangrepo"
-
-        - name: Generate
-          run: |
-            go generate ./...
           
         - name: Get Go dependencies
           run: |
             go get -v -t -d ./...
 
-        - name: Run go vet
+        - name: sulang
           run: |
+            go generate ./nimbus/...
             go vet ./nimbus/...
-
-        - name: Run go test
-          run: |
             go test ./nimbus/...
