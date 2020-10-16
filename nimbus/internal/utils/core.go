@@ -242,8 +242,6 @@ func SeedRootPlaylist(sess *mongodb.Session) {
 	sess.CreatePlaylistBackdoor(35, "Food!", fws)
 }
 
-<<<<<<< HEAD
-=======
 // RetrieveUserEmailsAndWriteCSV writes a CSV for all user emails
 func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
 	users, err := sess.FindUsers()
@@ -272,7 +270,6 @@ func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
 	return nil
 }
 
->>>>>>> 713910d72d086f6afc6ba4a4a557446396120f10
 func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
 
 	users, err := readJSONFileIntoUserDataset(inputJSONfile)
