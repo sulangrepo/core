@@ -1,6 +1,7 @@
 package config
 
 import (
+	"os"
 	"time"
 
 	"github.com/spf13/viper"
@@ -35,7 +36,30 @@ func Init() {
 	} else {
 		loadConfig(devConfig, "")
 	}
-
+	if dbName := os.Getenv("CORE_DATABASE"); dbName != "" {
+		Set("sulangdb.db_name", dbName)
+	}
+	if mongoURI := os.Getenv("MONGO_URI"); mongoURI != "" {
+		Set("sulangdb.uri", mongoURI)
+	}
+	if stripeAPIKey := os.Getenv("STRIPE_API_KEY"); stripeAPIKey != "" {
+		Set("stripe.api_key", stripeAPIKey)
+	}
+	if stripeSecretKey := os.Getenv("STRIPE_SECRET_KEY"); stripeSecretKey != "" {
+		Set("stripe.secret_key", stripeSecretKey)
+	}
+	if premiumPlanKey := os.Getenv("PREMIUM_PLAN_KEY"); premiumPlanKey != "" {
+		Set("stripe.premium_plan_key", premiumPlanKey)
+	}
+	if slackWebHookURL := os.Getenv("SLACK_WEBHOOK_URL"); slackWebHookURL != "" {
+		Set("slack.webhook_url", slackWebHookURL)
+	}
+	if googleClientID := os.Getenv("GOOGLE_CLIENT_ID"); googleClientID != "" {
+		Set("api.google_client_id", googleClientID)
+	}
+	if googleClientSecret := os.Getenv("GOOGLE_CLIENT_SECRET"); googleClientSecret != "" {
+		Set("api.google_client_secret", googleClientSecret)
+	}
 	viper.SetConfigName("sulang")
 	viper.AddConfigPath("/usr/local/etc")
 	viper.AddConfigPath("/etc")

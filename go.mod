@@ -1,4 +1,4 @@
-module github.com/sulangrepo/core/nimbus
+module github.com/sulangrepo/core
 
 go 1.13
 

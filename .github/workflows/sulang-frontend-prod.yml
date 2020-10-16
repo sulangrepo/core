@@ -1,0 +1,61 @@
+# Distribution update ref: https://docs.aws.amazon.com/cli/latest/reference/cloudfront/update-distribution.html
+name: Building and pushing Sulang frontend builds to S3 and invalidating Cloudfront for prod release
+
+on:
+  push: # covers tags and branches
+    tags:
+     # Assuming following tag pattern always come on the release-* branches
+     - v[0-9]+.[0-9]+-sulang-[0-9]+
+
+env:
+  AWS_DEFAULT_REGION: us-west-2
+
+jobs:
+  sulang-frontend-prod-build-and-push:
+    env:
+      AWS_ACCOUNT_ID: ${{ secrets.SULANG_DEV_AWS_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.SULANG_DEV_AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.SULANG_DEV_AWS_SECRET_ACCESS_KEY }}
+      REACT_APP_BASE_URL: https://sulang.io
+      REACT_APP_API_URL: https://api.sulang.io
+      REACT_APP_STRIPE_KEY: ${{ secrets.SULANG_PROD_STRIPE_KEY }}
+      REACT_APP_STRIPE_CLIENT_SECRET: ${{ secrets.SULANG_PROD_STRIPE_SECRET }}
+      REACT_APP_GA_TRACKING_ID: ${{ secrets.SULANG_GA_TRACKING_ID }}
+      REACT_APP_FACEBOOK_APP_ID: ${{ secrets.SULANG_FACEBOOK_ID }}
+      CI: false
+      CF_DISTRIBUTION_ID: E228MRV6BYTAZZ
+
+    name: Create build and push
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sulangrepo/core master # default is master
+        uses: actions/checkout@v2
+
+      - name: Use Node.js 12.x
+        uses: actions/setup-node@v1
+        with:
+          node-version: 12.x
+
+      - name: Install dependencies and create build
+        working-directory: cumulus
+        run: |
+          npm ci && npm run build
+
+      - name: Push build to S3
+        working-directory: cumulus
+        run: |
+          aws s3 sync ./build/ s3://sulang/${{ github.sha }} --acl public-read --exact-timestamps --delete
+
+      - name: Get distribution configuration and update origin path
+        run: |
+            aws cloudfront get-distribution-config --id ${CF_DISTRIBUTION_ID} > cf_config.json 
+            JQ_QUERY=".DistributionConfig.Origins.Items[0].OriginPath = \"/${{ github.sha }}\"" 
+            jq "$JQ_QUERY" < cf_config.json > updated.json 
+            CFDIST_ETAG=$(jq -r '.ETag' < cf_config.json) 
+            jq .DistributionConfig < updated.json > new-dist-config.json 
+            cat new-dist-config.json 
+            aws cloudfront update-distribution --id ${CF_DISTRIBUTION_ID} --distribution-config file://new-dist-config.json --if-match $CFDIST_ETAG
+
+      - name: Invalidate CloudFront Cache
+        run: |
+          aws cloudfront create-invalidation --distribution-id ${CF_DISTRIBUTION_ID} --paths "/*"

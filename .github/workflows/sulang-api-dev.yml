@@ -4,12 +4,12 @@ name: Building and pushing Sulang backend images to ECR, and uploading deploymen
 on:
   push:
     branches:
-      - master
+      - release-*
     paths:
       - nimbus/**
 
 env:
-  SULANG_DOCKERFILE_PATH: ./
+  SULANG_DOCKERFILE_PATH: ./nimbus/cmd/sulang
   ECR_REPOSITORY_PREFIX: sulang-
   SERVICES: server-prod
   AWS_DEFAULT_REGION: us-west-2
