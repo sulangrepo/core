@@ -27,9 +27,15 @@ For running the application locally, please follow these instructions. :us::jp::
 
 Before developing locally, you must first perform the following instructions (if not already done).
 
-1. If you don't already have node installed, you will need to install Node. The application works with `Node 8.16.0` or `Node 10.16.0` or later version on your local development machine. If you don't already have node, please navigate [here](https://nodejs.org/en/download/) to download the source code compatible with your machine. `NPM is distributed with Node.js`, which means that when you downlaod Node.js, you automatically get npm installed on your computer.
+**React Developers**
 
-2. Download the Golang distribution. Our backend is build in Go, so you will need to download the latest distribution if not already installed (link [here](https://golang.org/doc/install)).
+- If you don't already have node installed, you will need to install Node. The application works with `Node 8.16.0` or `Node 10.16.0` or later version on your local development machine. If you don't already have node, please navigate [here](https://nodejs.org/en/download/) to download the source code compatible with your machine. `NPM is distributed with Node.js`, which means that when you downlaod Node.js, you automatically get npm installed on your computer.
+
+**Flutter Developers**
+- If you don't already have flutter installed, you will need to install Flutter. If you don't already have Flutter, please navigate [here](https://flutter.dev/docs/get-started/install) to download the source code compatible with your machine.
+
+**[All] Developers**
+ - Download the Golang distribution. Our backend is build in Go, so you will need to download the latest distribution if you haven't already installed it (link [here](https://golang.org/doc/install)). We run a single backend server for processing requests coming from the React AND Flutter app.
 
 ## Sulang Web Application Quick Start
 
@@ -39,8 +45,7 @@ Before developing locally, you must first perform the following instructions (if
 
 ```bash
 cd ./cumulus
-npm i
-npm start
+npm i && npm start
 ```
 
 After performing these commands in the terminal, the necessary dependencies will be installed, and the frontend server will be launched at `http://localhost:3000`.
@@ -83,11 +88,20 @@ These lines will configure stylelint and eslint to automatically beautify React-
 │       ├── README.md
 │       ├── android
 │       ├── build
-│       ├── fonts
-│       ├── i18n
-│       ├── images
+│       ├── fonts - fonts
+│       ├── i18n - translations
+│       ├── images - images
 │       ├── ios
 │       ├── lib
+|       |   |── api - API handlers
+│       |   ├── app_localizations.dart - localization logic
+│       |   ├── blocs - bloC change notifiers
+│       |   ├── components - shared components across containers
+│       |   ├── containers - individual pages (mostly)
+│       |   ├── main.dart - entrypoint
+│       |   ├── models - various data structures used in the app
+│       |   ├── routes - route handler
+│       |   └── theme - theme (WIP)
 │       ├── log
 │       ├── pubspec.lock
 │       ├── pubspec.yaml
@@ -180,6 +194,18 @@ go build -o duolinger main.go
 ```
 
 This will inject data into the database locally.
+
+### Native Setup
+
+- To run the native app using the IOS device simulator, make sure you've installed the latest updates from XCode, and launch the `Simulator` on your mac.
+
+- Once this is done execute the following commands from the root of the project:
+
+```bash
+cd cirrus/sulang_native && flutter run
+```
+
+This will launch the application.
 
 ## Author
 | [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|
