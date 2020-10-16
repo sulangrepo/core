@@ -10,7 +10,7 @@
 
 <h5 align="center">This code is proprietary and subject to the terms and conditions defined in Company's Terms & Conditions.</h5>
 
-For running the application locally, please follow these instructions. :us::jp::kr::cn::es:
+The following content acts as a guide for developers working on web services, native apps, or other internal tools :us::jp::kr::cn::es:
 
 <img src="./cumulus/public/images/explore.png" width="850" alt="explore">
 
@@ -211,7 +211,12 @@ This will launch the application.
 
 - Before you're fully ready to explore, there is one last thing you will need to do, and that's create a test user. Once the UI loads, you can navigate the the "Register" page by clicking the 'No account?' link.
 
-- Make an account that you can use for future logins and then login.
+- Make an account that you can use for future logins and then head over to `auth/auth_api.dart`. You will see that credentials are hard-coded to make the hotreload process a lot less painful. There's probably a better way to do this, and feel free to provide a suggestion for this if you have one.
+
+- Hit explore and you should see something like this:
+<div align="center">
+<img src="./cirrus/sulang_native/images/native_view.png" style="max-width: 200px">
+</div>
 
 ## Author
 | [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|

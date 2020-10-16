@@ -1,0 +1,12 @@
+TODOS for the Flutter Application
+
+HIGH PRIORITY
+- Do not show payment upgrade options if the user is premium
+- Show "locked" cards for non-premium users
+- Integrate audio fetch calls for word audio play
+
+
+MEDIUM PRIORITY
+
+LOWER PRIORIRTY (BUT STILL NEEDED)
+- Adjust the splashscreen logo, and customize it to use 'Electrolize' font
