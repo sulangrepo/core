@@ -6,7 +6,9 @@
   <br>
 </h1>
 
-<h4 align="center">Sulang is a web application built for language learners interested in becoming native in a language by focusing on content not taught in traditional textbooks. The sulang repository contains all source code, deploy scripts, and utils proprietary to <a href="https://sulang.io/" target="_blank">sulang.io</a>.</h4> 
+<h4 align="center">Sulang is a service built for language learners interested in becoming native in a language by focusing on content not taught in traditional textbooks. The sulang repository contains all source code, deploy scripts, and utils proprietary to <a href="https://sulang.io/" target="_blank">Sulang, LLC</a>.</h4> 
+
+<h5 align="center">This code is proprietary and subject to the terms and conditions defined in Company's Terms & Conditions.</h5>
 
 For running the application locally, please follow these instructions. :us::jp::kr::cn::es:
 
@@ -206,6 +208,10 @@ cd cirrus/sulang_native && flutter run
 ```
 
 This will launch the application.
+
+- Before you're fully ready to explore, there is one last thing you will need to do, and that's create a test user. Once the UI loads, you can navigate the the "Register" page by clicking the 'No account?' link.
+
+- Make an account that you can use for future logins and then login.
 
 ## Author
 | [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|
