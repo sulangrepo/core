@@ -23,8 +23,6 @@ class _PaymentSuccessState extends State<PaymentSuccess> {
           authBloc.cookie, stripeSessionBloc.sessionId, userBloc.userAuth.user.id),
       builder: (BuildContext context, AsyncSnapshot snapshot) {
         if (snapshot.connectionState == ConnectionState.done) {
-            print(snapshot.hasData);
-            print(snapshot.data);
             if (snapshot.data == null) {
                 return Container(
                   child: Center(
@@ -32,7 +30,6 @@ class _PaymentSuccessState extends State<PaymentSuccess> {
                   ),
                 );
             } else {
-              print(snapshot.data.statusCode);
               if (snapshot.data.statusCode == 204) {
                  return (Container(
               child: Text("SUCCESS"),

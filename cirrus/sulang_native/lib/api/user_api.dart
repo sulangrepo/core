@@ -106,14 +106,27 @@ Future<http.Response> checkUsernameAvailability(
 Future<http.Response> handleUserPremiumUpdateAfterCheckout(
     String xsrf, String cookie, String sessionId, int userId) async {
   // first retrieve the session...ugh...
+<<<<<<< HEAD
   http.Response response = await retrieveCheckoutSession(xsrf, cookie, userId, sessionId);
   StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
   http.Response updateResponse  = await updateUser(xsrf, cookie,
+=======
+  retrieveCheckoutSession(xsrf, cookie, userId, sessionId)
+      .then((response) {
+    StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
+    // perform user update then push
+    updateUser(xsrf, cookie,
+>>>>>>> 713910d72d086f6afc6ba4a4a557446396120f10
         UpdatableUserAttributes(
           premium: true, 
           stripeId: data.customer['id'],
           id: userId,
+<<<<<<< HEAD
   ));
   
   return updateResponse;
+=======
+          ));
+  });
+>>>>>>> 713910d72d086f6afc6ba4a4a557446396120f10
 }

@@ -12,9 +12,10 @@ import (
 )
 
 var (
-	runWordInjector          = false
+	runWordInjector          = true
 	runRomajiUpdater         = false
 	runFavoriteCountRestorer = false
+	runEmailGatherer         = false
 	targetLanguage           = "zh_s"
 	inputJSONFileName        = "input.json"
 	originalJSONFileName     = "data.json"
@@ -57,6 +58,13 @@ func main() {
 
 	if runFavoriteCountRestorer {
 		if err := utils.RestoreWordFavoriteCounts(sess, originalJSONFileName, inputJSONFileName); err != nil {
+			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runEmailGatherer {
+		if err := utils.RetrieveUserEmailsAndWriteCSV(sess); err != nil {
 			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
