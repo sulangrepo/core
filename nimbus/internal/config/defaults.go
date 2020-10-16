@@ -16,8 +16,8 @@ var prodConfig = conf{
 		"prod_mode":              true,
 		"supportedLanguageCodes": []string{"en", "ja", "es", "ko", "zh_s", "zh_t"},
 		"google_redirect_uri":    "https://sulang.io/oauth2callback",
-		"google_client_id":       "1085858263273-c55pg5skia9qv477daprko8h41oonl3d.apps.googleusercontent.com",
-		"google_client_secret":   "3dd2hnJtzb97RNqV_K3lmDIA",
+		"google_client_id":       "",
+		"google_client_secret":   "",
 		"aws_region":             "us-west-2",
 		"s3_bucket":              "sulang-profile-images",
 		"aws_profile":            "mattthewong",
@@ -26,20 +26,20 @@ var prodConfig = conf{
 		"use_syslog":             false,
 	},
 	"sulangdb": conf{
-		"uri":     "mongodb+srv://sulang-prod:tbeGd4q8CuDIDeky@sulang.tnezn.mongodb.net/sulang?retryWrites=true&w=majority",
-		"db_name": "sulangdb",
+		"uri":     "",
+		"db_name": "",
 	},
 	"stripe": conf{
-		"api_key":          "pk_live_51HUF1CK1Px5vjUzBzaxEPoTShLfygzHRnHuw3meWcIB7XeXNKOmEg3sXbgah7rJXjvUSsWFyHpjBbLb0d38e9Yv100dYACNvJV",
-		"secret_key":       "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",
-		"premium_plan_key": "price_1HUFLZK1Px5vjUzBo0out7Wa",
+		"api_key":          "",
+		"secret_key":       "",
+		"premium_plan_key": "",
 	},
 	"ses": conf{
 		"hostname":         "https://sulang.io",
 		"fromEmailAddress": "info@sulang.io",
 	},
 	"slack": conf{
-		"webhook_url": "https://hooks.slack.com/services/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",
+		"webhook_url": "",
 		"channel":     "#users",
 	},
 }
@@ -79,7 +79,7 @@ var devConfig = conf{
 		"fromEmailAddress": "info@sulang.io",
 	},
 	"slack": conf{
-		"webhook_url": "https://hooks.slack.com/services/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",
+		"webhook_url": "",
 		"channel":     "#users",
 	},
 }
