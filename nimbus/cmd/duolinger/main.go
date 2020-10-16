@@ -12,10 +12,10 @@ import (
 )
 
 var (
-	runWordInjector          = false
+	runWordInjector          = true
 	runRomajiUpdater         = false
 	runFavoriteCountRestorer = false
-	runEmailGatherer         = true
+	runEmailGatherer         = false
 	targetLanguage           = "zh_s"
 	inputJSONFileName        = "input.json"
 	originalJSONFileName     = "data.json"

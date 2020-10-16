@@ -1,6 +1,6 @@
 <h1 align="center">
   <br>
-  <img src="./client/public/images/head.png" alt="sulang" width="150"></img>
+  <img src="./cumulus/public/images/head.png" alt="sulang" width="150"></img>
   <br>
   Sulang
   <br>
@@ -10,7 +10,7 @@
 
 For running the application locally, please follow these instructions. :us::jp::kr::cn::es:
 
-<img src="./client/public/images/explore.png" width="850" alt="explore">
+<img src="./cumulus/public/images/explore.png" width="850" alt="explore">
 
 ## Contents
 
@@ -38,7 +38,7 @@ Before developing locally, you must first perform the following instructions (if
 ### Frontend Setup
 
 ```bash
-cd ./client
+cd ./cumulus
 npm i
 npm start
 ```
@@ -77,68 +77,89 @@ These lines will configure stylelint and eslint to automatically beautify React-
 ***Directory Structure***
 
 ```
-├── .dockerignore = files for Docker to ignore
-├── .env = environment variables
-├── .eslintrc.json = config for eslint
-├── .gitignore = files for git to ignore
-├── .stylelintrc.json = config forr stylelint
-├── node_modules = dependencies
-├── package-lock.json
-├── package.json
-├── public
-│   ├── favicon.ico
-│   ├── images
-│   ├── index.html
-│   └── manifest.json
 ├── README.md
-├── scripts = util scripts
-├── src = core application code
-│   ├── App.test.tsx
-│   ├── App.tsx
-│   ├── components = small, shared components
-│   │   ├── BreadcrumbBar
-│   │   ├── Card
-│   │   ├── Drawer
-│   │   ├── Footer
-│   │   ├── Games
-│   │   ├── Header
-│   │   ├── LanguageSelector
-│   │   ├── RingLoader
-│   │   ├── Snackbar
-│   │   ├── StripeForm
-│   │   ├── Toolbar
-│   │   ├── TranslationProvider
-│   ├── containers = application pages
-│   ├── context = global context
-│   ├── controllers = api-related handlers
-│   ├── css = generated css
-│   ├── entities = interfaces
-│   ├── i18n = translation code
-│   ├── images
-│   ├── index.tsx
-│   ├── locale.ts
-│   ├── react-app-env.d.ts
-│   ├── registerServiceWorker.js
-│   ├── registerServiceWorker.ts
-│   ├── routes
-│   ├── serviceWorker.ts
-│   ├── styles = sass code
-│   ├── translations = raw translation data
-│   │   └── locales
-│   └── utils = various util functions
-├── TODO.txt
-├── tsconfig.json
-└── tsconfig.prod.json
+├── cirrus - Flutter app
+│   └── sulang_native
+│       ├── README.md
+│       ├── android
+│       ├── build
+│       ├── fonts
+│       ├── i18n
+│       ├── images
+│       ├── ios
+│       ├── lib
+│       ├── log
+│       ├── pubspec.lock
+│       ├── pubspec.yaml
+│       ├── sulang_native.iml
+│       └── test
+├── cumulus - Web Frontend
+│   ├── README.md
+│   ├── TODO.txt
+│   ├── deploy.sh
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public
+│   │   ├── favicon.ico
+│   │   ├── images
+│   │   ├── index.html
+│   │   └── manifest.json
+│   ├── scripts
+│   │   └── translationRunner.js
+│   ├── src
+│   │   ├── App.test.tsx
+│   │   ├── App.tsx
+│   │   ├── components
+│   │   ├── containers
+│   │   ├── context
+│   │   ├── controllers
+│   │   ├── css
+│   │   ├── entities
+│   │   ├── i18n
+│   │   ├── images
+│   │   ├── index.tsx
+│   │   ├── locale.ts
+│   │   ├── react-app-env.d.ts
+│   │   ├── registerServiceWorker.js
+│   │   ├── registerServiceWorker.ts
+│   │   ├── routes
+│   │   ├── serviceWorker.ts
+│   │   ├── styles
+│   │   ├── translations
+│   │   └── utils
+│   ├── tsconfig.json
+│   └── tsconfig.prod.json
+├── go.mod
+├── go.sum
+└── nimbus - Golang Backend
+    ├── TODO.txt
+    ├── cmd
+    │   ├── duolinger
+    │   └── sulang
+    └── internal
+        ├── api
+        ├── api_helper
+        ├── authtoken
+        ├── config
+        ├── crypto
+        ├── logger
+        ├── mongodb
+        ├── server
+        ├── ses
+        ├── slack
+        └── utils - misc. internal utils
 ```
-
-
 
 ### Backend Setup
 
+- Go to `nimbus/internal/config/defaults.go` and change the `prodMode` flag to `false`.
+
+- Then, enter the following into your terminal:
 ```bash
-cd ./backend/cmd
+cd ./nimbus/cmd/sulang
 go get ./...
-go run main.go
+go build -o sulang main.go
+./sulang
 ```
 
 After performing these commands in the terminal, the necessary dependencies will be installed and the backend server will be launched at `http://localhost:8080`.
@@ -147,48 +168,20 @@ After performing these commands in the terminal, the necessary dependencies will
 
 The backend of the sulang web application is built with Golang. We organize `/sulangrepo/core/backend` in the following way:
 
-```
-├── Dockerfile = base docker file
-├── Makefile = not used currently
-├── cmd = main execution point
-│   └── main.go
-├── devops = not used currently
-├── go.mod = module's module path
-├── go.sum = cryptographic hashes of dependencies
-└── internal = internal packages
-    ├── api = api handlers
-    │ 
-    ├── api_helper = api util
-    │  
-    ├── authtoken = authentication
-    │  
-    ├── config = default env config
-    │   
-    ├── crypto = password hashing
-    │  
-    ├── mongodb = database
-    │   
-    ├── server = server
-    │   
-    └── utils = misc. utils
-```
-
 New packages can be added under internal for feature additions.
 
 ### Database Setup
-In order to start developing locally, it will also be necessary to seed the database with the slang content we hav developed. We have a go package called `utils`, which contains `seedWords()`. This method can be invoked a number of ways, but one way can be to place it in the health check endpoint in `server.go`.
+In order to start developing locally, it will also be necessary to seed the database with the slang content we have developed. We have an executable called `duolinger` which takes care of this type of stuff (as well as other internal things), and can be invoked by running the following at the root of the project:
 
-```go
-	r.GET("/", func(c *gin.Context) {
-		utils.SeedWords()
-		c.JSON(http.StatusOK, gin.H{"server": "sulang-backend", "version": version})
-	})
-````
+```
+cd ./nimbus/cmd/duolinger
+go build -o duolinger main.go
+./duolinger
+```
 
-Once added, run the server and go to `http://localhost:8080` in the browser, which is the port the server is listening on. This will invoke the method, and the database will be seeded. You can check the output in the terminal to see that data was successfully inserted. Once completed, uncomment the seed method, and re-run the server normally.
-
+This will inject data into the database locally.
 
 ## Author
-| [![Matt](https://media-exp1.licdn.com/dms/image/C4E03AQHieDuu1JBMTw/profile-displayphoto-shrink_800_800/0?e=1598486400&v=beta&t=DxtCtWeCJc8Y_HgFHKqZ614xVSJdsQjTrM0hflWc4vU)](https://www.linkedin.com/in/mattthewong) 	|
+| [![Matt](./cumulus/src/images/matt.png)](https://www.linkedin.com/in/mattthewong) 	|
 |:---------------------------------------------------------------------------------------------------------:	|
 |                                            **Matt Wong**                                            	|
