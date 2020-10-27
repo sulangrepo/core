@@ -13,30 +13,31 @@ Future<http.Response> updateUser(
     String xsrf, String cookie, UpdatableUserAttributes userData) async {
   final url = BASE_URL + "/users/${userData.id}";
   try {
-    final res = await http.patch(url, headers: {
-      'Content-type': 'application/json',
-      "X-Xsrf-Guard": xsrf,
-      "Cookie": cookie,
-    }, body: jsonEncode({
-      "age": userData.age,
-      "name": userData.name,
-      "country": userData.country,
-      "gender": userData.gender,
-      "learning": userData.learning,
-      "native": "${userData.native}",
-      "nativeUpdated": userData.nativeUpdated,
-      "username": userData.username,
-      "suspended": userData.suspended,
-      "userActions": userData.userActions,
-      "fbUserId": userData.fbUserId,
-      "wordFlipGamesRemaining": userData.wordFlipGamesRemaining,
-      "increaseAudioPlays": userData.increaseAudioPlays,
-      "tourComplete": userData.tourComplete,
-      "stripeId": userData.stripeId
-    }));
+    final res = await http.patch(url,
+        headers: {
+          'Content-type': 'application/json',
+          "X-Xsrf-Guard": xsrf,
+          "Cookie": cookie,
+        },
+        body: jsonEncode({
+          "age": userData.age,
+          "name": userData.name,
+          "country": userData.country,
+          "gender": userData.gender,
+          "learning": userData.learning,
+          "native": "${userData.native}",
+          "nativeUpdated": userData.nativeUpdated,
+          "username": userData.username,
+          "suspended": userData.suspended,
+          "userActions": userData.userActions,
+          "fbUserId": userData.fbUserId,
+          "wordFlipGamesRemaining": userData.wordFlipGamesRemaining,
+          "increaseAudioPlays": userData.increaseAudioPlays,
+          "tourComplete": userData.tourComplete,
+          "stripeId": userData.stripeId
+        }));
     return res;
   } catch (e) {
-    print(e);
     return http.Response(null, null);
   }
 }
@@ -106,14 +107,17 @@ Future<http.Response> checkUsernameAvailability(
 Future<http.Response> handleUserPremiumUpdateAfterCheckout(
     String xsrf, String cookie, String sessionId, int userId) async {
   // first retrieve the session...ugh...
-  http.Response response = await retrieveCheckoutSession(xsrf, cookie, userId, sessionId);
+  http.Response response =
+      await retrieveCheckoutSession(xsrf, cookie, userId, sessionId);
   StripeSession data = StripeSession.fromJson(jsonDecode(response.body));
-  http.Response updateResponse  = await updateUser(xsrf, cookie,
-        UpdatableUserAttributes(
-          premium: true, 
-          stripeId: data.customer['id'],
-          id: userId,
-  ));
-  
+  http.Response updateResponse = await updateUser(
+      xsrf,
+      cookie,
+      UpdatableUserAttributes(
+        premium: true,
+        stripeId: data.customer['id'],
+        id: userId,
+      ));
+
   return updateResponse;
 }

@@ -13,7 +13,6 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final NavBloc navBloc = Provider.of<NavBloc>(context);
-
     final List<Widget> _children = [
       Explore(),
       Practice(),
@@ -24,7 +23,8 @@ class Home extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(50.0), //
-          child: TopNavBar(title: retrieveRouteNameFromIndex(navBloc.navIndex))),
+          child:
+              TopNavBar(title: retrieveRouteNameFromIndex(navBloc.navIndex))),
       body: _children[navBloc.navIndex], // new
       bottomNavigationBar: BottomNavBar(),
     );

@@ -91,7 +91,9 @@ class _LoginState extends State<Login> {
                           val.length < 6 ? 'Email too short.' : null,
                     ),
                   ),
-                  SizedBox(height: 10,),
+                  SizedBox(
+                    height: 10,
+                  ),
                   Container(
                     padding: EdgeInsets.all(8.0),
                     decoration: BoxDecoration(color: Colors.white, boxShadow: [

@@ -18,7 +18,6 @@ class Explore extends StatefulWidget {
 }
 
 class _ExploreState extends State<Explore> {
-
   Widget buildListView(AsyncSnapshot snapshot, String targetCategory) {
     return Expanded(
       child: ListView.builder(
@@ -40,8 +39,8 @@ class _ExploreState extends State<Explore> {
                 splashColor: Colors.blue.withAlpha(30),
                 onTap: () => {
                   SingleCardBloc().handleSingleCardChange(snapshot.data[index]),
-                  Navigator.pushNamed(
-                      context, "/card", arguments: snapshot.data[index])
+                  Navigator.pushNamed(context, "/card",
+                      arguments: snapshot.data[index])
                 },
                 child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
                   Row(
@@ -82,41 +81,38 @@ class _ExploreState extends State<Explore> {
     );
   }
 
-  Widget buildSingleRow(AsyncSnapshot snapshot, String headerTitle, String catagory) {
-                          return Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Container(width: 120,
-                                      child:
-                                      Text(
-                                        headerTitle,
-                                        style: TextStyle(
-                                            fontFamily: 'Electrolize',
-                                            fontSize: 20,
-                                            fontWeight: FontWeight.w600,
-                                            color: basicTheme().backgroundColor
-                                            ),
-                                      ),
-                                      )
-                                    ],
-                                  ),
-                                  Expanded(
-                                      child: Padding(
-                                          padding: EdgeInsets.only(
-                                              top: 30, left: 10, right: 10),
-                                          child: Column(
-                                            children: [
-                                              buildListView(snapshot, catagory)
-                                            ],
-                                          ))),
-                                ],
-                              ),
-                            ),
-                          );
+  Widget buildSingleRow(
+      AsyncSnapshot snapshot, String headerTitle, String catagory) {
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.all(20),
+        child: Row(
+          children: [
+            Column(
+              children: [
+                Container(
+                  width: 120,
+                  child: Text(
+                    headerTitle,
+                    style: TextStyle(
+                        fontFamily: 'Electrolize',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                        color: basicTheme().backgroundColor),
+                  ),
+                )
+              ],
+            ),
+            Expanded(
+                child: Padding(
+                    padding: EdgeInsets.only(top: 30, left: 10, right: 10),
+                    child: Column(
+                      children: [buildListView(snapshot, catagory)],
+                    ))),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -125,69 +121,68 @@ class _ExploreState extends State<Explore> {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
     final SingleCardBloc singleCardBloc = Provider.of<SingleCardBloc>(context);
-
-    if (cardDataBloc.cardData == null) {
-      return Scaffold(
-        body: FutureBuilder(
-          future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
-          builder: (BuildContext context, AsyncSnapshot snapshot) {
-            if (snapshot.connectionState == ConnectionState.done) {
-              if (snapshot.data == null) {
-                return Container(
-                  child: Center(
-                    child: SulangProgressIndicator(),
-                  ),
-                );
-              }
-              if (!userBloc.userAuth.user.nativeUpdated) {
-                return Container();
-              } else {
-                return CustomScrollView(slivers: [
-                  SliverFillRemaining(
+    return Scaffold(
+      body: FutureBuilder(
+        future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
+        builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (snapshot.connectionState == ConnectionState.done) {
+            if (snapshot.data == null) {
+              return Container(
+                child: Center(
+                  child: SulangProgressIndicator(),
+                ),
+              );
+            }
+            if (!userBloc.userAuth.user.nativeUpdated) {
+              return Container();
+            } else {
+              return CustomScrollView(slivers: [
+                SliverFillRemaining(
                     hasScrollBody: false,
                     child: SizedBox(
-                      height: MediaQuery.of(context).size.height*2.5,
+                      height: MediaQuery.of(context).size.height * 2.5,
                       child: Container(
                         decoration: BoxDecoration(
-                          gradient: new LinearGradient(
-                            begin: FractionalOffset.topCenter,
-                            end: FractionalOffset.bottomCenter,
-                            colors: [
-                            basicTheme().scaffoldBackgroundColor,
-                            basicTheme().primaryColor,
-                          ])
-                        ),
+                            gradient: new LinearGradient(
+                                begin: FractionalOffset.topCenter,
+                                end: FractionalOffset.bottomCenter,
+                                colors: [
+                              basicTheme().scaffoldBackgroundColor,
+                              basicTheme().primaryColor,
+                            ])),
                         child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          buildSingleRow(snapshot, "Shopping", "shopping"),
-                          buildSingleRow(snapshot, "Social", "social_relationships"),
-                          buildSingleRow(snapshot, "Text Phrases", "phrases_text"),
-                          buildSingleRow(snapshot, "Appearance", "physical_appearance"),
-                          buildSingleRow(snapshot, "Personality", "mental_personality"),
-                          buildSingleRow(snapshot, "Emotion", "mental_emotion"),
-                          buildSingleRow(snapshot, "Tech", "technology"),
-                          buildSingleRow(snapshot, "Food", "food"),
-                          buildSingleRow(snapshot, "Work", "work"),
-                          buildSingleRow(snapshot, "Giongo", "giongo"),
-                          buildSingleRow(snapshot, "Gitaigo", "gitaigo"),
-                          buildSingleRow(snapshot, "Kansai-ben", "kansai_ben"),
-                        ],
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            buildSingleRow(snapshot, "Shopping", "shopping"),
+                            buildSingleRow(
+                                snapshot, "Social", "social_relationships"),
+                            buildSingleRow(
+                                snapshot, "Text Phrases", "phrases_text"),
+                            buildSingleRow(
+                                snapshot, "Appearance", "physical_appearance"),
+                            buildSingleRow(
+                                snapshot, "Personality", "mental_personality"),
+                            buildSingleRow(
+                                snapshot, "Emotion", "mental_emotion"),
+                            buildSingleRow(snapshot, "Tech", "technology"),
+                            buildSingleRow(snapshot, "Food", "food"),
+                            buildSingleRow(snapshot, "Work", "work"),
+                            buildSingleRow(snapshot, "Giongo", "giongo"),
+                            buildSingleRow(snapshot, "Gitaigo", "gitaigo"),
+                            buildSingleRow(
+                                snapshot, "Kansai-ben", "kansai_ben"),
+                          ],
+                        ),
                       ),
-                    ),
-                  )
-                  ),
-                ]);
-              }
-            } else {
-              return SulangProgressIndicator();
+                    )),
+              ]);
             }
-          },
-        ),
-      );
-    } else {
-      return Container();
-    }
+          } else {
+            return SulangProgressIndicator();
+          }
+        },
+      ),
+    );
   }
 }
