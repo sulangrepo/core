@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:sulang_native/api/constants.dart';
 
 final Map<int, String> routeNames = {
   0: "home.how_it_works.explore.title",
@@ -8,4 +10,31 @@ final Map<int, String> routeNames = {
 
 String retrieveRouteNameFromIndex(int index) {
   return routeNames[index];
+}
+
+String parseWord(String word) {
+  // removals
+  word = word.trim();
+  final questionMarkRemoval = word.replaceAll('?', '');
+  final commaRemoval = questionMarkRemoval.replaceAll(',', '');
+
+  // formatting
+  final spacesToUnderscores = commaRemoval.replaceAll(' ', '_');
+  final lowercase = spacesToUnderscores.toLowerCase();
+  return lowercase;
+}
+
+String constructS3SoundURL(String learning, String word, String gender) {
+  switch (gender) {
+    case 'male':
+      return S3_SOUND_PREFIX +
+          learning +
+          "/${parseWord(Uri.decodeFull(word))}_male.mp3";
+    case 'female':
+      return S3_SOUND_PREFIX +
+          learning +
+          "/${parseWord(Uri.decodeFull(word))}_female.mp3";
+    default:
+      return '';
+  }
 }

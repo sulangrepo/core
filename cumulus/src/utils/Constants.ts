@@ -457,3 +457,27 @@ export const ProfileTour = (trans: TFunction): Array<any> => {
         ]
     );
 };
+
+
+export enum Time {
+    SECOND_IN_SECS = 1,                                        // 1 second in seconds
+    SECOND_IN_MS = 1000,                                        // 1 second in milliseconds
+    MINUTE_IN_SECS = 60,                                        // 1 minute in seconds
+    MINUTE_IN_MS = 60 * 1000,                                   // 1 minute in milliseconds
+    HOUR_IN_SECS = 60 * 60,
+    HOUR_IN_MS = 60 * 60 * 1000,
+    DAY_IN_SECS = 60 * 60 * 24,
+    DAY_IN_MS = 60 * 60 * 24 * 1000,
+    WEEK_IN_SECS = 60 * 60 * 24 * 7,
+    WEEK_IN_MS = 60 * 60 * 24 * 7 * 1000,
+    MONTH_IN_SECS = 60 * 60 * 24 * 30,
+    MONTH_IN_MS = 60 * 60 * 24 * 30 * 1000,
+    YEAR_IN_SECS = 60 * 60 * 24 * 356,
+    YEAR_IN_MS = 60 * 60 * 24 * 356 * 1000,
+    DECADE_IN_SECS = 60 * 60 * 24 * 356 * 10,
+    DECADE_IN_MS = 60 * 60 * 24 * 356 * 10 * 1000,
+    CENTURY_IN_SECS = 60 * 60 * 24 * 356 * 100,
+    CENTURY_IN_MS = 60 * 60 * 24 * 356 * 100 * 1000,
+    MILLENNIUM_IN_SECS = 60 * 60 * 24 * 356 * 1000,
+    MILLENNIUM_IN_MS = 60 * 60 * 24 * 356 * 1000 * 1000,
+}

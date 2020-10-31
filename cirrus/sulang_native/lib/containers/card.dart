@@ -24,8 +24,7 @@ class SingleCardView extends StatelessWidget {
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size.fromHeight(50.0), //
-          child: TopNavBar(title: data.en.word)
-      ),
+          child: TopNavBar(title: data.en.word)),
       body: Container(
         padding: EdgeInsets.only(top: 100, left: 10, right: 10, bottom: 100),
         decoration: BoxDecoration(
@@ -35,8 +34,7 @@ class SingleCardView extends StatelessWidget {
               colors: [
                 basicTheme().scaffoldBackgroundColor,
                 basicTheme().primaryColor,
-              ]
-              ),
+              ]),
         ),
         child: Center(
           child: Card(
@@ -56,12 +54,12 @@ class SingleCardView extends StatelessWidget {
                         fontSize: 23,
                         color: basicTheme().backgroundColor,
                       ),
-                      ),
+                    ),
                     subtitle: Text(
                       data.en.definition,
                       style: TextStyle(
-                        fontFamily: 'Electrolize',
-                        color: basicTheme().backgroundColor),
+                          fontFamily: 'Electrolize',
+                          color: basicTheme().backgroundColor),
                     ),
                   ),
                   Row(
@@ -74,7 +72,7 @@ class SingleCardView extends StatelessWidget {
                           child: Image.asset("images/audio_male.png"),
                           width: 20,
                         ),
-                        onPressed: () {/* ... */},
+                        onPressed: () {},
                       ),
                       const SizedBox(width: 8),
                       RaisedButton(

@@ -62,16 +62,16 @@
 }
 
 .fancy-icon-1 {
-    margin-top: 1.5vh!important;
+    margin-top: 2vh!important;
     position: absolute!important;
-    right: 9vw!important;
+    right: 10vw!important;
     background-image: linear-gradient(to right, #796eff 0%, #ff5263 100%);
     font-size: 10px;
     @media screen and (max-width: $monitor-break) {
         right: 12vw;
     }
     @media screen and (max-width: $muilg-break) {
-        right: 12vw;
+        right: 12vw!important;
     }
     @media screen and (max-width: $tablet-break) {
         right: 14vw;
