@@ -135,6 +135,9 @@
                 margin-top: 15vh;
                 margin-left: 0px;
             }
+            @media screen and (min-width: $tablet-break) {
+                padding-right: 5vw;
+            }
             .user-label {
                 font-family: $base-font;
                 font-size: 18px;
