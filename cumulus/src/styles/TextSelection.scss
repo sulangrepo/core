@@ -21,6 +21,8 @@
 .about-sulang-stat-number::selection,
 .about-sulang-stat-description::selection,
 .about-sulang-title::selection,
+.spanned-border::selection,
+.copyright-text::selection,
 // login
 .welcome-back-header::selection,
 .already-have-account>a::selection,
@@ -32,6 +34,7 @@
 .agreement-text::selection,
 .already-have-account::selection,
 .register-button::selection,
+.welcome-register-description::selection,
 // purchase
 .slogan::selection,
 .title-box::selection,
@@ -46,6 +49,17 @@
 // team
 .name::selection,
 .title::selection,
-.bio::selection {
+.bio::selection,
+// generic
+input::selection,
+a::selection,
+span::selection,
+button::selection,
+// explore
+.word-native::selection,
+.like-count::selection,
+.icon::selection,
+.premium-logo-mini::selection,
+.premium-logo-wrapper::selection {
     background: $light-blue; /* WebKit/Blink Browsers */
 }
