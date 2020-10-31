@@ -58,6 +58,9 @@
                 outline: none;
             }
         }
+        @media screen and (max-width: $mobile-break) {
+            padding-top: 3vh;
+        }
 
         .shuffle-button {
             line-height: 40px;
