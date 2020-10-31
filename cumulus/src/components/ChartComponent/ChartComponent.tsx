@@ -136,9 +136,9 @@ export const ChartComponent: React.FC<ChartComponentProps> = (
     });
 
     legendData.unshift({
-      name: trans("stats.top_50"),
+      name: trans("stats.top_25"),
       fill: chart.colors.getIndex(Number(0)),
-      category: "50",
+      category: "25",
     });
     legendData.unshift({
       name: trans("stats.top_10"),
@@ -164,8 +164,8 @@ export const ChartComponent: React.FC<ChartComponentProps> = (
         let category = dataContext.category;
         if (category === "10") {
           setChartDataWithRange(chart, 10);
-        } else if (category === "50") {
-          setChartDataWithRange(chart, 50);
+        } else if (category === "25") {
+          setChartDataWithRange(chart, 25);
         } else {
           const filtered = props.cards.filter((dataPoint: CardStructure) => {
             return dataPoint.classification === category;
