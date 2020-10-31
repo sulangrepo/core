@@ -6,6 +6,7 @@ import { Select } from 'antd';
 import Search from 'antd/lib/input/Search';
 import { useDebounce } from 'use-debounce/lib';
 import { BiShuffle } from 'react-icons/bi';
+import { ImStatsBars } from 'react-icons/im';
 
 import {
     WORD_CATEGORIES,
@@ -167,6 +168,19 @@ export const Toolbar = () => {
                         }}
                     >
                         <BiShuffle />
+                    </button>
+                    <button
+                        type="button"
+                        className={appContext.state.userInfo.premium ? 'shuffle-button' : 'shuffle-button solo'}
+                        onClick={() => {
+                            ReactGA.event({
+                                category: 'Stats',
+                                action  : 'User clicked the stats button.',
+                            });
+                            history.push("/stats");
+                        }}
+                    >
+                        <ImStatsBars />
                     </button>
                 </div>
             ) }
