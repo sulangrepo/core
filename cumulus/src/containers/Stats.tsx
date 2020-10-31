@@ -12,6 +12,7 @@ interface ChartSettings {
 }
 
 export const Stats: React.FC = () => {
+  
   const appContext: Context = useContext(context);
 
   return (
