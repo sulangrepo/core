@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/api/user_api.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
+import 'package:sulang_native/blocs/nav_bloc.dart';
 import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/bottom_navigation_bar.dart';
 import 'package:sulang_native/components/progress_indicator.dart';
+import 'package:sulang_native/components/top_navigation_bar.dart';
+import 'package:sulang_native/containers/helpers.dart';
+import 'package:sulang_native/theme/light.dart';
 
 class PaymentSuccess extends StatefulWidget {
   @override
@@ -16,32 +22,97 @@ class _PaymentSuccessState extends State<PaymentSuccess> {
   Widget build(BuildContext context) {
     final UserBloc userBloc = Provider.of<UserBloc>(context);
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
-    final StripeSessionBloc stripeSessionBloc = Provider.of<StripeSessionBloc>(context);
+    final StripeSessionBloc stripeSessionBloc =
+        Provider.of<StripeSessionBloc>(context);
+    final NavBloc navBloc = Provider.of<NavBloc>(context);
+    double c_width = MediaQuery.of(context).size.width * 0.8;
 
-    return FutureBuilder(
-      future: handleUserPremiumUpdateAfterCheckout(userBloc.userAuth.xsrf,
-          authBloc.cookie, stripeSessionBloc.sessionId, userBloc.userAuth.user.id),
-      builder: (BuildContext context, AsyncSnapshot snapshot) {
-        if (snapshot.connectionState == ConnectionState.done) {
-            if (snapshot.data == null) {
-                return Container(
-                  child: Center(
-                    child: SulangProgressIndicator(),
+    // return FutureBuilder(
+    //   future: handleUserPremiumUpdateAfterCheckout(
+    //       userBloc.userAuth.xsrf,
+    //       authBloc.cookie,
+    //       stripeSessionBloc.sessionId,
+    //       userBloc.userAuth.user.id),
+    //   builder: (BuildContext context, AsyncSnapshot snapshot) {
+    //     if (snapshot.connectionState == ConnectionState.done) {
+    //       if (snapshot.data == null) {
+    //         return Scaffold(
+    //           body: Center(
+    //             child: SulangProgressIndicator(),
+    //           ),
+    //         );
+    //       } else {
+    //         if (snapshot.data.statusCode == 204) {
+    return (Scaffold(
+      appBar: PreferredSize(
+          preferredSize: Size.fromHeight(50.0), //
+          child:
+              TopNavBar(title: retrieveRouteNameFromIndex(navBloc.navIndex))),
+      body: Container(
+        padding: const EdgeInsets.all(16.0),
+        decoration: BoxDecoration(
+            gradient: new LinearGradient(
+                begin: FractionalOffset.topCenter,
+                end: FractionalOffset.bottomCenter,
+                colors: [
+              basicTheme().scaffoldBackgroundColor,
+              basicTheme().primaryColor,
+            ])),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(top: 50),
+              child: Center(
+                  child: Column(
+                mainAxisAlignment: MainAxisAlignment
+                    .center, //Center Column contents vertically,
+                crossAxisAlignment: CrossAxisAlignment
+                    .center, //Center Column contents horizontally,
+                children: [
+                  CircleAvatar(
+                            radius: 60,
+                            backgroundColor: basicTheme().backgroundColor,
+                            child: ClipOval(
+                              child: SizedBox(
+                                width: 100,
+                                height: 100,
+                                child: Image.asset('images/logo.png'),
+                              ),
+                            ),
+                          ),
+                  Padding(
+                    padding: EdgeInsets.only(top: 10),
+                    child: Text(
+                    AppLocalizations.of(context)
+                        .trans('purchase.payment_successful_message'),
+                    style: TextStyle(
+                      fontSize: 30,
+                      color: basicTheme().secondaryHeaderColor,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: 'Electrolize',
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                );
-            } else {
-              if (snapshot.data.statusCode == 204) {
-                 return (Container(
-              child: Text("SUCCESS"),
-            ));
-              } else {
-                 return (Container(
-              child: Text("FAILED"),
-            ));
-              }
-            }
-        }
-      },
-    );
+                  )
+                ],
+              )),
+            )
+          ],
+        ),
+      ),
+      bottomNavigationBar: BottomNavBar(),
+    ));
   }
+  //     else {
+  //       return (Container(
+  //         child: Text("FAILED"),
+  //       ));
+  //     }
+  //   }
+  // }
+  // },
+  // );
+  // }
 }

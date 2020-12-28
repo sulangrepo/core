@@ -35,6 +35,8 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => Subscription());
       case '/success':
         return MaterialPageRoute(builder: (_) => PaymentSuccess());
+      case '/cancel':
+        return MaterialPageRoute(builder: (_) => PaymentSuccess());
       case '/settings':
         return MaterialPageRoute(builder: (_) => Settings());
       default:

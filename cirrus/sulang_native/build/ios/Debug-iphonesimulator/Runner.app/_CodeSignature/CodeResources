@@ -82,11 +82,11 @@
 		</data>
 		<key>Assets.car</key>
 		<data>
-		5aCte80WxJqGcLBZiFIFKmHXJBs=
+		9ABncyu2rRF6O/fWbHtk38rpXh8=
 		</data>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<data>
-		qT/RyTxcwZ01EHaf4L/uNL1uNuM=
+		nopJUxLGd27vDXA9ZtXs4udKxvs=
 		</data>
 		<key>Base.lproj/LaunchScreen.storyboardc/Info.plist</key>
 		<data>
@@ -94,11 +94,11 @@
 		</data>
 		<key>Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib</key>
 		<data>
-		vJeVQWlAK8xtcuhqhmHsUS7agxA=
+		GmV2nXntWVd+ARbXLqEdN3ChaX8=
 		</data>
 		<key>Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib</key>
 		<data>
-		tf9hYjfmlNyYY+wT37LS1rX3tpk=
+		SFMYM/cQ30UX2H9lp72XbLuKJBM=
 		</data>
 		<key>Base.lproj/Main.storyboardc/Info.plist</key>
 		<data>
@@ -106,11 +106,11 @@
 		</data>
 		<key>Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib</key>
 		<data>
-		qkz1efUhyblvf60WeWzxgxD4KLU=
+		6Y/r/pMdR7bnyb8EKIL5rbQAzgk=
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		f8ew9xyJc+rqet2mNTOKoD7ZyX4=
+		IsmO/8yF8KDxpuOdhO1RH3m+iF0=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -118,7 +118,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		J8mgwR5tgrThp1PR9k+1baIrwzE=
+		1Kxgpy/0LALVfWFBm9FxGsY3nko=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
@@ -130,7 +130,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES</key>
 		<data>
-		Q+c61euUxeVyg7vR56BQWBrdTZQ=
+		9NzBuZMAlX2OGOeKyHglHcq8Mc8=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/fonts/Electrolize-Regular.ttf</key>
 		<data>
@@ -1566,11 +1566,11 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/isolate_snapshot_data</key>
 		<data>
-		D1T1rGNn12DZxJETGAQYWobz7Us=
+		IFA8wpsYhsgLNUd9Ts9Z1VaOxt8=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		G8exyJTxaoIE+bYqCm/qDYZMCws=
+		ZojkS7iNjNwBASGQ0F5tK8tr0LQ=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -1582,15 +1582,15 @@
 		</data>
 		<key>Frameworks/Flutter.framework/Flutter</key>
 		<data>
-		OVwkLJ/SgENO9IKoCxKSKEy1hTY=
+		SzIvEtdxym8GUuaFXtxoR64emtg=
 		</data>
 		<key>Frameworks/Flutter.framework/Info.plist</key>
 		<data>
-		VnPT+bYqwKGAbSAEunF+yxUASZY=
+		95UIpYfnsStKLPZ88EivHi59+HM=
 		</data>
 		<key>Frameworks/Flutter.framework/_CodeSignature/CodeResources</key>
 		<data>
-		+nY4fZsebNsmhJa8EMZY/Wa3F68=
+		f1QdScTySh68WHJ9fqGitPH1Tsg=
 		</data>
 		<key>Frameworks/Flutter.framework/icudtl.dat</key>
 		<data>
@@ -1598,23 +1598,23 @@
 		</data>
 		<key>Frameworks/Stripe.framework/Info.plist</key>
 		<data>
-		0P3/ejBByvFsf1xKtqGtrRzjtkQ=
+		T1q8kVr0KFxtXsNLV040LUVDvdw=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe</key>
 		<data>
-		yNZQWcaF4PRGNGm8Vi6Bq2bTbF0=
+		QwNo94ZQCsMAL2uMi6neUXZT87U=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/Assets.car</key>
 		<data>
-		wgbEU9DWFTqM/VxKmFw16n5/CdQ=
+		mKZ8CUAGTXFkjV5dYLerZSYbwn4=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/Info.plist</key>
 		<data>
-		Z1UijdbX99nlYYst5H55C502wtw=
+		aHwrvoMf40x4juBBh6Ld7OkCJkY=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeDirectory</key>
 		<data>
-		UorLaFcNQ5DgHn2cG0hdIKvMcdM=
+		yj1SZpAWcuN/p7axskooHyomn80=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeRequirements</key>
 		<data>
@@ -1622,11 +1622,11 @@
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeRequirements-1</key>
 		<data>
-		fJikJpOfBk8QdYGMB3tbmuLUQYI=
+		TEgabrL/mkOfSAeAb1X1/0nRE+M=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeResources</key>
 		<data>
-		omQn+meDk9lsojErzxANYYqI4UA=
+		3CrLrX5PI94kfMajBbxdTZc6iYg=
 		</data>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeSignature</key>
 		<data>
@@ -2708,19 +2708,31 @@
 		</dict>
 		<key>Frameworks/Stripe.framework/_CodeSignature/CodeResources</key>
 		<data>
-		vQTfqsuH0JH+qqROVaGl+ZA2NOI=
+		ujoHtwOm+lJIL6OJJbmCDmGPXuA=
+		</data>
+		<key>Frameworks/audioplayers.framework/Info.plist</key>
+		<data>
+		yauqC3/6xZTp1PK9/Auud2Vh0+E=
+		</data>
+		<key>Frameworks/audioplayers.framework/_CodeSignature/CodeResources</key>
+		<data>
+		a6D6ftSmixoVpQdRIYjQsa1mAsA=
+		</data>
+		<key>Frameworks/audioplayers.framework/audioplayers</key>
+		<data>
+		uGTel/dVStgKasD/Wmjajs1VdZA=
 		</data>
 		<key>Frameworks/image_picker.framework/Info.plist</key>
 		<data>
-		D/BytP/5w/x3/YVdsjN/iab4snY=
+		121Vqzs4q/s3EQoclo7HoNvc3e8=
 		</data>
 		<key>Frameworks/image_picker.framework/_CodeSignature/CodeResources</key>
 		<data>
-		DxrY0M+BuODBhGVOAEhsyKFirk4=
+		f3CyR3xaFP0RBurG00NfvZTaMjA=
 		</data>
 		<key>Frameworks/image_picker.framework/image_picker</key>
 		<data>
-		0Nr1bw5PPgfAbt/p9T2rigm/D2w=
+		zv1VnPliHln1mJKupnnZUG1Acp0=
 		</data>
 		<key>Frameworks/libswiftCore.dylib</key>
 		<data>
@@ -2780,43 +2792,43 @@
 		</data>
 		<key>Frameworks/path_provider.framework/Info.plist</key>
 		<data>
-		3pNoGjwTJ9LxN1u3fb/FFQmQoT4=
+		XpjfnQor8v1vTJWt50KwDAFXaYw=
 		</data>
 		<key>Frameworks/path_provider.framework/_CodeSignature/CodeResources</key>
 		<data>
-		GeiqCbLtcD0qg4gsXXGVthMN/zA=
+		a+/0AfFfo7e00/A0BT6P+KLWK1E=
 		</data>
 		<key>Frameworks/path_provider.framework/path_provider</key>
 		<data>
-		rMA/3I1GBEVmc5/PsYI/U0RNcLQ=
+		426BTQHg/ckjV7HvWqLCi74tqj0=
 		</data>
 		<key>Frameworks/stripe_payment.framework/Info.plist</key>
 		<data>
-		yqcokVzOGvpgQM43Uuu7FhyQztE=
+		rKaeWhNKNtOTv4kEzFTkao2sX8M=
 		</data>
 		<key>Frameworks/stripe_payment.framework/_CodeSignature/CodeResources</key>
 		<data>
-		H8h3kSKwpmHpjhr3LxVKWh72Mhw=
+		EDzaDGrpKcXyZjSo3Frqvb8XICw=
 		</data>
 		<key>Frameworks/stripe_payment.framework/stripe_payment</key>
 		<data>
-		F2f5FBMQ0bdm1xkWuo1F0OFy/hM=
+		5vReSRwergUEV/C6E/ycIxAYn+M=
 		</data>
 		<key>Frameworks/webview_flutter.framework/Info.plist</key>
 		<data>
-		elsQnu3Ucl9ok9Qbt6MdpGUMVu4=
+		qBcOQzGllXoVKi/ycL7F2nGigjY=
 		</data>
 		<key>Frameworks/webview_flutter.framework/_CodeSignature/CodeResources</key>
 		<data>
-		ZpfjMBDSwPN8htSVkpW/6iDEXo4=
+		LQgs4ZyQllyImQXwj29hKrVIz64=
 		</data>
 		<key>Frameworks/webview_flutter.framework/webview_flutter</key>
 		<data>
-		kPFwjsjTQIu7fxOwU5iBcPpif0Q=
+		4u/PWaTzj4VZ4Rs7AmaXqFDzUtY=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		czciG/RBDPNZRGn7pBbFV1DyZiY=
+		AJOr/nOnFCmjp58MCJxK6yTFlfE=
 		</data>
 		<key>PkgInfo</key>
 		<data>
@@ -3038,22 +3050,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			5aCte80WxJqGcLBZiFIFKmHXJBs=
+			9ABncyu2rRF6O/fWbHtk38rpXh8=
 			</data>
 			<key>hash2</key>
 			<data>
-			6woUtRAYg9CgUvqDa55pD/J95FH9DniLF/kneDMRXsk=
+			cNe+31sRXMv9SQ5YY8+I7HiwQoO9bDjYNP7XPufEMgI=
 			</data>
 		</dict>
 		<key>Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-Ze5-6b-2t3.nib</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			qT/RyTxcwZ01EHaf4L/uNL1uNuM=
+			nopJUxLGd27vDXA9ZtXs4udKxvs=
 			</data>
 			<key>hash2</key>
 			<data>
-			Gi7sN+3oL7jZFzf5/e2n63qQ6P4Rh+cPgUBmOgxH4BU=
+			g3xV2i4VSD/N/hBxZ0jNMxMd5ZGG/VdQneZfs6QabR0=
 			</data>
 		</dict>
 		<key>Base.lproj/LaunchScreen.storyboardc/Info.plist</key>
@@ -3071,22 +3083,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			vJeVQWlAK8xtcuhqhmHsUS7agxA=
+			GmV2nXntWVd+ARbXLqEdN3ChaX8=
 			</data>
 			<key>hash2</key>
 			<data>
-			vpx1CN2eb9UxYE2PXuNdRsOeX851wj+mxNmsqKTy0c4=
+			5UvdJ1D2zuM8oQ7Oz6pxis7i4x/azo9EPj9gcFt5zaI=
 			</data>
 		</dict>
 		<key>Base.lproj/Main.storyboardc/BYZ-38-t0r-view-8bC-Xf-vdC.nib</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			tf9hYjfmlNyYY+wT37LS1rX3tpk=
+			SFMYM/cQ30UX2H9lp72XbLuKJBM=
 			</data>
 			<key>hash2</key>
 			<data>
-			+VUsOpAF6fYi6w0Mp+OkI/lpxNlQgFGRTXI8+u57lYs=
+			9gQ8wUrRqu0O6BEsqs0qNaA/f6RvTh0s34BoBjqz9JU=
 			</data>
 		</dict>
 		<key>Base.lproj/Main.storyboardc/Info.plist</key>
@@ -3104,22 +3116,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			qkz1efUhyblvf60WeWzxgxD4KLU=
+			6Y/r/pMdR7bnyb8EKIL5rbQAzgk=
 			</data>
 			<key>hash2</key>
 			<data>
-			p9ESVh188qZ0k6YTiQqOOhoKkysrEy3q/h3aSOniBFE=
+			v8YmqDCJv1F/OYSQ4rlTj0x5/hyOliTTsiz+exVO0n0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/App</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			f8ew9xyJc+rqet2mNTOKoD7ZyX4=
+			IsmO/8yF8KDxpuOdhO1RH3m+iF0=
 			</data>
 			<key>hash2</key>
 			<data>
-			jcMgBfXYZIBVEeepOoxouCoh5BSbMBAwye/zCWHYsf8=
+			59Tsh+RUUFciXSDQEX6kXfAmWng8dUNaZ0AQ2cLx/8U=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -3137,11 +3149,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			J8mgwR5tgrThp1PR9k+1baIrwzE=
+			1Kxgpy/0LALVfWFBm9FxGsY3nko=
 			</data>
 			<key>hash2</key>
 			<data>
-			SuKmhmLss9SRBtqaAkowO/HWfcNl9IiqnEVIb05ilTk=
+			D+yQIdyrkUJCFSSFa1KxVpxrBpDhOTf+vfB2RV3I118=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
@@ -3170,11 +3182,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			Q+c61euUxeVyg7vR56BQWBrdTZQ=
+			9NzBuZMAlX2OGOeKyHglHcq8Mc8=
 			</data>
 			<key>hash2</key>
 			<data>
-			oFx/LcQwPpucX6VMy9gdTEVRfuw1ZoVPEvueqyKrvi8=
+			gFBtX/vLIQ0zlZRCQPIXBTg+z8QnvDJ0HeENPPIUAhE=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/fonts/Electrolize-Regular.ttf</key>
@@ -7119,22 +7131,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			D1T1rGNn12DZxJETGAQYWobz7Us=
+			IFA8wpsYhsgLNUd9Ts9Z1VaOxt8=
 			</data>
 			<key>hash2</key>
 			<data>
-			L2IpGcbJA54YxpyjTxHnNf440Zmj3farDOCOOpr3tS8=
+			jeNLJ5XygNyvkmx9Um7tJKZk8pFo+JKqChC0fW7Ykc0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			G8exyJTxaoIE+bYqCm/qDYZMCws=
+			ZojkS7iNjNwBASGQ0F5tK8tr0LQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			tFjzq6Em726dMGheCygaEAXj+B93DO1TFvO979H03VM=
+			bO4pjVZMuCe95wFSb1lGHN8TRtSza3cscDqluNZCzM0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
@@ -7163,33 +7175,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			OVwkLJ/SgENO9IKoCxKSKEy1hTY=
+			SzIvEtdxym8GUuaFXtxoR64emtg=
 			</data>
 			<key>hash2</key>
 			<data>
-			oFQgB0EgIer4Dfcn0DLCHXEyAgtkEAqwwu5oynpX73E=
+			eGX6Ml4hUmLXWHbNHf/Cg55zf836PoKU1zRl9EwM6a0=
 			</data>
 		</dict>
 		<key>Frameworks/Flutter.framework/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			VnPT+bYqwKGAbSAEunF+yxUASZY=
+			95UIpYfnsStKLPZ88EivHi59+HM=
 			</data>
 			<key>hash2</key>
 			<data>
-			BEUxuCB+rpsgmFRsmAb4iq4evmcudbwNyCj2GSMkiHk=
+			N6DZ8slCXgyassy9yi3wXegBGIlvSneGXyBwxmcDy1k=
 			</data>
 		</dict>
 		<key>Frameworks/Flutter.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			+nY4fZsebNsmhJa8EMZY/Wa3F68=
+			f1QdScTySh68WHJ9fqGitPH1Tsg=
 			</data>
 			<key>hash2</key>
 			<data>
-			0kUvCiWEPDSeAdNLYW6BPCYzNIE0vmsjVHfeZAt9KsM=
+			CGRRMMZ5q0xZO0RD1/Xt1GF+7VyyxaxWM2OB0EuD3IE=
 			</data>
 		</dict>
 		<key>Frameworks/Flutter.framework/icudtl.dat</key>
@@ -7207,55 +7219,55 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			0P3/ejBByvFsf1xKtqGtrRzjtkQ=
+			T1q8kVr0KFxtXsNLV040LUVDvdw=
 			</data>
 			<key>hash2</key>
 			<data>
-			B9PobDYIoKOPET7daBQ367LrDUrlDGViaL/NO8zMzcw=
+			fZ0BvsWTOBTIie9voKiosk0bxN6CfYmGgp10zmOVp1k=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			yNZQWcaF4PRGNGm8Vi6Bq2bTbF0=
+			QwNo94ZQCsMAL2uMi6neUXZT87U=
 			</data>
 			<key>hash2</key>
 			<data>
-			rCN7DVAO5OSYcYYtyyrduDnmxrS8fbCJB+i0IzRtuM8=
+			t6ZJZpmbGXrGpyWMcIdQWm/kWAWue10TFQd1yoiOcuo=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/Assets.car</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			wgbEU9DWFTqM/VxKmFw16n5/CdQ=
+			mKZ8CUAGTXFkjV5dYLerZSYbwn4=
 			</data>
 			<key>hash2</key>
 			<data>
-			UDN0NGW3hcN7KKVpaGqaqqlZ0BU/FlY3CelOUDD2yYw=
+			TJwf6EnAgdNHmQf1P5JPHH8VwP8H4pF38TkJEt22QUs=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			Z1UijdbX99nlYYst5H55C502wtw=
+			aHwrvoMf40x4juBBh6Ld7OkCJkY=
 			</data>
 			<key>hash2</key>
 			<data>
-			Dc87+8I1qy3BFv1tdVCZIGVGJf1ivnC3rn40sAa4zw0=
+			PnHd7rnCaDdS4NaniW1HQiV6jOk2+pfS2CqDxUvNGgg=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeDirectory</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			UorLaFcNQ5DgHn2cG0hdIKvMcdM=
+			yj1SZpAWcuN/p7axskooHyomn80=
 			</data>
 			<key>hash2</key>
 			<data>
-			0h0zgdf1lqqqcklPx4loyFYeZmggmkESYYAbukqmflk=
+			lZijM1VaFmO4+uMtHl//KPeAUk9CHFDrMcSowOXjYi8=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeRequirements</key>
@@ -7273,22 +7285,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			fJikJpOfBk8QdYGMB3tbmuLUQYI=
+			TEgabrL/mkOfSAeAb1X1/0nRE+M=
 			</data>
 			<key>hash2</key>
 			<data>
-			cXfR8P6e6tSk2cj2HVPkcbNFD68rCtzkbqPM011xtMo=
+			yyAYHNlUt2V8w/BG052XikSh/LQ6l3KxNvdd6A1xI0w=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			omQn+meDk9lsojErzxANYYqI4UA=
+			3CrLrX5PI94kfMajBbxdTZc6iYg=
 			</data>
 			<key>hash2</key>
 			<data>
-			728jYKUlFjdhvGdc8Cabf5D9PqZVvnahnFxtKE//ZDw=
+			bAceY1Y2W6SCYvcpUNF1ORdW3/yLVxrJL9xJ6FNmRmI=
 			</data>
 		</dict>
 		<key>Frameworks/Stripe.framework/Stripe.bundle/_CodeSignature/CodeSignature</key>
@@ -9672,44 +9684,77 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			vQTfqsuH0JH+qqROVaGl+ZA2NOI=
+			ujoHtwOm+lJIL6OJJbmCDmGPXuA=
 			</data>
 			<key>hash2</key>
 			<data>
-			nSYOU1/EdF5qzZz5gPcG/KIpywG6zuVqPOkBfMmeaJY=
+			Wb7+QYiJW3Z999yogrpcjs8j/2aoYPGlZbQYQ2rHNsQ=
+			</data>
+		</dict>
+		<key>Frameworks/audioplayers.framework/Info.plist</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			yauqC3/6xZTp1PK9/Auud2Vh0+E=
+			</data>
+			<key>hash2</key>
+			<data>
+			WGCpMzuS2Zi1Zqqj+hFSK9LYSkQxoxmclquw3AREuKI=
+			</data>
+		</dict>
+		<key>Frameworks/audioplayers.framework/_CodeSignature/CodeResources</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			a6D6ftSmixoVpQdRIYjQsa1mAsA=
+			</data>
+			<key>hash2</key>
+			<data>
+			a85ZOOjFduAep8h5cJvC2xARPWFMU+Eq9zyabqZzXFI=
+			</data>
+		</dict>
+		<key>Frameworks/audioplayers.framework/audioplayers</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			uGTel/dVStgKasD/Wmjajs1VdZA=
+			</data>
+			<key>hash2</key>
+			<data>
+			paTWkgLXyLCXbyDAr9kj0qIk50hrPTh5balRnlCT/S4=
 			</data>
 		</dict>
 		<key>Frameworks/image_picker.framework/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			D/BytP/5w/x3/YVdsjN/iab4snY=
+			121Vqzs4q/s3EQoclo7HoNvc3e8=
 			</data>
 			<key>hash2</key>
 			<data>
-			cyEMmQF2r/eWE2uc767S4tzY0tgjM+eCaExjXTXFPH8=
+			lmRQiUtFe3Kr1LolfhaKd+JAh41o1jt4B2rSX2V+gjw=
 			</data>
 		</dict>
 		<key>Frameworks/image_picker.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			DxrY0M+BuODBhGVOAEhsyKFirk4=
+			f3CyR3xaFP0RBurG00NfvZTaMjA=
 			</data>
 			<key>hash2</key>
 			<data>
-			oTv3WebKaCO4SW7kAptbKXrIauNAl7iRlIUPHQPEIGA=
+			s9q/VtwwJtf/aOW0yYRQygzT+pSTbbIzb+UBK1zH+Q4=
 			</data>
 		</dict>
 		<key>Frameworks/image_picker.framework/image_picker</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			0Nr1bw5PPgfAbt/p9T2rigm/D2w=
+			zv1VnPliHln1mJKupnnZUG1Acp0=
 			</data>
 			<key>hash2</key>
 			<data>
-			iTZDjIA/Bs+sC93RoD9oy2NGdclJdVsC/n8A+e6hA4w=
+			Irs3b5M/yE9JClMv0okZxYKFR317SWRjOP3C+bbQ2Z8=
 			</data>
 		</dict>
 		<key>Frameworks/libswiftCore.dylib</key>
@@ -9870,99 +9915,99 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			3pNoGjwTJ9LxN1u3fb/FFQmQoT4=
+			XpjfnQor8v1vTJWt50KwDAFXaYw=
 			</data>
 			<key>hash2</key>
 			<data>
-			f98wL2OplU63kHbcJYGum+2JxJJBmOHAaZaqlCndsrA=
+			Hy9l63n/m08+akA1RDPmFjnrOXWPhAsFpsXb7u7vXlU=
 			</data>
 		</dict>
 		<key>Frameworks/path_provider.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			GeiqCbLtcD0qg4gsXXGVthMN/zA=
+			a+/0AfFfo7e00/A0BT6P+KLWK1E=
 			</data>
 			<key>hash2</key>
 			<data>
-			U1ChVIYSQaEGHa0m+tliXP73ZmZ0ZzraG9o8l2bT0uE=
+			xrzRCmikp2XOXnA5Fi97PM2ToCq3WTbSULReJefVkx8=
 			</data>
 		</dict>
 		<key>Frameworks/path_provider.framework/path_provider</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			rMA/3I1GBEVmc5/PsYI/U0RNcLQ=
+			426BTQHg/ckjV7HvWqLCi74tqj0=
 			</data>
 			<key>hash2</key>
 			<data>
-			g66s51jkmcCWXyZwVCU2U9MuVIogX1coZqsFG25Foa4=
+			PFpmEXUX8BCq5mjUSIup3cZ+61YtznfdMaU6uq+vQSQ=
 			</data>
 		</dict>
 		<key>Frameworks/stripe_payment.framework/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			yqcokVzOGvpgQM43Uuu7FhyQztE=
+			rKaeWhNKNtOTv4kEzFTkao2sX8M=
 			</data>
 			<key>hash2</key>
 			<data>
-			k/xcsqfV9c4vQc5G63e3dzN9coHEKzKdICFtEAW4rjE=
+			+E2TF+IuYH6/0Q0AGymVSIKc70GUWeJhWDv/EH+pGTI=
 			</data>
 		</dict>
 		<key>Frameworks/stripe_payment.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			H8h3kSKwpmHpjhr3LxVKWh72Mhw=
+			EDzaDGrpKcXyZjSo3Frqvb8XICw=
 			</data>
 			<key>hash2</key>
 			<data>
-			yuuA3FSuA6Dl3qD/G8dVXVlS9qNuF24npvSt6XZdieM=
+			NsR5mWRZVMzRyJDWDuZDVlOkyebS8kXcuXxrw89xbgA=
 			</data>
 		</dict>
 		<key>Frameworks/stripe_payment.framework/stripe_payment</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			F2f5FBMQ0bdm1xkWuo1F0OFy/hM=
+			5vReSRwergUEV/C6E/ycIxAYn+M=
 			</data>
 			<key>hash2</key>
 			<data>
-			/EG1FChB5lAn/DDxj0fAoi+clcQNFnTssvhSk2th0FA=
+			SY9NVl6YDWptCyYEn8qwM24nfa+/Rx96NcMFbWtyesc=
 			</data>
 		</dict>
 		<key>Frameworks/webview_flutter.framework/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			elsQnu3Ucl9ok9Qbt6MdpGUMVu4=
+			qBcOQzGllXoVKi/ycL7F2nGigjY=
 			</data>
 			<key>hash2</key>
 			<data>
-			u3HmtQLVR+RytzQLgaC2374KD515Ntrb7CqaKnTBN2o=
+			G3g6TWgZqvd6gbRq9Nl6nAAVseMNADWsgv8IsXgk37g=
 			</data>
 		</dict>
 		<key>Frameworks/webview_flutter.framework/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			ZpfjMBDSwPN8htSVkpW/6iDEXo4=
+			LQgs4ZyQllyImQXwj29hKrVIz64=
 			</data>
 			<key>hash2</key>
 			<data>
-			yYZcvWnnYS9iIfSOZDFtCDEzHvGObH29AZdRLmej1cM=
+			W+6Xjb59O/+jsLTFIT+mbY/IyHYdnGS6L/yYSpBMZvg=
 			</data>
 		</dict>
 		<key>Frameworks/webview_flutter.framework/webview_flutter</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			kPFwjsjTQIu7fxOwU5iBcPpif0Q=
+			4u/PWaTzj4VZ4Rs7AmaXqFDzUtY=
 			</data>
 			<key>hash2</key>
 			<data>
-			6ukIi2J59bCVcg08Lha/C2vxxG+MgOanfAZlkcTv4n8=
+			WDETMm9PYafG63OibQBPJTQBvUI6GyyfUCz9NJvzgdY=
 			</data>
 		</dict>
 	</dict>
