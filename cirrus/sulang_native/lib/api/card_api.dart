@@ -28,8 +28,10 @@ Future<List<CardSet>> fetchCards(String xsrf, String cookie) async {
   }
 }
 
-Future<List<CardSet>> fetchCardsWithKeywordSearch(String xsrf, String cookie, String nativeLanguage, String learningLanguage, String search) async {
-  final url = BASE_URL + "/search?nativeLanguage=$nativeLanguage&learningLanguage=$learningLanguage&search=$search";
+Future<List<CardSet>> fetchCardsWithKeywordSearch(String xsrf, String cookie,
+    String nativeLanguage, String learningLanguage, String search) async {
+  final url = BASE_URL +
+      "/search?nativeLanguage=$nativeLanguage&learningLanguage=$learningLanguage&search=$search";
   try {
     final res = await http.get(
       url,
@@ -77,5 +79,3 @@ Future<CardData> fetchCard(String xsrf, String cookie, int id) async {
     return CardData();
   }
 }
-
-

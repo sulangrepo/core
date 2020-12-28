@@ -7,9 +7,10 @@ import 'package:sulang_native/containers/profile.dart';
 import 'package:sulang_native/containers/register.dart';
 import 'package:sulang_native/containers/settings.dart';
 import 'package:sulang_native/containers/subscription.dart';
+
 // SRC: https://resocoder.com/2019/04/27/flutter-routes-navigation-parameters-named-routes-ongenerateroute/
 class RouteGenerator {
- static Route<dynamic> generateRoute(RouteSettings settings) {
+  static Route<dynamic> generateRoute(RouteSettings settings) {
     // Getting arguments passed in while calling Navigator.pushNamed
     final args = settings.arguments;
 
@@ -17,19 +18,19 @@ class RouteGenerator {
       case '/':
         return MaterialPageRoute(builder: (_) => Login());
       case '/login':
-          return MaterialPageRoute(builder: (_) => Login());
+        return MaterialPageRoute(builder: (_) => Login());
       case '/register':
-          return MaterialPageRoute(builder: (_) => Register());
+        return MaterialPageRoute(builder: (_) => Register());
       case '/profile':
-          return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => Home());
       case '/home':
-          return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => Home());
       case '/practice':
-          return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => Home());
       case '/search':
-          return MaterialPageRoute(builder: (_) => Home());
+        return MaterialPageRoute(builder: (_) => Home());
       case '/card':
-          return MaterialPageRoute(builder: (_) => SingleCardView(data: args));
+        return MaterialPageRoute(builder: (_) => SingleCardView(data: args));
       case '/subscription':
         return MaterialPageRoute(builder: (_) => Subscription());
       case '/success':
@@ -54,6 +55,4 @@ class RouteGenerator {
       );
     });
   }
-
 }
-

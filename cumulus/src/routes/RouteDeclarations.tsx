@@ -19,6 +19,7 @@ import {
     AboutUs,
     FAQ,
     Unsubscribe, Feedback,
+    Stats
 } from '../containers/index';
 import PublicRoute from './PublicRoute';
 import PrivateRoute from './PrivateRoute';
@@ -56,6 +57,7 @@ export const SULANG_ROUTES = {
     PRACTICE_PLAYLISTS_$id__GAMES_MULTIPLE_CHOICE_SCORE: '/practice/playlists/:id/games/multipleChoice/score',
     PRACTICE_PLAYLISTS_$id__GAMES_FLIPMATCH            : '/practice/playlists/:id/games/flipMatch',
     EMAIL_UNSUBSCRIBE                                  : '/unsubscribe/:language',
+    STATISTICS                                         : '/stats',
 };
 
 const RouteDeclarations: React.FC = () => {
@@ -141,6 +143,11 @@ const RouteDeclarations: React.FC = () => {
                 exact
                 path={SULANG_ROUTES.SUBSCRIPTION}
                 component={Subscription}
+            />
+            <PrivateRoute
+                exact
+                path={SULANG_ROUTES.STATISTICS}
+                component={Stats}
             />
             <PublicRoute exact path={SULANG_ROUTES.TEAM} component={AboutUs} />
             <PublicRoute exact path={SULANG_ROUTES.FAQ} component={FAQ} />

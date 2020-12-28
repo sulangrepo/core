@@ -18,3 +18,4 @@ export { default as NoMatch } from './NoMatch';
 export { default as AboutUs } from './AboutUs';
 export { default as FAQ } from './FAQ';
 export { default as Unsubscribe } from './Unsubscribe';
+export { default as Stats } from './Stats';
