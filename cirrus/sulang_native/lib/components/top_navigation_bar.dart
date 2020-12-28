@@ -18,7 +18,9 @@ class TopNavBar extends StatelessWidget {
       case 'resource.profile':
         return Container();
       case 'label.practice':
-        return Container();      
+        return Container();   
+      case 'resource.search':
+        return Container();
       default:
         return null;
     }

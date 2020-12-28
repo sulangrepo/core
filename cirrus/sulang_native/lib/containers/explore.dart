@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/api/card_api.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
@@ -154,24 +155,66 @@ class _ExploreState extends State<Explore> {
                           mainAxisAlignment: MainAxisAlignment.start,
                           mainAxisSize: MainAxisSize.max,
                           children: [
-                            buildSingleRow(snapshot, "Shopping", "shopping"),
                             buildSingleRow(
-                                snapshot, "Social", "social_relationships"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.shopping'),
+                                "shopping"),
                             buildSingleRow(
-                                snapshot, "Text Phrases", "phrases_text"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.social'),
+                                "social_relationships"),
                             buildSingleRow(
-                                snapshot, "Appearance", "physical_appearance"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.text'),
+                                "phrases_text"),
                             buildSingleRow(
-                                snapshot, "Personality", "mental_personality"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.physical'),
+                                "physical_appearance"),
                             buildSingleRow(
-                                snapshot, "Emotion", "mental_emotion"),
-                            buildSingleRow(snapshot, "Tech", "technology"),
-                            buildSingleRow(snapshot, "Food", "food"),
-                            buildSingleRow(snapshot, "Work", "work"),
-                            buildSingleRow(snapshot, "Giongo", "giongo"),
-                            buildSingleRow(snapshot, "Gitaigo", "gitaigo"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.personality'),
+                                "mental_personality"),
                             buildSingleRow(
-                                snapshot, "Kansai-ben", "kansai_ben"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.mental'),
+                                "mental_emotion"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.technology'),
+                                "technology"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.food'),
+                                "food"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.work'),
+                                "work"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.giongo'),
+                                "giongo"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.gitaigo'),
+                                "gitaigo"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.kansai'),
+                                "kansai_ben"),
                           ],
                         ),
                       ),

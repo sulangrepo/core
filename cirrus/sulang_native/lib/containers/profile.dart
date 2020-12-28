@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sulang_native/api/payment_api.dart';
 import 'package:sulang_native/api/user_api.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
@@ -106,6 +107,7 @@ class _ProfileState extends State<Profile> {
                             backgroundColor: basicTheme().backgroundColor,
                             child: ClipOval(
                               child: SizedBox(
+    
                                 width: 70,
                                 height: 70,
                                 child: _imageFile != null &&
@@ -139,18 +141,15 @@ class _ProfileState extends State<Profile> {
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor
-                                ),
+                                color: basicTheme().backgroundColor),
                           ),
-                          
                           Text(
                             userBloc.userAuth.user.email,
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor
-                                ),
+                                color: basicTheme().backgroundColor),
                           ),
                           Text(
                             userBloc.userAuth.user.username != null
@@ -160,8 +159,7 @@ class _ProfileState extends State<Profile> {
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor
-                                ),
+                                color: basicTheme().backgroundColor),
                           ),
                           Text(
                             userBloc.userAuth.user.learning[0] != null
@@ -171,8 +169,7 @@ class _ProfileState extends State<Profile> {
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor
-                                ),
+                                color: basicTheme().backgroundColor),
                           ),
                         ],
                       ),
@@ -217,8 +214,7 @@ class _ProfileState extends State<Profile> {
                                       '10',
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
-                                        color:
-                                            basicTheme().backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -241,8 +237,7 @@ class _ProfileState extends State<Profile> {
                                       '15',
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
-                                        color:
-                                            basicTheme().backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -265,8 +260,7 @@ class _ProfileState extends State<Profile> {
                                       '2',
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
-                                        color:
-                                            basicTheme().backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -289,8 +283,7 @@ class _ProfileState extends State<Profile> {
                                       '13',
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
-                                        color:
-                                            basicTheme().backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -347,12 +340,18 @@ class _ProfileState extends State<Profile> {
                                                 left: 10, right: 10),
                                             child: Icon(
                                               Icons.star,
-                                              color: basicTheme()
-                                                  .backgroundColor,
+                                              color:
+                                                  basicTheme().backgroundColor,
                                             ),
                                           ),
                                           Text(
-                                            'Sulang Premium Upgrade',
+                                            userBloc.userAuth.user.premium
+                                                ? AppLocalizations.of(context)
+                                                    .trans(
+                                                        'profile.account_settings')
+                                                : AppLocalizations.of(context)
+                                                    .trans(
+                                                        'purchase.sulang_expert.buy_now'),
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
@@ -365,8 +364,7 @@ class _ProfileState extends State<Profile> {
                                         padding: EdgeInsets.only(right: 10),
                                         child: Icon(
                                           Icons.arrow_forward_ios,
-                                          color:
-                                              basicTheme().backgroundColor,
+                                          color: basicTheme().backgroundColor,
                                           size: 12,
                                         ),
                                       ),
@@ -403,17 +401,16 @@ class _ProfileState extends State<Profile> {
                                               left: 10, right: 10),
                                           child: Icon(
                                             Icons.favorite,
-                                            color: basicTheme()
-                                                .backgroundColor,
+                                            color: basicTheme().backgroundColor,
                                           ),
                                         ),
                                         Text(
-                                          'Favorites',
+                                          AppLocalizations.of(context).trans('label.my_favorited'),
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: basicTheme()
-                                                  .backgroundColor),
+                                              color:
+                                                  basicTheme().backgroundColor),
                                         ),
                                       ],
                                     ),
@@ -456,27 +453,25 @@ class _ProfileState extends State<Profile> {
                                       Padding(
                                         padding: EdgeInsets.only(
                                             left: 10, right: 10),
-                                        child: Icon(                                          
+                                        child: Icon(
                                           Icons.playlist_play,
-                                          color: basicTheme()
-                                                .backgroundColor,
-                                          ),
+                                          color: basicTheme().backgroundColor,
+                                        ),
                                       ),
                                       Text(
-                                        'Playlists',
+                                        AppLocalizations.of(context).trans('playlists.title'),
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
-                                            color: basicTheme()
-                                                .backgroundColor),
+                                            color:
+                                                basicTheme().backgroundColor),
                                       ),
                                     ]),
                                     Padding(
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
-                                        color: basicTheme()
-                                                .backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                         size: 12,
                                       ),
                                     ),
@@ -514,17 +509,16 @@ class _ProfileState extends State<Profile> {
                                               left: 10, right: 10),
                                           child: Icon(
                                             Icons.share,
-                                            color: basicTheme()
-                                                .backgroundColor,
-                                            ),
+                                            color: basicTheme().backgroundColor,
+                                          ),
                                         ),
                                         Text(
-                                          'Recommend Sulang',
+                                          AppLocalizations.of(context).trans('social.share'),
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
-                                              color: basicTheme()
-                                                  .backgroundColor),
+                                              color:
+                                                  basicTheme().backgroundColor),
                                         ),
                                       ],
                                     ),
@@ -532,8 +526,7 @@ class _ProfileState extends State<Profile> {
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
-                                        color: basicTheme()
-                                                .backgroundColor,
+                                        color: basicTheme().backgroundColor,
                                         size: 12,
                                       ),
                                     ),
@@ -572,12 +565,12 @@ class _ProfileState extends State<Profile> {
                                                 left: 10, right: 10),
                                             child: Icon(
                                               Icons.settings,
-                                              color: basicTheme()
-                                                .backgroundColor,
-                                              ),
+                                              color:
+                                                  basicTheme().backgroundColor,
+                                            ),
                                           ),
                                           Text(
-                                            'Settings',
+                                            AppLocalizations.of(context).trans('settings.update_password'),
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
@@ -592,8 +585,8 @@ class _ProfileState extends State<Profile> {
                                             padding: EdgeInsets.only(right: 10),
                                             child: Icon(
                                               Icons.arrow_forward_ios,
-                                              color: basicTheme()
-                                                .backgroundColor,
+                                              color:
+                                                  basicTheme().backgroundColor,
                                               size: 12,
                                             ),
                                           )),

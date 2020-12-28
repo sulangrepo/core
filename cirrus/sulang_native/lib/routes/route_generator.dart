@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sulang_native/containers/card.dart';
 import 'package:sulang_native/containers/home.dart';
 import 'package:sulang_native/containers/login.dart';
-import 'package:sulang_native/containers/payment_success.dart';
+import 'package:sulang_native/containers/payment.dart';
 import 'package:sulang_native/containers/profile.dart';
 import 'package:sulang_native/containers/register.dart';
 import 'package:sulang_native/containers/settings.dart';

@@ -219,6 +219,7 @@
   "reset_password_form.message": "이메일을 입력하면 암호를 재설정할 수 있는 링크가 메일로 보내집니다.",
   "reset_password_form.title": "비밀번호 재설정",
   "resource.note": "노트",
+  "resource.search": "검색",
   "resource.password": "비밀번호",
   "resource.playlist": "플레이리스트",
   "resource.profile": "프로필",

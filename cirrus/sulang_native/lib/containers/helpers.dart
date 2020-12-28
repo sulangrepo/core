@@ -4,7 +4,7 @@ import 'package:sulang_native/api/constants.dart';
 final Map<int, String> routeNames = {
   0: "home.how_it_works.explore.title",
   1: "label.practice",
-  2: "Search",
+  2: "resource.search",
   3: "resource.profile"
 };
 

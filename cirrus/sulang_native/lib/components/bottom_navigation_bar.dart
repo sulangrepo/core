@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/nav_bloc.dart';
 import 'package:sulang_native/theme/light.dart';
 
@@ -17,7 +18,7 @@ class BottomNavBar extends StatelessWidget {
                 color: basicTheme().backgroundColor,
               ),
               title: Text(
-                'Explore',
+                AppLocalizations.of(context).trans('home.how_it_works.explore.title'),
                 style: TextStyle(
                   fontFamily: 'Electrolize',
                   color: basicTheme().backgroundColor,
@@ -30,7 +31,7 @@ class BottomNavBar extends StatelessWidget {
                 color: basicTheme().backgroundColor,
               ),
               title: Text(
-                'Practice',
+                AppLocalizations.of(context).trans('label.practice'),
                 style: TextStyle(
                   fontFamily: 'Electrolize',
                   color: basicTheme().backgroundColor,
@@ -43,7 +44,7 @@ class BottomNavBar extends StatelessWidget {
                 color: basicTheme().backgroundColor,
               ),
               title: Text(
-                'Search',
+                AppLocalizations.of(context).trans('resource.search'),
                 style: TextStyle(
                   fontFamily: 'Electrolize',
                   color: basicTheme().backgroundColor,
@@ -56,7 +57,7 @@ class BottomNavBar extends StatelessWidget {
               color: basicTheme().backgroundColor,
             ),
             title: Text(
-              'Profile',
+              AppLocalizations.of(context).trans('resource.profile'),
               style: TextStyle(
                 fontFamily: 'Electrolize',
                 color: basicTheme().backgroundColor,

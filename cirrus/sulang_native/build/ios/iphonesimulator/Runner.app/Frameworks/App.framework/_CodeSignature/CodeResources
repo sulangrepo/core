@@ -30,27 +30,27 @@
 		</data>
 		<key>flutter_assets/i18n/en.json</key>
 		<data>
-		NMtSxZrukCfZMJzmtcTzJYgO2+M=
+		oa7FfWLN+yleBOsz3T48YYC/0pM=
 		</data>
 		<key>flutter_assets/i18n/es.json</key>
 		<data>
-		0c/uM+9oIde9Revjg5kQCNZNOI4=
+		7KdqGbhr0Dx7n1qYrAkhSPJ414M=
 		</data>
 		<key>flutter_assets/i18n/ja.json</key>
 		<data>
-		1gNEZoK9V1Uxn/K+1/l8lQCgAE8=
+		usek4s7zd/7u/MSwcrK8YBYRsig=
 		</data>
 		<key>flutter_assets/i18n/ko.json</key>
 		<data>
-		OQ2pqW1SRAfsfuPA32B7+lEhszc=
+		zTZdAYBooRNSd7RQrLJaseHcngI=
 		</data>
 		<key>flutter_assets/i18n/zh_s.json</key>
 		<data>
-		yf+4ZEPeBqK2BeVZY/7Ek5/93Yo=
+		iT9gX5ruQGj4fbjL+Lulyek9UbM=
 		</data>
 		<key>flutter_assets/i18n/zh_t.json</key>
 		<data>
-		VyLEldZV410c/HMS7kQ8n9j4ucM=
+		HjP+azmBPeudQByWOONgZFQEjMg=
 		</data>
 		<key>flutter_assets/images/006-moral.svg</key>
 		<data>
@@ -1458,7 +1458,7 @@
 		</data>
 		<key>flutter_assets/kernel_blob.bin</key>
 		<data>
-		ZojkS7iNjNwBASGQ0F5tK8tr0LQ=
+		+FlgXkuZ+ShtIxO48Y5qmabPBMw=
 		</data>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -1530,66 +1530,66 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			NMtSxZrukCfZMJzmtcTzJYgO2+M=
+			oa7FfWLN+yleBOsz3T48YYC/0pM=
 			</data>
 			<key>hash2</key>
 			<data>
-			HSnQ0dq5pRDmK0VIMnE+zajTphECM3pk4kQGL6uAgeQ=
+			lH8JOUJHGMhDAGKDyatk4TNfwuod00tTzaPsy6aGuHY=
 			</data>
 		</dict>
 		<key>flutter_assets/i18n/es.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			0c/uM+9oIde9Revjg5kQCNZNOI4=
+			7KdqGbhr0Dx7n1qYrAkhSPJ414M=
 			</data>
 			<key>hash2</key>
 			<data>
-			/IwkYhWh60X3O7Q9dzTCFkbhEIyeTogA+cfyz7bQRWo=
+			iQU9VdbuXqACCPBdW/bDlM/LCJyNRGlZjYboUmrweks=
 			</data>
 		</dict>
 		<key>flutter_assets/i18n/ja.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			1gNEZoK9V1Uxn/K+1/l8lQCgAE8=
+			usek4s7zd/7u/MSwcrK8YBYRsig=
 			</data>
 			<key>hash2</key>
 			<data>
-			S8JWxdvqOdiIUTm1mPbaKg3zvQ8CW8iy1o4sFJY/UWE=
+			aI616KhwOIlMVQM7V49DGf3EhW7uyn3vtF3xaIZw1u0=
 			</data>
 		</dict>
 		<key>flutter_assets/i18n/ko.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			OQ2pqW1SRAfsfuPA32B7+lEhszc=
+			zTZdAYBooRNSd7RQrLJaseHcngI=
 			</data>
 			<key>hash2</key>
 			<data>
-			Wt7Si3yVFkn5aYw7eqzYrrMRWPSlNtMqNi6K8/QjFsA=
+			99r7EpSleRKi/UP9ejjSVfUzLb1fz3Gx2BeJTdTquDU=
 			</data>
 		</dict>
 		<key>flutter_assets/i18n/zh_s.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			yf+4ZEPeBqK2BeVZY/7Ek5/93Yo=
+			iT9gX5ruQGj4fbjL+Lulyek9UbM=
 			</data>
 			<key>hash2</key>
 			<data>
-			MiUVR5x22hbsrZob9H07l6RK50wZdYC8049n7laB5Bw=
+			cLzhozOqY83PXYzIvXJC2LBergmN9MGu4SxXqO1fLpg=
 			</data>
 		</dict>
 		<key>flutter_assets/i18n/zh_t.json</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			VyLEldZV410c/HMS7kQ8n9j4ucM=
+			HjP+azmBPeudQByWOONgZFQEjMg=
 			</data>
 			<key>hash2</key>
 			<data>
-			5BDL6qh9nECUp64ZR0Jes0FoMW7sIa4wOE7MSythTvw=
+			1/tFGC+Zice/lrRedad/JQre5zhsTzygclZttB7pt7Q=
 			</data>
 		</dict>
 		<key>flutter_assets/images/006-moral.svg</key>
@@ -5457,11 +5457,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			ZojkS7iNjNwBASGQ0F5tK8tr0LQ=
+			+FlgXkuZ+ShtIxO48Y5qmabPBMw=
 			</data>
 			<key>hash2</key>
 			<data>
-			bO4pjVZMuCe95wFSb1lGHN8TRtSza3cscDqluNZCzM0=
+			50EXEiD7mngeBr2ovZJcgrTqmC2kcAlkl6NKFls9DmY=
 			</data>
 		</dict>
 		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
