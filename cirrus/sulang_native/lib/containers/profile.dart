@@ -82,8 +82,8 @@ class _ProfileState extends State<Profile> {
                           begin: FractionalOffset.topCenter,
                           end: FractionalOffset.bottomCenter,
                           colors: [
-                        basicTheme().scaffoldBackgroundColor,
-                        basicTheme().primaryColor,
+                        basicTheme().dialogBackgroundColor,
+                        basicTheme().dialogBackgroundColor
                       ])),
                   padding: EdgeInsets.only(top: 30),
                   constraints: BoxConstraints.expand(),
@@ -138,14 +138,19 @@ class _ProfileState extends State<Profile> {
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'),
+                                fontFamily: 'Electrolize',
+                                color: basicTheme().backgroundColor
+                                ),
                           ),
+                          
                           Text(
                             userBloc.userAuth.user.email,
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'),
+                                fontFamily: 'Electrolize',
+                                color: basicTheme().backgroundColor
+                                ),
                           ),
                           Text(
                             userBloc.userAuth.user.username != null
@@ -154,7 +159,9 @@ class _ProfileState extends State<Profile> {
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'),
+                                fontFamily: 'Electrolize',
+                                color: basicTheme().backgroundColor
+                                ),
                           ),
                           Text(
                             userBloc.userAuth.user.learning[0] != null
@@ -163,7 +170,9 @@ class _ProfileState extends State<Profile> {
                             style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Electrolize'),
+                                fontFamily: 'Electrolize',
+                                color: basicTheme().backgroundColor
+                                ),
                           ),
                         ],
                       ),
@@ -185,7 +194,7 @@ class _ProfileState extends State<Profile> {
                       flex: 1,
                       child: Container(
                           constraints: BoxConstraints.expand(),
-                          color: basicTheme().primaryColor,
+                          color: basicTheme().dialogBackgroundColor,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             mainAxisSize: MainAxisSize.max,
@@ -201,7 +210,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.playlist_play,
                                     size: 20,
-                                    color: basicTheme().secondaryHeaderColor,
+                                    color: basicTheme().backgroundColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -209,7 +218,7 @@ class _ProfileState extends State<Profile> {
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
                                         color:
-                                            basicTheme().secondaryHeaderColor,
+                                            basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -225,7 +234,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.favorite,
                                     size: 20,
-                                    color: basicTheme().secondaryHeaderColor,
+                                    color: basicTheme().backgroundColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -233,7 +242,7 @@ class _ProfileState extends State<Profile> {
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
                                         color:
-                                            basicTheme().secondaryHeaderColor,
+                                            basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -249,7 +258,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.comment,
                                     size: 20,
-                                    color: basicTheme().secondaryHeaderColor,
+                                    color: basicTheme().backgroundColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -257,7 +266,7 @@ class _ProfileState extends State<Profile> {
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
                                         color:
-                                            basicTheme().secondaryHeaderColor,
+                                            basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -273,7 +282,7 @@ class _ProfileState extends State<Profile> {
                                   Icon(
                                     Icons.library_music,
                                     size: 20,
-                                    color: basicTheme().secondaryHeaderColor,
+                                    color: basicTheme().backgroundColor,
                                   ),
                                   Center(
                                     child: Text(
@@ -281,7 +290,7 @@ class _ProfileState extends State<Profile> {
                                       style: TextStyle(
                                         fontFamily: 'Electrolize',
                                         color:
-                                            basicTheme().secondaryHeaderColor,
+                                            basicTheme().backgroundColor,
                                       ),
                                     ),
                                   )
@@ -305,7 +314,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                                 constraints: BoxConstraints.expand(),
-                                color: basicTheme().primaryColor,
+                                color: basicTheme().dialogBackgroundColor,
                                 child: GestureDetector(
                                   onTap: () => {
                                     createCheckoutSession(
@@ -339,7 +348,7 @@ class _ProfileState extends State<Profile> {
                                             child: Icon(
                                               Icons.star,
                                               color: basicTheme()
-                                                  .secondaryHeaderColor,
+                                                  .backgroundColor,
                                             ),
                                           ),
                                           Text(
@@ -348,7 +357,7 @@ class _ProfileState extends State<Profile> {
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
                                                 color: basicTheme()
-                                                    .secondaryHeaderColor),
+                                                    .backgroundColor),
                                           ),
                                         ],
                                       ),
@@ -357,7 +366,7 @@ class _ProfileState extends State<Profile> {
                                         child: Icon(
                                           Icons.arrow_forward_ios,
                                           color:
-                                              basicTheme().secondaryHeaderColor,
+                                              basicTheme().backgroundColor,
                                           size: 12,
                                         ),
                                       ),
@@ -377,7 +386,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().primaryColor,
+                              color: basicTheme().dialogBackgroundColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -395,7 +404,7 @@ class _ProfileState extends State<Profile> {
                                           child: Icon(
                                             Icons.favorite,
                                             color: basicTheme()
-                                                .secondaryHeaderColor,
+                                                .backgroundColor,
                                           ),
                                         ),
                                         Text(
@@ -404,7 +413,7 @@ class _ProfileState extends State<Profile> {
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
                                               color: basicTheme()
-                                                  .secondaryHeaderColor),
+                                                  .backgroundColor),
                                         ),
                                       ],
                                     ),
@@ -412,7 +421,7 @@ class _ProfileState extends State<Profile> {
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
-                                        color: basicTheme().buttonColor,
+                                        color: basicTheme().backgroundColor,
                                         size: 12,
                                       ),
                                     ),
@@ -433,7 +442,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().primaryColor,
+                              color: basicTheme().dialogBackgroundColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -447,7 +456,11 @@ class _ProfileState extends State<Profile> {
                                       Padding(
                                         padding: EdgeInsets.only(
                                             left: 10, right: 10),
-                                        child: Icon(Icons.playlist_play),
+                                        child: Icon(                                          
+                                          Icons.playlist_play,
+                                          color: basicTheme()
+                                                .backgroundColor,
+                                          ),
                                       ),
                                       Text(
                                         'Playlists',
@@ -455,13 +468,15 @@ class _ProfileState extends State<Profile> {
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
                                             color: basicTheme()
-                                                .secondaryHeaderColor),
+                                                .backgroundColor),
                                       ),
                                     ]),
                                     Padding(
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
+                                        color: basicTheme()
+                                                .backgroundColor,
                                         size: 12,
                                       ),
                                     ),
@@ -482,7 +497,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().primaryColor,
+                              color: basicTheme().dialogBackgroundColor,
                               child: GestureDetector(
                                 onTap: () => {print('invoking')},
                                 behavior: HitTestBehavior.translucent,
@@ -497,7 +512,11 @@ class _ProfileState extends State<Profile> {
                                         Padding(
                                           padding: EdgeInsets.only(
                                               left: 10, right: 10),
-                                          child: Icon(Icons.share),
+                                          child: Icon(
+                                            Icons.share,
+                                            color: basicTheme()
+                                                .backgroundColor,
+                                            ),
                                         ),
                                         Text(
                                           'Recommend Sulang',
@@ -505,7 +524,7 @@ class _ProfileState extends State<Profile> {
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
                                               color: basicTheme()
-                                                  .secondaryHeaderColor),
+                                                  .backgroundColor),
                                         ),
                                       ],
                                     ),
@@ -513,6 +532,8 @@ class _ProfileState extends State<Profile> {
                                       padding: EdgeInsets.only(right: 10),
                                       child: Icon(
                                         Icons.arrow_forward_ios,
+                                        color: basicTheme()
+                                                .backgroundColor,
                                         size: 12,
                                       ),
                                     ),
@@ -533,7 +554,7 @@ class _ProfileState extends State<Profile> {
                             flex: 2,
                             child: Container(
                               constraints: BoxConstraints.expand(),
-                              color: basicTheme().primaryColor,
+                              color: basicTheme().dialogBackgroundColor,
                               child: GestureDetector(
                                   onTap: () => {print('invoking')},
                                   behavior: HitTestBehavior.translucent,
@@ -549,7 +570,11 @@ class _ProfileState extends State<Profile> {
                                           Padding(
                                             padding: EdgeInsets.only(
                                                 left: 10, right: 10),
-                                            child: Icon(Icons.settings),
+                                            child: Icon(
+                                              Icons.settings,
+                                              color: basicTheme()
+                                                .backgroundColor,
+                                              ),
                                           ),
                                           Text(
                                             'Settings',
@@ -557,7 +582,7 @@ class _ProfileState extends State<Profile> {
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,
                                                 color: basicTheme()
-                                                    .secondaryHeaderColor),
+                                                    .backgroundColor),
                                           ),
                                         ],
                                       ),
@@ -567,6 +592,8 @@ class _ProfileState extends State<Profile> {
                                             padding: EdgeInsets.only(right: 10),
                                             child: Icon(
                                               Icons.arrow_forward_ios,
+                                              color: basicTheme()
+                                                .backgroundColor,
                                               size: 12,
                                             ),
                                           )),

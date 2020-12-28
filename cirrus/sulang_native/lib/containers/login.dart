@@ -157,7 +157,7 @@ class _LoginState extends State<Login> {
                                 userBloc.handleUserAuthChange(UserAuth.fromJson(
                                     jsonDecode(response.body))),
                                 authBloc.updateCookie(response),
-                                Navigator.pushNamed(context, '/success',
+                                Navigator.pushNamed(context, '/home',
                                     arguments: "")
                               }
                           })

@@ -26,6 +26,7 @@
   "faq.question.six": "なぜこれ以上単語を表示できないのですか？",
   "faq.question.three": "アプリのコンテンツに同意できますか？",
   "faq.question.two": "メンバーシップをキャンセルできますか？",
+  "user_feedback.go_back": "戻る",
   "feedback.error.database_error": "俺らのせいです。お待ちください",
   "feedback.error.different_emails": "アカウントのような同じメールを使ってください。",
   "feedback.error.duplicate_feedback": "あー、もうフェードバックを書いてくれましたので、、",

@@ -300,6 +300,7 @@
   "subscription.back_to_cards": "Back to Payment Methods",
   "user_feedback.name": "Feedback",
   "user_feedback.new_word": "New Word",
+  "user_feedback.go_back": "Go Back",
   "user_feedback.new_word_definition": "Add your definition here",
   "user_feedback.missing": "We are working on this.",
   "user_feedback.native_missing": "Do you know this word?",

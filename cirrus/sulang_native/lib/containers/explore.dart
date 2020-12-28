@@ -147,8 +147,8 @@ class _ExploreState extends State<Explore> {
                                 begin: FractionalOffset.topCenter,
                                 end: FractionalOffset.bottomCenter,
                                 colors: [
-                              basicTheme().scaffoldBackgroundColor,
-                              basicTheme().primaryColor,
+                              basicTheme().dialogBackgroundColor,
+                              basicTheme().dialogBackgroundColor
                             ])),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
