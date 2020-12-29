@@ -51,6 +51,21 @@ class _LoginState extends State<Login> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
+              Padding(
+              padding: EdgeInsets.only(top: 50),
+              child: 
+            CircleAvatar(
+              radius: 60,
+              backgroundColor: basicTheme().backgroundColor,
+              child: ClipOval(
+                child: SizedBox(
+                  width: 100,
+                  height: 100,
+                  child: Image.asset('images/logo.png'),
+                ),
+              ),
+            )
+            ),
             Container(
               height: 150,
               child: Text(
@@ -83,11 +98,13 @@ class _LoginState extends State<Login> {
                           hintText:
                               AppLocalizations.of(context).trans('label.email'),
                           hintStyle: TextStyle(
-                              color: Colors.grey[400],
+                              color: basicTheme().scaffoldBackgroundColor,
                               fontFamily: 'Electrolize')),
                       style: TextStyle(
-                        color: Colors.black,
+                        color: basicTheme().scaffoldBackgroundColor,
                         fontFamily: 'Electrolize',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
                       ),
                       controller: usernameController,
                     ),
@@ -110,11 +127,15 @@ class _LoginState extends State<Login> {
                           hintText: AppLocalizations.of(context)
                               .trans('label.password'),
                           hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
+                              color: basicTheme().scaffoldBackgroundColor,
+                              fontFamily: 'Electrolize',
+                              ),
+                              ),
                       style: TextStyle(
-                        color: Colors.black,
+                        color: basicTheme().scaffoldBackgroundColor,
                         fontFamily: 'Electrolize',
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20,
                       ),
                       controller: passwordController,
                       obscureText: true,
@@ -205,8 +226,8 @@ class _LoginState extends State<Login> {
                       child: Text(
                         AppLocalizations.of(context).trans('login.no_account'),
                         style: TextStyle(
-                          fontSize: 15,
-                          color: basicTheme().secondaryHeaderColor,
+                          fontSize: 20,
+                          color: basicTheme().backgroundColor,
                           fontWeight: FontWeight.w500,
                           fontFamily: 'Electrolize',
                         ),

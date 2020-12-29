@@ -46,15 +46,16 @@ class _OnBoardingPagesState extends State<OnBoardingPages> {
           children: <Widget>[
             Container(
               height: 200,
-              child: Center(
-                  child: Text(
+              child: Text(
                 "${AppLocalizations.of(context).trans('form.welcome_message')}, ${userBloc.userAuth.user.name}!",
                 style: TextStyle(
                     fontFamily: 'Electrolize',
                     fontSize: 40,
                     fontWeight: FontWeight.bold,
-                    color: basicTheme().backgroundColor),
-              )),
+                    color: basicTheme().backgroundColor
+                    ),
+                    textAlign: TextAlign.center,
+              ),
               padding: EdgeInsets.all(50),
             ),
             Padding(

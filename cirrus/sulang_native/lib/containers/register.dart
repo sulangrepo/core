@@ -52,17 +52,30 @@ class _Register extends State<Register> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
+            Padding(
+                padding: EdgeInsets.only(top: 50),
+                child: CircleAvatar(
+                  radius: 60,
+                  backgroundColor: basicTheme().backgroundColor,
+                  child: ClipOval(
+                    child: SizedBox(
+                      width: 100,
+                      height: 100,
+                      child: Image.asset('images/logo.png'),
+                    ),
+                  ),
+                )),
             Container(
               height: 200,
-              child: Center(
-                  child: Text(
+              child: Text(
                 AppLocalizations.of(context).trans('register.welcome_header'),
                 style: TextStyle(
                     fontFamily: 'Electrolize',
                     fontSize: 40,
                     fontWeight: FontWeight.bold,
                     color: basicTheme().backgroundColor),
-              )),
+                textAlign: TextAlign.center,
+              ),
               padding: EdgeInsets.all(50),
             ),
             Padding(
@@ -84,8 +97,17 @@ class _Register extends State<Register> {
                           hintText: AppLocalizations.of(context)
                               .trans('profile.name'),
                           hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          )),
+                      style: TextStyle(
+                        color: basicTheme().scaffoldBackgroundColor,
+                        fontFamily: 'Electrolize',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
                       controller: nameController,
                     ),
                   ),
@@ -107,8 +129,17 @@ class _Register extends State<Register> {
                           hintText:
                               AppLocalizations.of(context).trans('label.email'),
                           hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          )),
+                      style: TextStyle(
+                        color: basicTheme().scaffoldBackgroundColor,
+                        fontFamily: 'Electrolize',
+                        fontSize: 20,
+                        fontWeight: FontWeight.w600,
+                      ),
                       controller: emailController,
                     ),
                   ),
@@ -125,13 +156,23 @@ class _Register extends State<Register> {
                     ]),
                     child: TextFormField(
                         decoration: InputDecoration(
-                            contentPadding: EdgeInsets.only(left: 10),
-                            border: InputBorder.none,
-                            hintText: AppLocalizations.of(context)
-                                .trans('label.password'),
-                            hintStyle: TextStyle(
-                                color: Colors.grey[400],
-                                fontFamily: 'Electrolize')),
+                          contentPadding: EdgeInsets.only(left: 10),
+                          border: InputBorder.none,
+                          hintText: AppLocalizations.of(context)
+                              .trans('label.password'),
+                          hintStyle: TextStyle(
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        style: TextStyle(
+                          color: basicTheme().scaffoldBackgroundColor,
+                          fontFamily: 'Electrolize',
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                        ),
                         controller: passwordController,
                         obscureText: true,
                         validator: (val) {
@@ -220,7 +261,8 @@ class _Register extends State<Register> {
                                             UserAuth.fromJson(
                                                 jsonDecode(response.body))),
                                         authBloc.updateCookie(response),
-                                        Navigator.pushNamed(context, '/onboarding')
+                                        Navigator.pushNamed(
+                                            context, '/onboarding')
                                       }
                                     else
                                       {
@@ -246,11 +288,12 @@ class _Register extends State<Register> {
                       child: Text(
                         '${AppLocalizations.of(context).trans('register.already_have_account')} ${AppLocalizations.of(context).trans('register.sign_in_here')}',
                         style: TextStyle(
-                          fontSize: 15,
-                          color: basicTheme().secondaryHeaderColor,
+                          fontSize: 20,
+                          color: basicTheme().backgroundColor,
                           fontWeight: FontWeight.w500,
                           fontFamily: 'Electrolize',
                         ),
+                        textAlign: TextAlign.center,
                       ),
                     )),
                     autofocus: true,
