@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:sulang_native/api/auth_api.dart';
-import 'package:sulang_native/api/constants.dart';
 import 'package:sulang_native/api/request.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
@@ -57,7 +56,7 @@ class _Register extends State<Register> {
               height: 200,
               child: Center(
                   child: Text(
-                'Welcome To Sulang!',
+                AppLocalizations.of(context).trans('register.welcome_header'),
                 style: TextStyle(
                     fontFamily: 'Electrolize',
                     fontSize: 40,
@@ -82,7 +81,8 @@ class _Register extends State<Register> {
                       decoration: InputDecoration(
                           contentPadding: EdgeInsets.only(left: 10),
                           border: InputBorder.none,
-                          hintText: "Name",
+                          hintText: AppLocalizations.of(context)
+                              .trans('profile.name'),
                           hintStyle: TextStyle(
                               color: Colors.grey[400],
                               fontFamily: 'Electrolize')),
@@ -104,7 +104,8 @@ class _Register extends State<Register> {
                       decoration: InputDecoration(
                           contentPadding: EdgeInsets.only(left: 10),
                           border: InputBorder.none,
-                          hintText: "Email",
+                          hintText:
+                              AppLocalizations.of(context).trans('label.email'),
                           hintStyle: TextStyle(
                               color: Colors.grey[400],
                               fontFamily: 'Electrolize')),
@@ -123,29 +124,30 @@ class _Register extends State<Register> {
                           offset: Offset(0, 10))
                     ]),
                     child: TextFormField(
-                      decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText: "Password",
-                          hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
-                      controller: passwordController,
-                      obscureText: true,
-                      validator: (val) {
-                        if (val.length < 6) {
-                          _scaffoldKey.currentState.showSnackBar(SnackBar(
-                              backgroundColor: basicTheme().accentColor,
-                              content: ErrWidget(
-                                errMessage: 'feedback.error.password_validation',
-                              ),
-                              duration: new Duration(seconds: 5)));
-                          return 'feedback.error.password_validation';
-                        } else {
-                          return null;
-                        }
-                      }
-                    ),
+                        decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(left: 10),
+                            border: InputBorder.none,
+                            hintText: AppLocalizations.of(context)
+                                .trans('label.password'),
+                            hintStyle: TextStyle(
+                                color: Colors.grey[400],
+                                fontFamily: 'Electrolize')),
+                        controller: passwordController,
+                        obscureText: true,
+                        validator: (val) {
+                          if (val.length < 6) {
+                            _scaffoldKey.currentState.showSnackBar(SnackBar(
+                                backgroundColor: basicTheme().accentColor,
+                                content: ErrWidget(
+                                  errMessage:
+                                      'feedback.error.password_validation',
+                                ),
+                                duration: new Duration(seconds: 5)));
+                            return 'feedback.error.password_validation';
+                          } else {
+                            return null;
+                          }
+                        }),
                   ),
                   SizedBox(
                     height: 30,
@@ -167,7 +169,7 @@ class _Register extends State<Register> {
                         ),
                         child: Center(
                           child: Text(
-                            "Register",
+                            AppLocalizations.of(context).trans('profile.name'),
                             style: TextStyle(
                               fontSize: 22,
                               color: Colors.white,
@@ -177,56 +179,64 @@ class _Register extends State<Register> {
                         )),
                     autofocus: true,
                     onPressed: () => {
-                      if (nameController.text.length == 0){
+                      if (nameController.text.length == 0)
+                        {
                           _scaffoldKey.currentState.showSnackBar(SnackBar(
                               backgroundColor: basicTheme().accentColor,
                               content: ErrWidget(
                                 errMessage: 'feedback.error.name_validation',
                               ),
-                              duration: new Duration(seconds: 5)))   
-                      }
-                      else if (!isEmail(emailController.text)) {
-                       _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              duration: new Duration(seconds: 5)))
+                        }
+                      else if (!isEmail(emailController.text))
+                        {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
                               backgroundColor: basicTheme().accentColor,
                               content: ErrWidget(
                                 errMessage: 'feedback.error.email_validation',
                               ),
-                              duration: new Duration(seconds: 5)))   
-                      } 
-                      else if (passwordController.text.length < 6) {
-                         _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              duration: new Duration(seconds: 5)))
+                        }
+                      else if (passwordController.text.length < 6)
+                        {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
                               backgroundColor: basicTheme().accentColor,
                               content: ErrWidget(
-                                errMessage: 'feedback.error.password_validation',
+                                errMessage:
+                                    'feedback.error.password_validation',
                               ),
-                              duration: new Duration(seconds: 5)))                              
-                      } 
-                      else {
-                      registerUser(nameController.value, emailController.value,
-                              passwordController.value)
-                          .then((response) => {
-                                if (response.statusCode == 201)
-                                  {
-                                    userBloc.handleUserAuthChange(
-                                        UserAuth.fromJson(
-                                            jsonDecode(response.body))),
-                                    authBloc.updateCookie(response),
-                                    Navigator.pushNamed(context, '/home')
-                                  }
-                                else
-                                  {
-                                    _scaffoldKey.currentState.showSnackBar(
-                                        SnackBar(
-                                            backgroundColor:
-                                                basicTheme().accentColor,
-                                            content: ErrWidget(
-                                              errMessage:
-                                                  errorHandler(response),
-                                            ),
-                                            duration: new Duration(seconds: 5)))
-                                  }
-                              })
-                      }
+                              duration: new Duration(seconds: 5)))
+                        }
+                      else
+                        {
+                          registerUser(
+                                  nameController.value,
+                                  emailController.value,
+                                  passwordController.value)
+                              .then((response) => {
+                                    if (response.statusCode == 201)
+                                      {
+                                        userBloc.handleUserAuthChange(
+                                            UserAuth.fromJson(
+                                                jsonDecode(response.body))),
+                                        authBloc.updateCookie(response),
+                                        Navigator.pushNamed(context, '/onboarding')
+                                      }
+                                    else
+                                      {
+                                        _scaffoldKey.currentState.showSnackBar(
+                                            SnackBar(
+                                                backgroundColor:
+                                                    basicTheme().accentColor,
+                                                content: ErrWidget(
+                                                  errMessage:
+                                                      errorHandler(response),
+                                                ),
+                                                duration:
+                                                    new Duration(seconds: 5)))
+                                      }
+                                  })
+                        }
                     },
                   ),
                   FlatButton(
@@ -234,7 +244,7 @@ class _Register extends State<Register> {
                     child: Container(
                         child: Center(
                       child: Text(
-                        "Already have an account? Go here.",
+                        '${AppLocalizations.of(context).trans('register.already_have_account')} ${AppLocalizations.of(context).trans('register.sign_in_here')}',
                         style: TextStyle(
                           fontSize: 15,
                           color: basicTheme().secondaryHeaderColor,

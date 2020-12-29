@@ -27,11 +27,11 @@ import 'package:http/http.dart' as http;
     }
   }
 
-  Future<http.Response> handleLogin() async {
+  Future<http.Response> handleLogin(TextEditingValue email, password) async {
     final url = BASE_URL + "/login";
     final Map<String, dynamic> map = {};
-    map['email'] = "mwong17@cmc.edu";
-    map['password'] = "Password1234!!!";
+    map['email'] = email.text;
+    map['password'] = password.text;
 
     try {
       final res = await http.post(

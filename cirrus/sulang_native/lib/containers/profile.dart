@@ -8,7 +8,6 @@ import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/stripe_session_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:image/image.dart' as imageUtils;
 import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/models/stripe.dart';
 import 'package:sulang_native/theme/light.dart';
@@ -107,7 +106,6 @@ class _ProfileState extends State<Profile> {
                             backgroundColor: basicTheme().backgroundColor,
                             child: ClipOval(
                               child: SizedBox(
-    
                                 width: 70,
                                 height: 70,
                                 child: _imageFile != null &&
@@ -405,7 +403,8 @@ class _ProfileState extends State<Profile> {
                                           ),
                                         ),
                                         Text(
-                                          AppLocalizations.of(context).trans('label.my_favorited'),
+                                          AppLocalizations.of(context)
+                                              .trans('label.my_favorited'),
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
@@ -459,7 +458,8 @@ class _ProfileState extends State<Profile> {
                                         ),
                                       ),
                                       Text(
-                                        AppLocalizations.of(context).trans('playlists.title'),
+                                        AppLocalizations.of(context)
+                                            .trans('playlists.title'),
                                         style: TextStyle(
                                             fontFamily: 'Electrolize',
                                             fontSize: 18.0,
@@ -513,7 +513,8 @@ class _ProfileState extends State<Profile> {
                                           ),
                                         ),
                                         Text(
-                                          AppLocalizations.of(context).trans('social.share'),
+                                          AppLocalizations.of(context)
+                                              .trans('social.share'),
                                           style: TextStyle(
                                               fontFamily: 'Electrolize',
                                               fontSize: 18.0,
@@ -570,7 +571,8 @@ class _ProfileState extends State<Profile> {
                                             ),
                                           ),
                                           Text(
-                                            AppLocalizations.of(context).trans('settings.update_password'),
+                                            AppLocalizations.of(context).trans(
+                                                'settings.update_password'),
                                             style: TextStyle(
                                                 fontFamily: 'Electrolize',
                                                 fontSize: 18.0,

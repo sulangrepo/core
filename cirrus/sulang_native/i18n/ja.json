@@ -66,7 +66,7 @@
   "form.learning_language": "どの言語を勉強したいですか？",
   "form.lets_go": "行きましょう！",
   "form.native_language": "母国語はなんでしょう？",
-  "form.welcome_message": "{{name}}、よこそう！",
+  "form.welcome_message": "よこそう",
   "games.flashcards": "フラッシュカード",
   "games.flashcards.hide_definitions": "定義を非表示",
   "games.flashcards.show_definitions": "定義を表示",

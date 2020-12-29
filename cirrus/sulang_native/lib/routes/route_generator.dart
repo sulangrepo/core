@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sulang_native/containers/card.dart';
 import 'package:sulang_native/containers/home.dart';
 import 'package:sulang_native/containers/login.dart';
+import 'package:sulang_native/containers/onboarding.dart';
 import 'package:sulang_native/containers/payment.dart';
 import 'package:sulang_native/containers/profile.dart';
 import 'package:sulang_native/containers/register.dart';
@@ -21,6 +22,8 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (_) => Login());
       case '/register':
         return MaterialPageRoute(builder: (_) => Register());
+      case '/onboarding':
+        return MaterialPageRoute(builder: (_) => OnBoardingPages());
       case '/profile':
         return MaterialPageRoute(builder: (_) => Home());
       case '/home':

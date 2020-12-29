@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/models/card_set.dart';
 
 class SingleCardBloc extends ChangeNotifier {

@@ -10,7 +10,6 @@ import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/progress_indicator.dart';
-import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/theme/light.dart';
 
 class Explore extends StatefulWidget {
@@ -122,6 +121,10 @@ class _ExploreState extends State<Explore> {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
     final SingleCardBloc singleCardBloc = Provider.of<SingleCardBloc>(context);
+
+    if (!userBloc.userAuth.user.studiesVerified) {
+      Navigator.pushNamed(context, '/onboarding');
+    }
     return Scaffold(
       body: FutureBuilder(
         future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
