@@ -31,7 +31,10 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
+    final GlobalKey<ScaffoldState> _scaffoldKey =
+        new GlobalKey<ScaffoldState>();
     return Scaffold(
+      key: _scaffoldKey,
       resizeToAvoidBottomPadding: false,
       body: Container(
         decoration: BoxDecoration(
@@ -159,8 +162,25 @@ class _LoginState extends State<Login> {
                                 authBloc.updateCookie(response),
                                 Navigator.pushNamed(context, '/home',
                                     arguments: "")
-                              } else {
-                                errorHandler(response)
+                              }
+                            else
+                              {
+                                _scaffoldKey.currentState.showSnackBar(
+                                  SnackBar(
+                                    backgroundColor:  basicTheme().accentColor,
+                                    content: Text(
+                                      AppLocalizations.of(context).trans('${errorHandler(response)}'),
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.bold,
+                                        fontFamily: 'Electrolize',
+                                        color: basicTheme().backgroundColor,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    duration: new Duration(seconds: 5),
+                                  ),
+                                )
                               }
                           })
                     },
