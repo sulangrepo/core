@@ -30,7 +30,7 @@ class SingleCardView extends StatelessWidget {
     AudioPlayer audioPlayer = AudioPlayer();
     play(String url) async {
     print("--INVOKING PLAY--");
-    int result = await audioPlayer.play(url, isLocal: false);
+    int result = await audioPlayer.play(url);
     print(result);
     print(url);
     if (result == 1) {

@@ -702,7 +702,7 @@
 		</data>
 		<key>Stripe.bundle/Assets.car</key>
 		<data>
-		mKZ8CUAGTXFkjV5dYLerZSYbwn4=
+		TQwG6xi7mrENDCL6KoycXFbV0zU=
 		</data>
 		<key>Stripe.bundle/Info.plist</key>
 		<data>
@@ -710,7 +710,7 @@
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeDirectory</key>
 		<data>
-		yj1SZpAWcuN/p7axskooHyomn80=
+		1jDDvSuhSPluw9HvLES1uTLpUhk=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements</key>
 		<data>
@@ -718,11 +718,11 @@
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements-1</key>
 		<data>
-		TEgabrL/mkOfSAeAb1X1/0nRE+M=
+		2ZToF/u4N4N9w6+veqgcSNtg6Wc=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeResources</key>
 		<data>
-		3CrLrX5PI94kfMajBbxdTZc6iYg=
+		EMblhwyZ7H3EfRh70+6aaR+6HFo=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeSignature</key>
 		<data>
@@ -3716,11 +3716,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			mKZ8CUAGTXFkjV5dYLerZSYbwn4=
+			TQwG6xi7mrENDCL6KoycXFbV0zU=
 			</data>
 			<key>hash2</key>
 			<data>
-			TJwf6EnAgdNHmQf1P5JPHH8VwP8H4pF38TkJEt22QUs=
+			Upurns/kxU3o4fctOIx1rwxrtjpph5/jK16VbBG8KpU=
 			</data>
 		</dict>
 		<key>Stripe.bundle/Info.plist</key>
@@ -3738,11 +3738,11 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			yj1SZpAWcuN/p7axskooHyomn80=
+			1jDDvSuhSPluw9HvLES1uTLpUhk=
 			</data>
 			<key>hash2</key>
 			<data>
-			lZijM1VaFmO4+uMtHl//KPeAUk9CHFDrMcSowOXjYi8=
+			+L8FHmajiexvs3wCL6lcvei0lcGytdU+8v9768Vbpno=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements</key>
@@ -3760,22 +3760,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			TEgabrL/mkOfSAeAb1X1/0nRE+M=
+			2ZToF/u4N4N9w6+veqgcSNtg6Wc=
 			</data>
 			<key>hash2</key>
 			<data>
-			yyAYHNlUt2V8w/BG052XikSh/LQ6l3KxNvdd6A1xI0w=
+			S2jLMmXl9E4dHxNkGqP9QkWn/bEK/QO6UOdqYLNtQKA=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			3CrLrX5PI94kfMajBbxdTZc6iYg=
+			EMblhwyZ7H3EfRh70+6aaR+6HFo=
 			</data>
 			<key>hash2</key>
 			<data>
-			bAceY1Y2W6SCYvcpUNF1ORdW3/yLVxrJL9xJ6FNmRmI=
+			4y3D7GlSjIkBoDkFHx/ScRmfc+ScW0krCiPOzaA0pu8=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeSignature</key>

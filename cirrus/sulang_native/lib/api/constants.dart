@@ -1,6 +1,6 @@
 // Constants used by the Dart frontend
 
-const BASE_URL = "http://localhost:8080/api";
+const BASE_URL = "https://api.sulang.io/api";
 const STRIPE_KEY =
     "pk_test_51HUF1CK1Px5vjUzBgshtAzS76g69NwSkm6XItGbyss8WA0ddImgEIaY0OAGzqzlQx7sDM5IqxUM778a0jhdPq8Nm00xl12847h";
 const STRIPE_CLIENT_SECRET =
