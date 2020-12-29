@@ -33,6 +33,7 @@
   "feedback.error.different_emails": "Please use the same email address as this account.",
   "feedback.error.database_error": "We're experiencing some issues at this time. Please be patient!",
   "feedback.error.email_validation": "Please enter a valid email.",
+  "feedback.error.name_validation": "Please add your name.",
   "feedback.error.username_taken": "This username is already taken.",
   "feedback.error.email_in_use": "This email is already in use.",
   "feedback.error.password_validation": "Password must be at least 6 characters long, contain at least one special character and one uppercase letter.",

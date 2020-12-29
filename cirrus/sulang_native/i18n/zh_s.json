@@ -45,6 +45,7 @@
     "feedback.error.same_languages_entered": "您不能输入相同的学习语言和母语。",
     "feedback.error.user_not_found": "糟糕！密码错了唷。请再试试。",
     "feedback.error.username_taken": "这个名称已被使用",
+    "feedback.error.name_validation": "请加上你的名字",
     "feedback.success.favorited": "已加入最爱 {{name}}",
     "feedback.success.image_removed": "移除目前的照片",
     "feedback.success.profile_updated": "成功更新个人资讯",

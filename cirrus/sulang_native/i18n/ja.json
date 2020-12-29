@@ -50,6 +50,7 @@
   "feedback.success.profile_updated": "プロファイルを更新しました。",
   "feedback.success.unfavorited": "{{name}}好きではない!",
   "feedback.error.passwords_must_match": "パスワードが一致する必要があります。",
+  "feedback.error.name_validation": "お名前を書いて下さい。",
   "footer.company.contact": "コンタクト",
   "footer.company.faq": "Q&A",
   "footer.company.header": "会社",

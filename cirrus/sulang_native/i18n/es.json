@@ -41,6 +41,7 @@
   "feedback.error.same_languages_entered": "No puedes ingresar tu mismo idioma como el idioma que deseas aprender",
   "feedback.error.user_not_found": "Oops! Contraseña incorrecta! Probemos de nuevo.",
   "feedback.error.username_taken": "Ese nombre de usuario ya existe",
+  "feedback.error.name_validation": "Por favor agregue su nombre.",
   "feedback.success.favorited": "¡Favorita  {{name}}!",
   "feedback.success.image_removed": "Foto de perfil actual removida",
   "feedback.success.profile_updated": "Perfil actualizado exitosamente",

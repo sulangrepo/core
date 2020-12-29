@@ -49,6 +49,7 @@
     "feedback.success.image_removed": "移除目前的照片",
     "feedback.success.profile_updated": "成功更新個人資訊",
     "feedback.success.unfavorited": "取消最愛 {{name}}",
+    "feedback.error.name_validation": "請加上你的名字",
     "footer.company.contact": "聯絡我們",
     "footer.company.faq": "FAQ",
     "footer.company.header": "公司",

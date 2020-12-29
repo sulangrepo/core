@@ -177,7 +177,15 @@ class _Register extends State<Register> {
                         )),
                     autofocus: true,
                     onPressed: () => {
-                      if (!isEmail(emailController.text)) {
+                      if (nameController.text.length == 0){
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: 'feedback.error.name_validation',
+                              ),
+                              duration: new Duration(seconds: 5)))   
+                      }
+                      else if (!isEmail(emailController.text)) {
                        _scaffoldKey.currentState.showSnackBar(SnackBar(
                               backgroundColor: basicTheme().accentColor,
                               content: ErrWidget(

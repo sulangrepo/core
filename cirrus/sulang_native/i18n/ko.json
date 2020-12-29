@@ -41,6 +41,7 @@
   "feedback.error.same_languages_entered": "동일한 학습 언어와 모국어는 입력할 수 없습니다.",
   "feedback.error.user_not_found": "앗 비밀번호가 틀렸어요. 다시 입력하세요.",
   "feedback.error.username_taken": "이 사용자 이름은 이미 사용되었어요.",
+  "feedback.error.name_validation": "이름을 추가하세요",
   "feedback.success.favorited": "좋아하는 {{name}}",
   "feedback.success.image_removed": "현재 프로필 사진을 삭제했어요.",
   "feedback.success.profile_updated": "프로필 업데이트 성공.",
