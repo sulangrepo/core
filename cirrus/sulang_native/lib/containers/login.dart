@@ -6,6 +6,7 @@ import 'package:sulang_native/api/request.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/error_widget.dart';
 import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
@@ -121,9 +122,21 @@ class _LoginState extends State<Login> {
                       controller: passwordController,
                       onChanged: (value) =>
                           {authBloc.handlePasswordChange(value)},
-                      // TODO: Adjust validator
-                      validator: (val) =>
-                          val.length < 6 ? 'Password too short.' : null,
+                      validator: (val) {
+                        if (val.length < 6) {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: AppLocalizations.of(context).trans(
+                                    'feedback.error.password_validation'),
+                              ),
+                              duration: new Duration(seconds: 5)));
+                          return AppLocalizations.of(context)
+                              .trans('feedback.error.password_validation');
+                        } else {
+                          return null;
+                        }
+                      },
                       obscureText: true,
                     ),
                   ),
@@ -155,7 +168,7 @@ class _LoginState extends State<Login> {
                     autofocus: true,
                     onPressed: () => {
                       handleLogin().then((response) => {
-                            if (response != null && response.statusCode == 200)
+                            if (response.statusCode == 200)
                               {
                                 userBloc.handleUserAuthChange(UserAuth.fromJson(
                                     jsonDecode(response.body))),
@@ -165,22 +178,12 @@ class _LoginState extends State<Login> {
                               }
                             else
                               {
-                                _scaffoldKey.currentState.showSnackBar(
-                                  SnackBar(
-                                    backgroundColor:  basicTheme().accentColor,
-                                    content: Text(
-                                      AppLocalizations.of(context).trans('${errorHandler(response)}'),
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                        fontFamily: 'Electrolize',
-                                        color: basicTheme().backgroundColor,
-                                      ),
-                                      textAlign: TextAlign.center,
+                                _scaffoldKey.currentState.showSnackBar(SnackBar(
+                                    backgroundColor: basicTheme().accentColor,
+                                    content: ErrWidget(
+                                      errMessage: errorHandler(response),
                                     ),
-                                    duration: new Duration(seconds: 5),
-                                  ),
-                                )
+                                    duration: new Duration(seconds: 5)))
                               }
                           })
                     },

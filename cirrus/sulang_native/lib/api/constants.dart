@@ -10,3 +10,4 @@ const GA_TRACKING_ID = "";
 const FACEBOOK_APP_ID = "2483426378423934";
 const S3_SOUND_PREFIX = 'https://sulang-words.s3-us-west-2.amazonaws.com/';
 const S3_SFX_PREFIX = 'https://sulang-sfx.s3-us-west-2.amazonaws.com/';
+final passwordRegex = new RegExp(r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$');

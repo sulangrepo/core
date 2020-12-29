@@ -31,7 +31,7 @@ import 'package:http/http.dart' as http;
     final url = BASE_URL + "/login";
     final Map<String, dynamic> map = {};
     map['email'] = "mwong17@cmc.eduu";
-    map['password'] = "Password1234!!!!";
+    map['password'] = "Password1234!!!";
 
     try {
       final res = await http.post(

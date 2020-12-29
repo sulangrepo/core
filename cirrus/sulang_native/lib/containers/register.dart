@@ -1,8 +1,13 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:sulang_native/api/auth_api.dart';
+import 'package:sulang_native/api/constants.dart';
+import 'package:sulang_native/api/request.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/error_widget.dart';
+import 'package:sulang_native/containers/helpers.dart';
 import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
@@ -30,8 +35,10 @@ class _Register extends State<Register> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
-
+    final GlobalKey<ScaffoldState> _scaffoldKey =
+        new GlobalKey<ScaffoldState>();
     return Scaffold(
+      key: _scaffoldKey,
       resizeToAvoidBottomPadding: false,
       body: Container(
         decoration: BoxDecoration(
@@ -125,6 +132,19 @@ class _Register extends State<Register> {
                               fontFamily: 'Electrolize')),
                       controller: passwordController,
                       obscureText: true,
+                      validator: (val) {
+                        if (val.length < 6) {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: 'feedback.error.password_validation',
+                              ),
+                              duration: new Duration(seconds: 5)));
+                          return 'feedback.error.password_validation';
+                        } else {
+                          return null;
+                        }
+                      }
                     ),
                   ),
                   SizedBox(
@@ -137,8 +157,8 @@ class _Register extends State<Register> {
                         padding: EdgeInsets.all(10),
                         decoration: BoxDecoration(
                           gradient: new LinearGradient(
-                             begin: FractionalOffset.topCenter,
-                              end: FractionalOffset.bottomCenter,
+                            begin: FractionalOffset.topCenter,
+                            end: FractionalOffset.bottomCenter,
                             colors: [
                               Color.fromRGBO(254, 213, 212, 1),
                               Color.fromRGBO(254, 213, 212, 0.6)
@@ -157,10 +177,27 @@ class _Register extends State<Register> {
                         )),
                     autofocus: true,
                     onPressed: () => {
+                      if (!isEmail(emailController.text)) {
+                       _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: 'feedback.error.email_validation',
+                              ),
+                              duration: new Duration(seconds: 5)))   
+                      } 
+                      else if (passwordController.text.length < 6) {
+                         _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: 'feedback.error.password_validation',
+                              ),
+                              duration: new Duration(seconds: 5)))                              
+                      } 
+                      else {
                       registerUser(nameController.value, emailController.value,
                               passwordController.value)
                           .then((response) => {
-                                if (response != null)
+                                if (response.statusCode == 201)
                                   {
                                     userBloc.handleUserAuthChange(
                                         UserAuth.fromJson(
@@ -168,7 +205,20 @@ class _Register extends State<Register> {
                                     authBloc.updateCookie(response),
                                     Navigator.pushNamed(context, '/home')
                                   }
+                                else
+                                  {
+                                    _scaffoldKey.currentState.showSnackBar(
+                                        SnackBar(
+                                            backgroundColor:
+                                                basicTheme().accentColor,
+                                            content: ErrWidget(
+                                              errMessage:
+                                                  errorHandler(response),
+                                            ),
+                                            duration: new Duration(seconds: 5)))
+                                  }
                               })
+                      }
                     },
                   ),
                   FlatButton(

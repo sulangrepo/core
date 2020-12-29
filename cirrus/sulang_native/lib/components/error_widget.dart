@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:sulang_native/blocs/ui_bloc.dart';
+import 'package:sulang_native/app_localizations.dart';
+import 'package:sulang_native/theme/light.dart';
 
-class ErrorWidget extends StatefulWidget {
-  @override
-  _ErrorWidgetState createState() => _ErrorWidgetState();
-}
+class ErrWidget extends StatelessWidget {
+  final String errMessage;
+  ErrWidget({
+    Key key,
+    @required this.errMessage,
+  }) : super(key: key);
 
-class _ErrorWidgetState extends State<ErrorWidget> {
   @override
   Widget build(BuildContext context) {
-    final UIBloc uiBloc = Provider.of<UIBloc>(context);
-    return Container(
-      child: SnackBar(
-          content: new Text('${uiBloc.uiState.feedbackMessage}'),
-          duration: new Duration(seconds: 5),
+    return Text(
+        AppLocalizations.of(context).trans(this.errMessage),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          fontFamily: 'Electrolize',
+          color: basicTheme().backgroundColor,
         ),
+        textAlign: TextAlign.center,
     );
   }
 }
