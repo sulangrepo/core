@@ -30,8 +30,8 @@ import 'package:http/http.dart' as http;
   Future<http.Response> handleLogin() async {
     final url = BASE_URL + "/login";
     final Map<String, dynamic> map = {};
-    map['email'] = "mwong17@cmc.edu";
-    map['password'] = "Password1234!!!";
+    map['email'] = "mwong17@cmc.eduu";
+    map['password'] = "Password1234!!!!";
 
     try {
       final res = await http.post(
@@ -45,7 +45,7 @@ import 'package:http/http.dart' as http;
       return res;
     } catch (e) {
       // ignore
-      return http.Response(null, null);
+    return http.Response(null, null);
     }
   }
 

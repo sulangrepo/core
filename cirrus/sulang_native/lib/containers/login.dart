@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:sulang_native/api/auth_api.dart';
+import 'package:sulang_native/api/request.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
@@ -30,7 +31,6 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
-
     return Scaffold(
       resizeToAvoidBottomPadding: false,
       body: Container(
@@ -159,6 +159,8 @@ class _LoginState extends State<Login> {
                                 authBloc.updateCookie(response),
                                 Navigator.pushNamed(context, '/home',
                                     arguments: "")
+                              } else {
+                                errorHandler(response)
                               }
                           })
                     },

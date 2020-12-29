@@ -694,7 +694,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		T1q8kVr0KFxtXsNLV040LUVDvdw=
+		ZD1kBNxhfRhapJ8f2Ap0YJU579U=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -702,15 +702,15 @@
 		</data>
 		<key>Stripe.bundle/Assets.car</key>
 		<data>
-		TQwG6xi7mrENDCL6KoycXFbV0zU=
+		kvMBG25skOBe0xRKZONfdYs9Qro=
 		</data>
 		<key>Stripe.bundle/Info.plist</key>
 		<data>
-		aHwrvoMf40x4juBBh6Ld7OkCJkY=
+		JfFste3pBESZ8Kjd3dX++VAJZWQ=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeDirectory</key>
 		<data>
-		1jDDvSuhSPluw9HvLES1uTLpUhk=
+		EFw7UxdcrhjNp2mCR2of08JRDqU=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements</key>
 		<data>
@@ -718,11 +718,11 @@
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements-1</key>
 		<data>
-		2ZToF/u4N4N9w6+veqgcSNtg6Wc=
+		GYuFfLGRDSXdOr3VQKSNCdmDx/Q=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeResources</key>
 		<data>
-		EMblhwyZ7H3EfRh70+6aaR+6HFo=
+		+96X0buQhMtyMWp/aQlTlFTydJg=
 		</data>
 		<key>Stripe.bundle/_CodeSignature/CodeSignature</key>
 		<data>
@@ -3716,33 +3716,33 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			TQwG6xi7mrENDCL6KoycXFbV0zU=
+			kvMBG25skOBe0xRKZONfdYs9Qro=
 			</data>
 			<key>hash2</key>
 			<data>
-			Upurns/kxU3o4fctOIx1rwxrtjpph5/jK16VbBG8KpU=
+			2D7E4ud75L8kh6lokCKAlaAq+W/5ovd4pxhKHpFvu5w=
 			</data>
 		</dict>
 		<key>Stripe.bundle/Info.plist</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			aHwrvoMf40x4juBBh6Ld7OkCJkY=
+			JfFste3pBESZ8Kjd3dX++VAJZWQ=
 			</data>
 			<key>hash2</key>
 			<data>
-			PnHd7rnCaDdS4NaniW1HQiV6jOk2+pfS2CqDxUvNGgg=
+			Hd7ynoWDmpU0+4TSmfZQKxJtQ1ddOfG/NmPiN+OzIBQ=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeDirectory</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			1jDDvSuhSPluw9HvLES1uTLpUhk=
+			EFw7UxdcrhjNp2mCR2of08JRDqU=
 			</data>
 			<key>hash2</key>
 			<data>
-			+L8FHmajiexvs3wCL6lcvei0lcGytdU+8v9768Vbpno=
+			houp9oEd4U1mJwPxRhQNL6uiZOSO6vmcPV4lJpKxE/E=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeRequirements</key>
@@ -3760,22 +3760,22 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2ZToF/u4N4N9w6+veqgcSNtg6Wc=
+			GYuFfLGRDSXdOr3VQKSNCdmDx/Q=
 			</data>
 			<key>hash2</key>
 			<data>
-			S2jLMmXl9E4dHxNkGqP9QkWn/bEK/QO6UOdqYLNtQKA=
+			NaO5avRVoAWAFjJRdIHeWjkI0ijukYux6nohTXsS9F4=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeResources</key>
 		<dict>
 			<key>hash</key>
 			<data>
-			EMblhwyZ7H3EfRh70+6aaR+6HFo=
+			+96X0buQhMtyMWp/aQlTlFTydJg=
 			</data>
 			<key>hash2</key>
 			<data>
-			4y3D7GlSjIkBoDkFHx/ScRmfc+ScW0krCiPOzaA0pu8=
+			8J942GZyxxzs7xalWEsm/JmPkc2yInXPgqiBndanpd0=
 			</data>
 		</dict>
 		<key>Stripe.bundle/_CodeSignature/CodeSignature</key>
