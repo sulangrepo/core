@@ -1,5 +1,8 @@
-import 'package:sulang_native/api/constants.dart';
+import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:sulang_native/api/constants.dart';
+import 'package:sulang_native/models/countries_list.dart';
 final Map<int, String> routeNames = {
   0: "home.how_it_works.explore.title",
   1: "label.practice",
@@ -45,4 +48,9 @@ String constructS3SoundURL(String learning, String word, String gender) {
     default:
       return '';
   }
+}
+
+Future<List<CountriesList>> generateCountriesList(BuildContext context) async {
+  String data = await DefaultAssetBundle.of(context).loadString("configs/countries.json");
+  return countriesListFromJson(data); 
 }
