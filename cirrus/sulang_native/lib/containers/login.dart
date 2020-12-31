@@ -52,18 +52,24 @@ class _LoginState extends State<Login> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
             Padding(
-                padding: EdgeInsets.only(top: 50),
-                child: CircleAvatar(
-                  radius: 60,
-                  backgroundColor: basicTheme().backgroundColor,
-                  child: ClipOval(
-                    child: SizedBox(
-                      width: 100,
-                      height: 100,
-                      child: Image.asset('images/logo.png'),
-                    ),
-                  ),
-                )),
+              padding: EdgeInsets.only(top: 50),
+              child: Hero(
+                tag: 'su-logo',
+                child: Material(
+                    color: Colors.transparent,
+                    child: CircleAvatar(
+                      radius: 60,
+                      backgroundColor: basicTheme().backgroundColor,
+                      child: ClipOval(
+                        child: SizedBox(
+                          width: 100,
+                          height: 100,
+                          child: Image.asset('images/logo.png'),
+                        ),
+                      ),
+                    )),
+              ),
+            ),
             Container(
               height: 150,
               child: Text(
@@ -81,62 +87,76 @@ class _LoginState extends State<Login> {
               padding: EdgeInsets.all(30.0),
               child: Column(
                 children: <Widget>[
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText:
-                              AppLocalizations.of(context).trans('label.email'),
-                          hintStyle: TextStyle(
-                              color: basicTheme().scaffoldBackgroundColor,
-                              fontFamily: 'Electrolize')),
-                      style: TextStyle(
-                        color: basicTheme().scaffoldBackgroundColor,
-                        fontFamily: 'Electrolize',
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
+                  Hero(
+                    tag: 'email-field',
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.all(10),
+                        decoration:
+                            BoxDecoration(color: Colors.white, boxShadow: [
+                          BoxShadow(
+                              color: Color.fromRGBO(143, 148, 251, 0.2),
+                              blurRadius: 20.0,
+                              offset: Offset(0, 10))
+                        ]),
+                        child: TextFormField(
+                          decoration: InputDecoration(
+                              contentPadding: EdgeInsets.only(left: 10),
+                              border: InputBorder.none,
+                              hintText: AppLocalizations.of(context)
+                                  .trans('label.email'),
+                              hintStyle: TextStyle(
+                                  color: basicTheme().scaffoldBackgroundColor,
+                                  fontFamily: 'Electrolize')),
+                          style: TextStyle(
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          controller: usernameController,
+                        ),
                       ),
-                      controller: usernameController,
                     ),
                   ),
                   SizedBox(
                     height: 10,
                   ),
-                  Container(
-                    padding: EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        contentPadding: EdgeInsets.only(left: 10),
-                        border: InputBorder.none,
-                        hintText: AppLocalizations.of(context)
-                            .trans('label.password'),
-                        hintStyle: TextStyle(
-                          color: basicTheme().scaffoldBackgroundColor,
-                          fontFamily: 'Electrolize',
+                  Hero(
+                    tag: 'password-field',
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.all(8.0),
+                        decoration:
+                            BoxDecoration(color: Colors.white, boxShadow: [
+                          BoxShadow(
+                              color: Color.fromRGBO(143, 148, 251, 0.2),
+                              blurRadius: 20.0,
+                              offset: Offset(0, 10))
+                        ]),
+                        child: TextFormField(
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(left: 10),
+                            border: InputBorder.none,
+                            hintText: AppLocalizations.of(context)
+                                .trans('label.password'),
+                            hintStyle: TextStyle(
+                              color: basicTheme().scaffoldBackgroundColor,
+                              fontFamily: 'Electrolize',
+                            ),
+                          ),
+                          style: TextStyle(
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20,
+                          ),
+                          controller: passwordController,
+                          obscureText: true,
                         ),
                       ),
-                      style: TextStyle(
-                        color: basicTheme().scaffoldBackgroundColor,
-                        fontFamily: 'Electrolize',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20,
-                      ),
-                      controller: passwordController,
-                      obscureText: true,
                     ),
                   ),
                   SizedBox(
@@ -198,7 +218,7 @@ class _LoginState extends State<Login> {
                                                 jsonDecode(response.body))),
                                         authBloc.updateCookie(response),
                                         if (!UserAuth.fromJson(
-                                                    jsonDecode(response.body))
+                                                jsonDecode(response.body))
                                             .user
                                             .nativeUpdated)
                                           {

@@ -22,9 +22,16 @@ handleCountryUpdate(int countryCode, dynamic handleChange, UserAuth userAuth) {
 }
 
 class _LangFormState extends State<LangForm> {
-  int _countryCode = 840;
-  String _nativeLanguage = 'en';
-  String _learningLanguage = 'en';
+  int _countryCode = 0;
+  String _nativeLanguage = '';
+  String _learningLanguage = '';
+
+  bool validateForm() {
+    if (_countryCode != 0 && _nativeLanguage != '' && _learningLanguage != '') {
+      return true;
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +58,10 @@ class _LangFormState extends State<LangForm> {
                   child: GestureDetector(
                       onPanUpdate: (details) {
                         if (details.delta.dx < 0) {
-                          // swiping in left direction
-                          onboardingBloc.handleOnboardingChange(1);
+                          if (validateForm()) {
+                            // swiping in left direction
+                            onboardingBloc.handleOnboardingChange(1);
+                          }
                         } else {
                           onboardingBloc.handleOnboardingChange(0);
                         }
@@ -82,10 +91,10 @@ class _LangFormState extends State<LangForm> {
                             Container(
                               height: 200,
                               child: Text(
-                                "${AppLocalizations.of(context).trans('form.home_country')}",
+                                "${AppLocalizations.of(context).trans('form.tell_us_about_you')}",
                                 style: TextStyle(
                                     fontFamily: 'Electrolize',
-                                    fontSize: 40,
+                                    fontSize: 30,
                                     fontWeight: FontWeight.bold,
                                     color: basicTheme().backgroundColor),
                                 textAlign: TextAlign.center,
@@ -93,25 +102,29 @@ class _LangFormState extends State<LangForm> {
                               padding: EdgeInsets.all(50),
                             ),
                             Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Text(
+                                  AppLocalizations.of(context)
+                                      .trans('form.home_country'),
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize',
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: basicTheme().backgroundColor)),
+                            ),
+                            Padding(
                               padding: EdgeInsets.only(left: 30.0, right: 30),
                               child: FormField(
                                 builder: (FormFieldState<int> state) {
                                   return InputDecorator(
                                     decoration: InputDecoration(
-                                        labelText: AppLocalizations.of(context)
-                                            .trans('profile.country'),
-                                        alignLabelWithHint: true,
-                                        labelStyle: TextStyle(
-                                          fontFamily: 'Electrolize',
-                                          fontSize: 20,
-                                          color: basicTheme().backgroundColor,
-                                        ),
                                         border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(5.0))),
                                     child: DropdownButtonHideUnderline(
                                       child: DropdownButton<int>(
-                                        hint: Text(
+                                        hint: Center(
+                                            child: Text(
                                           AppLocalizations.of(context)
                                               .trans('profile.country'),
                                           style: TextStyle(
@@ -121,8 +134,10 @@ class _LangFormState extends State<LangForm> {
                                             color: basicTheme().backgroundColor,
                                           ),
                                           textAlign: TextAlign.center,
-                                        ),
-                                        value: _countryCode,
+                                        )),
+                                        value: _countryCode == 0
+                                            ? null
+                                            : _countryCode,
                                         isDense: true,
                                         isExpanded: true,
                                         items: countriesList
@@ -161,26 +176,30 @@ class _LangFormState extends State<LangForm> {
                               ),
                             ),
                             Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Text(
+                                  AppLocalizations.of(context)
+                                      .trans('form.native_language'),
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize',
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: basicTheme().backgroundColor)),
+                            ),
+                            Padding(
                               padding: EdgeInsets.only(
                                   top: 10, left: 30.0, right: 30),
                               child: FormField(
                                   builder: (FormFieldState<String> state) {
                                 return InputDecorator(
                                   decoration: InputDecoration(
-                                      labelText: AppLocalizations.of(context)
-                                          .trans('profile.native_language'),
-                                      alignLabelWithHint: true,
-                                      labelStyle: TextStyle(
-                                        fontFamily: 'Electrolize',
-                                        fontSize: 20,
-                                        color: basicTheme().backgroundColor,
-                                      ),
                                       border: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(5.0))),
                                   child: DropdownButtonHideUnderline(
                                     child: DropdownButton<String>(
-                                      hint: Text(
+                                      hint: Center(
+                                          child: Text(
                                         AppLocalizations.of(context)
                                             .trans('profile.native_language'),
                                         style: TextStyle(
@@ -190,8 +209,10 @@ class _LangFormState extends State<LangForm> {
                                           color: basicTheme().backgroundColor,
                                         ),
                                         textAlign: TextAlign.center,
-                                      ),
-                                      value: _nativeLanguage,
+                                      )),
+                                      value: _nativeLanguage == ''
+                                          ? null
+                                          : _nativeLanguage,
                                       isDense: true,
                                       isExpanded: true,
                                       items: nativeLangList
@@ -229,26 +250,30 @@ class _LangFormState extends State<LangForm> {
                               }),
                             ),
                             Padding(
+                              padding: EdgeInsets.all(10),
+                              child: Text(
+                                  AppLocalizations.of(context)
+                                      .trans('form.learning_language'),
+                                  style: TextStyle(
+                                      fontFamily: 'Electrolize',
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.bold,
+                                      color: basicTheme().backgroundColor)),
+                            ),
+                            Padding(
                               padding: EdgeInsets.only(
                                   top: 10, left: 30.0, right: 30),
                               child: FormField(
                                   builder: (FormFieldState<String> state) {
                                 return InputDecorator(
                                   decoration: InputDecoration(
-                                      labelText: AppLocalizations.of(context)
-                                          .trans('profile.learning_language'),
-                                      alignLabelWithHint: true,
-                                      labelStyle: TextStyle(
-                                        fontFamily: 'Electrolize',
-                                        fontSize: 20,
-                                        color: basicTheme().backgroundColor,
-                                      ),
                                       border: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(5.0))),
                                   child: DropdownButtonHideUnderline(
                                     child: DropdownButton<String>(
-                                      hint: Text(
+                                      hint: Center(
+                                          child: Text(
                                         AppLocalizations.of(context)
                                             .trans('profile.learning_language'),
                                         style: TextStyle(
@@ -258,8 +283,10 @@ class _LangFormState extends State<LangForm> {
                                           color: basicTheme().backgroundColor,
                                         ),
                                         textAlign: TextAlign.center,
-                                      ),
-                                      value: _learningLanguage,
+                                      )),
+                                      value: _learningLanguage == ''
+                                          ? null
+                                          : _learningLanguage,
                                       isDense: true,
                                       isExpanded: true,
                                       items: supportedLangList

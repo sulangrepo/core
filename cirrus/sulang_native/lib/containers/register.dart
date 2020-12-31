@@ -53,18 +53,24 @@ class _Register extends State<Register> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
             Padding(
-                padding: EdgeInsets.only(top: 50),
-                child: CircleAvatar(
-                  radius: 60,
-                  backgroundColor: basicTheme().backgroundColor,
-                  child: ClipOval(
-                    child: SizedBox(
-                      width: 100,
-                      height: 100,
-                      child: Image.asset('images/logo.png'),
-                    ),
-                  ),
-                )),
+              padding: EdgeInsets.only(top: 50),
+              child: Hero(
+                tag: 'su-logo',
+                child: Material(
+                    color: Colors.transparent,
+                    child: CircleAvatar(
+                      radius: 60,
+                      backgroundColor: basicTheme().backgroundColor,
+                      child: ClipOval(
+                        child: SizedBox(
+                          width: 100,
+                          height: 100,
+                          child: Image.asset('images/logo.png'),
+                        ),
+                      ),
+                    )),
+              ),
+            ),
             Container(
               height: 200,
               child: Text(
@@ -114,81 +120,96 @@ class _Register extends State<Register> {
                   SizedBox(
                     height: 10,
                   ),
-                  Container(
-                    padding: EdgeInsets.all(5),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText:
-                              AppLocalizations.of(context).trans('label.email'),
-                          hintStyle: TextStyle(
-                            color: basicTheme().scaffoldBackgroundColor,
-                            fontFamily: 'Electrolize',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600,
-                          )),
-                      style: TextStyle(
-                        color: basicTheme().scaffoldBackgroundColor,
-                        fontFamily: 'Electrolize',
-                        fontSize: 20,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      controller: emailController,
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Container(
-                    padding: EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                        decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText: AppLocalizations.of(context)
-                              .trans('label.password'),
-                          hintStyle: TextStyle(
+                  Hero(
+                    tag: 'email-field',
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.all(5),
+                        decoration:
+                            BoxDecoration(color: Colors.white, boxShadow: [
+                          BoxShadow(
+                              color: Color.fromRGBO(143, 148, 251, 0.2),
+                              blurRadius: 20.0,
+                              offset: Offset(0, 10))
+                        ]),
+                        child: TextFormField(
+                          decoration: InputDecoration(
+                              contentPadding: EdgeInsets.only(left: 10),
+                              border: InputBorder.none,
+                              hintText: AppLocalizations.of(context)
+                                  .trans('label.email'),
+                              hintStyle: TextStyle(
+                                color: basicTheme().scaffoldBackgroundColor,
+                                fontFamily: 'Electrolize',
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              )),
+                          style: TextStyle(
                             color: basicTheme().scaffoldBackgroundColor,
                             fontFamily: 'Electrolize',
                             fontSize: 20,
                             fontWeight: FontWeight.w600,
                           ),
+                          controller: emailController,
                         ),
-                        style: TextStyle(
-                          color: basicTheme().scaffoldBackgroundColor,
-                          fontFamily: 'Electrolize',
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        controller: passwordController,
-                        obscureText: true,
-                        validator: (val) {
-                          if (val.length < 6) {
-                            _scaffoldKey.currentState.showSnackBar(SnackBar(
-                                backgroundColor: basicTheme().accentColor,
-                                content: ErrWidget(
-                                  errMessage:
-                                      'feedback.error.password_validation',
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Hero(
+                    tag: 'password-field',
+                    child: Material(
+                        color: Colors.transparent,
+                        child: Container(
+                          padding: EdgeInsets.all(8.0),
+                          decoration:
+                              BoxDecoration(color: Colors.white, boxShadow: [
+                            BoxShadow(
+                                color: Color.fromRGBO(143, 148, 251, 0.2),
+                                blurRadius: 20.0,
+                                offset: Offset(0, 10))
+                          ]),
+                          child: TextFormField(
+                              decoration: InputDecoration(
+                                contentPadding: EdgeInsets.only(left: 10),
+                                border: InputBorder.none,
+                                hintText: AppLocalizations.of(context)
+                                    .trans('label.password'),
+                                hintStyle: TextStyle(
+                                  color: basicTheme().scaffoldBackgroundColor,
+                                  fontFamily: 'Electrolize',
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
                                 ),
-                                duration: new Duration(seconds: 5)));
-                            return 'feedback.error.password_validation';
-                          } else {
-                            return null;
-                          }
-                        }),
+                              ),
+                              style: TextStyle(
+                                color: basicTheme().scaffoldBackgroundColor,
+                                fontFamily: 'Electrolize',
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              controller: passwordController,
+                              obscureText: true,
+                              validator: (val) {
+                                if (val.length < 6) {
+                                  _scaffoldKey.currentState.showSnackBar(
+                                      SnackBar(
+                                          backgroundColor:
+                                              basicTheme().accentColor,
+                                          content: ErrWidget(
+                                            errMessage:
+                                                'feedback.error.password_validation',
+                                          ),
+                                          duration: new Duration(seconds: 5)));
+                                  return 'feedback.error.password_validation';
+                                } else {
+                                  return null;
+                                }
+                              }),
+                        )),
                   ),
                   SizedBox(
                     height: 30,
@@ -284,20 +305,20 @@ class _Register extends State<Register> {
                   FlatButton(
                     clipBehavior: Clip.antiAlias,
                     child: Container(
-                        child: Padding(
+                      child: Padding(
                           padding: EdgeInsets.only(top: 10),
                           child: Center(
-                      child: Text(
-                        '${AppLocalizations.of(context).trans('register.already_have_account')} ${AppLocalizations.of(context).trans('register.sign_in_here')}',
-                        style: TextStyle(
-                          fontSize: 20,
-                          color: basicTheme().backgroundColor,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'Electrolize',
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    )),
+                            child: Text(
+                              '${AppLocalizations.of(context).trans('register.already_have_account')} ${AppLocalizations.of(context).trans('register.sign_in_here')}',
+                              style: TextStyle(
+                                fontSize: 20,
+                                color: basicTheme().backgroundColor,
+                                fontWeight: FontWeight.w500,
+                                fontFamily: 'Electrolize',
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                          )),
                     ),
                     autofocus: true,
                     onPressed: () => {Navigator.pushNamed(context, '/login')},
