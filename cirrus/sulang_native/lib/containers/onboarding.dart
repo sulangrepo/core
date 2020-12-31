@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/blocs/onboarding_bloc.dart';
 import 'package:sulang_native/containers/lang_form.dart';
+import 'package:sulang_native/containers/test.dart';
 import 'package:sulang_native/containers/welcome.dart';
 
 class OnBoardingPages extends StatefulWidget {

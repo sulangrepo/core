@@ -51,21 +51,19 @@ class _LoginState extends State<Login> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
-              Padding(
-              padding: EdgeInsets.only(top: 50),
-              child: 
-            CircleAvatar(
-              radius: 60,
-              backgroundColor: basicTheme().backgroundColor,
-              child: ClipOval(
-                child: SizedBox(
-                  width: 100,
-                  height: 100,
-                  child: Image.asset('images/logo.png'),
-                ),
-              ),
-            )
-            ),
+            Padding(
+                padding: EdgeInsets.only(top: 50),
+                child: CircleAvatar(
+                  radius: 60,
+                  backgroundColor: basicTheme().backgroundColor,
+                  child: ClipOval(
+                    child: SizedBox(
+                      width: 100,
+                      height: 100,
+                      child: Image.asset('images/logo.png'),
+                    ),
+                  ),
+                )),
             Container(
               height: 150,
               child: Text(
@@ -122,15 +120,15 @@ class _LoginState extends State<Login> {
                     ]),
                     child: TextFormField(
                       decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText: AppLocalizations.of(context)
-                              .trans('label.password'),
-                          hintStyle: TextStyle(
-                              color: basicTheme().scaffoldBackgroundColor,
-                              fontFamily: 'Electrolize',
-                              ),
-                              ),
+                        contentPadding: EdgeInsets.only(left: 10),
+                        border: InputBorder.none,
+                        hintText: AppLocalizations.of(context)
+                            .trans('label.password'),
+                        hintStyle: TextStyle(
+                          color: basicTheme().scaffoldBackgroundColor,
+                          fontFamily: 'Electrolize',
+                        ),
+                      ),
                       style: TextStyle(
                         color: basicTheme().scaffoldBackgroundColor,
                         fontFamily: 'Electrolize',
@@ -199,8 +197,21 @@ class _LoginState extends State<Login> {
                                             UserAuth.fromJson(
                                                 jsonDecode(response.body))),
                                         authBloc.updateCookie(response),
-                                        Navigator.pushNamed(context, '/home',
-                                            arguments: "")
+                                        if (!UserAuth.fromJson(
+                                                    jsonDecode(response.body))
+                                            .user
+                                            .nativeUpdated)
+                                          {
+                                            Navigator.pushNamed(
+                                                context, '/onboarding',
+                                                arguments: "")
+                                          }
+                                        else
+                                          {
+                                            Navigator.pushNamed(
+                                                context, '/home',
+                                                arguments: "")
+                                          }
                                       }
                                     else
                                       {

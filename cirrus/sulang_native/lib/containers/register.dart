@@ -284,7 +284,9 @@ class _Register extends State<Register> {
                   FlatButton(
                     clipBehavior: Clip.antiAlias,
                     child: Container(
-                        child: Center(
+                        child: Padding(
+                          padding: EdgeInsets.only(top: 10),
+                          child: Center(
                       child: Text(
                         '${AppLocalizations.of(context).trans('register.already_have_account')} ${AppLocalizations.of(context).trans('register.sign_in_here')}',
                         style: TextStyle(
@@ -296,6 +298,7 @@ class _Register extends State<Register> {
                         textAlign: TextAlign.center,
                       ),
                     )),
+                    ),
                     autofocus: true,
                     onPressed: () => {Navigator.pushNamed(context, '/login')},
                   )

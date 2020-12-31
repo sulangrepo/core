@@ -122,13 +122,14 @@ class _ExploreState extends State<Explore> {
     final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
     final SingleCardBloc singleCardBloc = Provider.of<SingleCardBloc>(context);
 
-    if (!userBloc.userAuth.user.studiesVerified) {
-      Navigator.pushNamed(context, '/onboarding');
-    }
     return Scaffold(
       body: FutureBuilder(
         future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
         builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (!userBloc.userAuth.user.nativeUpdated) {
+            Navigator.pushNamed(context, '/onboarding');
+            return Container();
+          }
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.data == null) {
               return Container(
@@ -136,9 +137,6 @@ class _ExploreState extends State<Explore> {
                   child: SulangProgressIndicator(),
                 ),
               );
-            }
-            if (!userBloc.userAuth.user.nativeUpdated) {
-              return Container();
             } else {
               return CustomScrollView(slivers: [
                 SliverFillRemaining(
