@@ -4,8 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/onboarding_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/components/bouncing_button.dart';
-import 'package:sulang_native/containers/constants.dart';
 import 'package:sulang_native/theme/light.dart';
 
 class Welcome extends StatefulWidget {

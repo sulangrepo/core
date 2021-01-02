@@ -1,7 +1,12 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:http/http.dart';
 import 'package:provider/provider.dart';
+import 'package:sulang_native/api/user_api.dart';
 import 'package:sulang_native/app_localizations.dart';
+import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/onboarding_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/error_widget.dart';
@@ -9,6 +14,8 @@ import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/containers/helpers.dart';
 import 'package:sulang_native/models/countries_list.dart';
 import 'package:sulang_native/models/languages_list.dart';
+import 'package:sulang_native/models/updatable_user_attributes.dart';
+import 'package:sulang_native/models/user.dart';
 import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 
@@ -33,9 +40,19 @@ class _LangFormState extends State<LangForm> {
     }
     return false;
   }
+  
+  // updateuserAuth updates user's attributes notifies other listeners via blocs
+  void updateUserAuth(Response response, UserBloc userBloc, OnBoardingBloc onboardingBloc) {
+    User updated = User.fromJson(jsonDecode(response.body));
+    UserAuth uAuth = userBloc.userAuth;
+    uAuth.user = updated;
+    userBloc.handleUserAuthChange(uAuth);
+    onboardingBloc.handleOnboardingChange(2);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
     final OnBoardingBloc onboardingBloc = Provider.of<OnBoardingBloc>(context);
     final String assetName = 'images/living_the_life.svg';
@@ -61,24 +78,46 @@ class _LangFormState extends State<LangForm> {
                 return Container(
                   child: GestureDetector(
                       onPanUpdate: (details) {
+                        // swiping in left direction
                         if (details.delta.dx < 0) {
+                          // if valid perform update
                           if (validateForm()) {
-                            // swiping in left direction
-                            onboardingBloc.handleOnboardingChange(1);
-                          }
-                          else {
-                            var errMsg = 'feedback.error.missing_country';
+                            UpdatableUserAttributes update =
+                                UpdatableUserAttributes();
+                            int userId = userBloc.userAuth.user.id;
+                            update.id = userId;
+                            update.country = _countryCode;
+                            update.learning = <String>[_learningLanguage];
+                            update.native = _nativeLanguage;
+                            update.nativeUpdated = true;
+                            update.studiesVerified = true;
+                            updateUser(userBloc.userAuth.xsrf, authBloc.cookie,
+                                    update)
+                                .then((response) => {
+                                      print('invoking response calback 1'),
+                                      getUser(userBloc.userAuth.xsrf,
+                                              authBloc.cookie, userId)
+                                          .then((response) => {
+                                                print('invoking response calback 2'),
+                                                // TODO: figure out how to update auth with just userInfo
+                                                updateUserAuth(response, userBloc, onboardingBloc),                                            
+                                              })
+                                    });
+                          } else {
+                            var errMsg =
+                                'feedback.error.missing_learning_language';
                             if (_nativeLanguage == '') {
                               errMsg = 'feedback.error.missing_native_language';
-                            } else if (_learningLanguage == '') {
-                             errMsg = 'feedback.error.missing_learning_language'; 
                             }
-                             _scaffoldKey.currentState.showSnackBar(SnackBar(
-                              backgroundColor: basicTheme().accentColor,
-                              content: ErrWidget(
-                                errMessage: errMsg,                                 
-                              ),
-                              duration: new Duration(seconds: 5)));
+                            if (_countryCode == 0) {
+                              errMsg = 'feedback.error.missing_country';
+                            }
+                            _scaffoldKey.currentState.showSnackBar(SnackBar(
+                                backgroundColor: basicTheme().accentColor,
+                                content: ErrWidget(
+                                  errMessage: errMsg,
+                                ),
+                                duration: new Duration(seconds: 5)));
                           }
                         } else {
                           onboardingBloc.handleOnboardingChange(0);

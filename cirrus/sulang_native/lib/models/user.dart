@@ -33,19 +33,19 @@ class User {
         this.suspended,
         this.wordFlipGamesRemaining,
         this.audioPlays,
-        this.wordActions,
+        // this.wordActions,
     });
 
-    Id id;
+    int id;
     String fbUserId;
     String fbAccessToken;
     String googleUserId;
-    Id age;
-    Id country;
+    int age;
+    int country;
     String email;
     bool emailUnsubscribed;
     String passwordHash;
-    Id passwordSerial;
+    int passwordSerial;
     bool studiesVerified;
     bool premium;
     String gender;
@@ -57,21 +57,19 @@ class User {
     bool s3ProfileImage;
     String profileImage;
     bool suspended;
-    Id wordFlipGamesRemaining;
+    int wordFlipGamesRemaining;
     AudioPlays audioPlays;
-    List<WordAction> wordActions;
+    // List<WordAction> wordActions;
 
     factory User.fromJson(Map<String, dynamic> json) => User(
-        id: Id.fromJson(json["_id"]),
+        id: json["id"],
         fbUserId: json["fbUserId"],
         fbAccessToken: json["fbAccessToken"],
         googleUserId: json["googleUserId"],
-        age: Id.fromJson(json["age"]),
-        country: Id.fromJson(json["country"]),
+        age: json["age"],
+        country: json["country"],
         email: json["email"],
         emailUnsubscribed: json["emailUnsubscribed"],
-        passwordHash: json["passwordHash"],
-        passwordSerial: Id.fromJson(json["passwordSerial"]),
         studiesVerified: json["studiesVerified"],
         premium: json["premium"],
         gender: json["gender"],
@@ -83,26 +81,26 @@ class User {
         s3ProfileImage: json["s3ProfileImage"],
         profileImage: json["profileImage"],
         suspended: json["suspended"],
-        wordFlipGamesRemaining: Id.fromJson(json["wordFlipGamesRemaining"]),
+        wordFlipGamesRemaining: json["wordFlipGamesRemaining"],
         audioPlays: AudioPlays.fromJson(json["audioPlays"]),
-        wordActions: List<WordAction>.from(json["wordActions"].map((x) => WordAction.fromJson(x))),
+        // wordActions: List<WordAction>.from(json["wordActions"].map((x) => WordAction.fromJson(x))),
     );
 
     Map<String, dynamic> toJson() => {
-        "_id": id.toJson(),
+        "id": id,
         "fbUserId": fbUserId,
         "fbAccessToken": fbAccessToken,
         "googleUserId": googleUserId,
-        "age": age.toJson(),
-        "country": country.toJson(),
+        "age": age,
+        "country": country,
         "email": email,
         "emailUnsubscribed": emailUnsubscribed,
         "passwordHash": passwordHash,
-        "passwordSerial": passwordSerial.toJson(),
+        "passwordSerial": passwordSerial,
         "studiesVerified": studiesVerified,
         "premium": premium,
         "gender": gender,
-        "learning": List<dynamic>.from(learning.map((x) => x)),
+        "learning": List<String>.from(learning.map((x) => x)),
         "native": native,
         "nativeUpdated": nativeUpdated,
         "name": name,
@@ -110,45 +108,28 @@ class User {
         "s3ProfileImage": s3ProfileImage,
         "profileImage": profileImage,
         "suspended": suspended,
-        "wordFlipGamesRemaining": wordFlipGamesRemaining.toJson(),
+        "wordFlipGamesRemaining": wordFlipGamesRemaining,
         "audioPlays": audioPlays.toJson(),
-        "wordActions": List<dynamic>.from(wordActions.map((x) => x.toJson())),
+        // "wordActions": List<dynamic>.from(wordActions.map((x) => x.toJson())),
     };
 }
-
-class Id {
-    Id({
-        this.numberLong,
-    });
-
-    String numberLong;
-
-    factory Id.fromJson(Map<String, dynamic> json) => Id(
-        numberLong: json["\u0024numberLong"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "\u0024numberLong": numberLong,
-    };
-}
-
 class AudioPlays {
     AudioPlays({
         this.plays,
         this.timestamp,
     });
 
-    Id plays;
-    Timestamp timestamp;
+    int plays;
+    DateTime timestamp;
 
     factory AudioPlays.fromJson(Map<String, dynamic> json) => AudioPlays(
-        plays: Id.fromJson(json["plays"]),
-        timestamp: Timestamp.fromJson(json["timestamp"]),
+        plays: json["plays"],
+        timestamp: DateTime.parse(json["timestamp"]),
     );
 
     Map<String, dynamic> toJson() => {
-        "plays": plays.toJson(),
-        "timestamp": timestamp.toJson(),
+        "plays": plays,
+        "timestamp": timestamp.toIso8601String(),
     };
 }
 
@@ -176,18 +157,18 @@ class WordAction {
     });
 
     int mastery;
-    Id wordId;
+    int wordId;
     bool favorited;
 
     factory WordAction.fromJson(Map<String, dynamic> json) => WordAction(
         mastery: json["mastery"],
-        wordId: Id.fromJson(json["wordId"]),
+        wordId: json["wordId"],
         favorited: json["favorited"],
     );
 
     Map<String, dynamic> toJson() => {
         "mastery": mastery,
-        "wordId": wordId.toJson(),
+        "wordId": wordId,
         "favorited": favorited,
     };
 }
