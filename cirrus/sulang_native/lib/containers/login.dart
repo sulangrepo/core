@@ -220,7 +220,10 @@ class _LoginState extends State<Login> {
                                         if (!UserAuth.fromJson(
                                                 jsonDecode(response.body))
                                             .user
-                                            .nativeUpdated)
+                                            .nativeUpdated || !UserAuth.fromJson(
+                                                jsonDecode(response.body))
+                                            .user
+                                            .studiesVerified)
                                           {
                                             Navigator.pushNamed(
                                                 context, '/onboarding',

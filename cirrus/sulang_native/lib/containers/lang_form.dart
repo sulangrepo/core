@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/onboarding_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/error_widget.dart';
 import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/containers/helpers.dart';
 import 'package:sulang_native/models/countries_list.dart';
@@ -42,7 +43,10 @@ class _LangFormState extends State<LangForm> {
       assetName,
       semanticsLabel: 'living_the_life.svg',
     );
+    final GlobalKey<ScaffoldState> _scaffoldKey =
+        new GlobalKey<ScaffoldState>();
     return Scaffold(
+        key: _scaffoldKey,
         body: FutureBuilder(
             future: Future.wait([
               generateCountriesList(context),
@@ -61,6 +65,20 @@ class _LangFormState extends State<LangForm> {
                           if (validateForm()) {
                             // swiping in left direction
                             onboardingBloc.handleOnboardingChange(1);
+                          }
+                          else {
+                            var errMsg = 'feedback.error.missing_country';
+                            if (_nativeLanguage == '') {
+                              errMsg = 'feedback.error.missing_native_language';
+                            } else if (_learningLanguage == '') {
+                             errMsg = 'feedback.error.missing_learning_language'; 
+                            }
+                             _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: errMsg,                                 
+                              ),
+                              duration: new Duration(seconds: 5)));
                           }
                         } else {
                           onboardingBloc.handleOnboardingChange(0);
