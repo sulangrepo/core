@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
@@ -32,48 +30,54 @@ class _ExploreState extends State<Explore> {
             assetName,
             semanticsLabel: imagePath,
           );
-          if (category == targetCategory)
-            return Card(
-              color: basicTheme().cardColor,
-              child: InkWell(
-                splashColor: Colors.blue.withAlpha(30),
-                onTap: () => {
-                  SingleCardBloc().handleSingleCardChange(snapshot.data[index]),
-                  Navigator.pushNamed(context, "/card",
-                      arguments: snapshot.data[index])
-                },
-                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                  Row(
-                    children: [
-                      Container(
-                          width: 100,
-                          child: Center(
-                            child: Text(
-                              snapshot.data[index].en.word,
-                              overflow: TextOverflow.fade,
-                              style: TextStyle(
-                                fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor,
-                              ),
+          if (category == targetCategory) {
+            return 
+            Hero(
+                tag: 'word-card-${snapshot.data[index].id}',
+                  child: Card(
+                    color: basicTheme().cardColor,
+                    child: InkWell(
+                      splashColor: Colors.blue.withAlpha(30),
+                      onTap: () => {
+                        SingleCardBloc()
+                            .handleSingleCardChange(snapshot.data[index]),
+                        Navigator.pushNamed(context, "/card",
+                            arguments: snapshot.data[index])
+                      },
+                      child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                    width: 100,
+                                    child: Center(
+                                      child: Text(
+                                        snapshot.data[index].en.word,
+                                        overflow: TextOverflow.fade,
+                                        style: TextStyle(
+                                          fontFamily: 'Electrolize',
+                                          color: basicTheme().backgroundColor,
+                                        ),
+                                      ),
+                                    )),
+                              ],
                             ),
-                          )),
-                    ],
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Container(
-                        child: svg,
-                        width: 20,
-                      ),
-                    ],
-                  ),
-                ]),
-              ),
-            );
-          else {
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Container(
+                                  child: svg,
+                                  width: 20,
+                                ),
+                              ],
+                            ),
+                          ]),
+                    ),                  
+                ));
+         } else {
             return Container();
           }
         },

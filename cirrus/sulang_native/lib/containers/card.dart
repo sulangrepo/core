@@ -51,7 +51,11 @@ class SingleCardView extends StatelessWidget {
               ]),
         ),
         child: Center(
-          child: Card(
+          child: Hero(
+            tag: 'word-card-${data.id}',
+            child: Material(
+              color: Colors.transparent,
+              child: Card(
             child: Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.max,
@@ -109,6 +113,8 @@ class SingleCardView extends StatelessWidget {
               ),
             ),
           ),
+            ),
+        ),
         ),
         // ]),
       ),

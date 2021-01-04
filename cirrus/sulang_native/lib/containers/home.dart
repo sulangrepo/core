@@ -26,7 +26,10 @@ class Home extends StatelessWidget {
           child:
               TopNavBar(title: retrieveRouteNameFromIndex(navBloc.navIndex))),
       body: _children[navBloc.navIndex], // new
-      bottomNavigationBar: BottomNavBar(),
+      bottomNavigationBar: Hero(
+        tag: 'bottom-nav',
+        child: BottomNavBar(),
+      ),
     );
   }
 }
