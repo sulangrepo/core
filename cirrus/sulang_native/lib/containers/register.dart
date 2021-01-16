@@ -231,7 +231,7 @@ class _Register extends State<Register> {
                         ),
                         child: Center(
                           child: Text(
-                            AppLocalizations.of(context).trans('profile.name'),
+                            AppLocalizations.of(context).trans('form.lets_go'),
                             style: TextStyle(
                               fontSize: 22,
                               color: Colors.white,
@@ -282,7 +282,7 @@ class _Register extends State<Register> {
                                             UserAuth.fromJson(
                                                 jsonDecode(response.body))),
                                         authBloc.updateCookie(response),
-                                        Navigator.pushNamed(
+                                        Navigator.pushReplacementNamed(
                                             context, '/onboarding')
                                       }
                                     else

@@ -218,20 +218,21 @@ class _LoginState extends State<Login> {
                                                 jsonDecode(response.body))),
                                         authBloc.updateCookie(response),
                                         if (!UserAuth.fromJson(
-                                                jsonDecode(response.body))
-                                            .user
-                                            .nativeUpdated || !UserAuth.fromJson(
-                                                jsonDecode(response.body))
-                                            .user
-                                            .studiesVerified)
+                                                    jsonDecode(response.body))
+                                                .user
+                                                .nativeUpdated ||
+                                            !UserAuth.fromJson(
+                                                    jsonDecode(response.body))
+                                                .user
+                                                .studiesVerified)
                                           {
-                                            Navigator.pushNamed(
+                                            Navigator.pushReplacementNamed(
                                                 context, '/onboarding',
                                                 arguments: "")
                                           }
                                         else
                                           {
-                                            Navigator.pushNamed(
+                                            Navigator.pushReplacementNamed(
                                                 context, '/home',
                                                 arguments: "")
                                           }

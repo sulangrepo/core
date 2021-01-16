@@ -7,11 +7,12 @@ import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/bottom_navigation_bar.dart';
 import 'package:sulang_native/components/top_navigation_bar.dart';
 import 'package:sulang_native/containers/helpers.dart';
+import 'package:sulang_native/models/card.dart';
 import 'package:sulang_native/models/card_set.dart';
 import 'package:sulang_native/theme/light.dart';
 
 class SingleCardView extends StatelessWidget {
-  final CardSet data;
+  final CardData data;
   SingleCardView({
     Key key,
     @required this.data,
