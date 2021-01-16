@@ -10,10 +10,8 @@ import (
 	"github.com/sulangrepo/core/nimbus/internal/config"
 )
 
-var version = ""
-
 // NewAPIServer exported
-func NewAPIServer() *gin.Engine {
+func NewAPIServer(version string) *gin.Engine {
 	r := gin.New()
 	r.Use(cors.New(cors.Config{
 		MaxAge:           time.Hour,
