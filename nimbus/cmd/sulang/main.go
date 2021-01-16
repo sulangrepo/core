@@ -15,6 +15,8 @@ import (
 	sulang "github.com/sulangrepo/core/nimbus/internal/server"
 )
 
+var version = "DEV"
+
 func main() {
 	var server *gin.Engine
 
@@ -45,7 +47,7 @@ func main() {
 	}
 	cancel2()
 
-	server = sulang.NewAPIServer()
+	server = sulang.NewAPIServer("")
 
 	var l net.Listener
 
