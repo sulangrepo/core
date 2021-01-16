@@ -48,7 +48,7 @@ func main() {
 	}
 	cancel2()
 
-	server = sulang.NewAPIServer("")
+	server = sulang.NewAPIServer(version)
 
 	var l net.Listener
 
