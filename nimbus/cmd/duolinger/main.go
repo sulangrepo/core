@@ -12,13 +12,16 @@ import (
 )
 
 var (
-	runWordInjector          = true
+	seedWords                = false
+	generateMasterListJSON   = false
+	generateMasterListCSV    = true
+	runWordCSVGenerator      = false
+	generateEmailCSV         = false
 	runRomajiUpdater         = false
 	runFavoriteCountRestorer = false
-	runEmailGatherer         = false
 	targetLanguage           = "zh_s"
 	inputJSONFileName        = "input.json"
-	originalJSONFileName     = "data.json"
+	defaultDataJSONFileName  = "masterlist.json"
 )
 
 func main() {
@@ -42,30 +45,51 @@ func main() {
 	sess := mongodb.NewSession()
 	defer sess.Close()
 
-	if runWordInjector {
-		if err := utils.SeedWords(sess); err != nil {
-			logger.Debug("Error in SeedWords handler (%s), exiting...", err.Error())
+	if generateMasterListJSON {
+		if err := utils.ProduceMasterJSONFileFromStructs(sess, ""); err != nil {
+			logger.Debug("Error in ProduceMasterJSONFileFromStructs (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if generateMasterListCSV {
+		if err := utils.GenerateMasterListCSVFromDatabase(sess, ""); err != nil {
+			logger.Debug("Error in GenerateMasterListCSVFromDatabase (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if seedWords {
+		if err := utils.SeedWords(sess, defaultDataJSONFileName); err != nil {
+			logger.Debug("Error in SeedWords (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runRomajiUpdater {
-		if err := utils.UpdateJSONRomaji(sess, originalJSONFileName, inputJSONFileName, targetLanguage); err != nil {
-			logger.Debug("Error in UpdateJSONRomaji handler (%s), exiting...", err.Error())
+		if err := utils.UpdateJSONRomaji(sess, defaultDataJSONFileName, inputJSONFileName, targetLanguage); err != nil {
+			logger.Debug("Error in UpdateJSONRomaji (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runFavoriteCountRestorer {
-		if err := utils.RestoreWordFavoriteCounts(sess, originalJSONFileName, inputJSONFileName); err != nil {
-			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
+		if err := utils.RestoreWordFavoriteCounts(sess, defaultDataJSONFileName, inputJSONFileName); err != nil {
+			logger.Debug("Error in RestoreWordFavoriteCounts (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
-	if runEmailGatherer {
-		if err := utils.RetrieveUserEmailsAndWriteCSV(sess); err != nil {
-			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
+	if generateEmailCSV {
+		if err := utils.RetrieveUserEmailsAndWriteCSV(sess, ""); err != nil {
+			logger.Debug("Error in RetrieveUserEmailsAndWriteCSV (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runWordCSVGenerator {
+		if err := utils.RetrieveChineseEnglishContentAndWriteCSV(sess, ""); err != nil {
+			logger.Debug("Error in RetrieveChineseEnglishContentAndWriteCSV (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
