@@ -15,7 +15,8 @@ import (
 	sulang "github.com/sulangrepo/core/nimbus/internal/server"
 )
 
-var version = "DEV"
+// go build -ldflags "-X main.version=1.0.0"
+var version = "DEVEL"
 
 func main() {
 	var server *gin.Engine
