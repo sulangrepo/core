@@ -114,9 +114,9 @@ export const ContextProvider = withRouter(
             try {
                 const wordSet = await wordsAPI.fetchWordsWithFilter();
                 if (wordSet.status === 200) {
-                    const shuffled = shuffleArray(wordSet.data);
-                    setfilteredCardData(shuffled);
-                    setCardData(shuffleArray(wordSet.data));
+                    // const shuffled = shuffleArray(wordSet.data);
+                    setfilteredCardData(wordSet.data);
+                    setCardData(wordSet.data);
                 }
             } catch (error) {
                 // TODO: do not request when logged out

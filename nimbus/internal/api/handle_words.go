@@ -5,12 +5,20 @@ import (
 	"strconv"
 	"strings"
 
+	"sort"
+
 	"github.com/gin-gonic/gin"
 	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/config"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 )
+
+type ByPremium []mongodb.Word
+
+func (a ByPremium) Len() int           { return len(a) }
+func (a ByPremium) Less(i, j int) bool { return a[i].Premium != a[j].Premium }
+func (a ByPremium) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
 
 // CreateUserWord is an API we aren't exposing yet.
 func CreateUserWord(ctx *gin.Context) {
@@ -168,6 +176,7 @@ func FindWordsByFilter(ctx *gin.Context) {
 			}
 			adjws = append(adjws, word)
 		}
+		sort.Sort(ByPremium(adjws))
 		api_helper.SendRequestedObject(ctx, adjws)
 		return
 	}
