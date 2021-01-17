@@ -277,6 +277,13 @@ export const Card: React.FC<CardProps> = (props: CardProps) => {
                     <img
                         className={(cardData.premium && appContext.state.userInfo && appContext.state.userInfo.premium) || !cardData.premium ? 'icon' : 'icon greyscale'}
                         alt="word-logo"
+                        onClick={() => {
+                            ReactGA.event({
+                                category: `Card Details ${cardData.en.word}`,
+                                action  : `User clicked card detils for ${cardData.en.word}.`,
+                            });
+                            history.push(`/explore/${cardData.id}`);
+                        }}
                         src={cardData.image}
                     />
                     { cardData.premium && appContext.state.userInfo && appContext.state.userInfo.premium
@@ -315,6 +322,7 @@ export const Card: React.FC<CardProps> = (props: CardProps) => {
                                             category: `Card Details ${cardData.en.word}`,
                                             action  : `User clicked card detils for ${cardData.en.word}.`,
                                         });
+
                                         return showCardDetails(cardData.id);
                                     }}
                                     className="forward-label"
@@ -363,6 +371,27 @@ export const Card: React.FC<CardProps> = (props: CardProps) => {
                                                 }}
                                                 className="forward-label"
                                             />
+                                        </>
+                                    )
+                                }
+                                {
+                                    appContext.state.userInfo && !appContext.state.userInfo.premium && cardData.premium
+                                    && (
+                                        <>
+                                            <NavLink
+                                                to="/subscription"
+                                                onClick={() => {
+                                                    ReactGA.event({
+                                                        category: `Card Premium ${cardData.en.word}`,
+                                                        action  : `User clicked premium navlink for ${cardData.en.word}.`,
+                                                    });
+                                                }}
+                                            >
+                                                <div
+                                                    className="no-access-message"
+                                                >{trans('card_details.premium')}
+                                                </div>
+                                            </NavLink>
                                         </>
                                     )
                                 }
