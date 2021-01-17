@@ -58,7 +58,7 @@
             .form-details {
                 padding: 5vh 1vh;
                 font-weight: 600;
-                font-size: 25px;
+                font-size: $small-text;
                 color: $base-grey;
                 @media screen and (max-width: $mobile-break) {
                     text-align: center;
@@ -115,10 +115,10 @@
             .native-language,
             .learning-language {
                 padding: 10px 50px;
-                font-size: 30px;
+                font-size: $small-text;
                 @media screen and (max-width: $mobile-break) {
                     padding: 10px 5px;
-                    font-size: 25px;
+                    text-align: center;
                 }
             }
         }
