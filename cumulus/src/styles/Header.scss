@@ -58,7 +58,7 @@
 
 .nav-button {
     text-decoration: none;
-    font-size: 18px;
+    font-size: $small-text;
     font-family: $base-font;
     border: 2px solid $base-background;
     box-shadow: $header-box-shadow;
@@ -162,7 +162,7 @@ a:hover {
     border: none;
     max-height: 28px;
     .share-icon {
-        font-size: 18px;
+        font-size: $small-text;
     }
 }
 

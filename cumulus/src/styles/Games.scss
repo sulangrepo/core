@@ -22,7 +22,7 @@
         }
         .select-game-title {
             font-family: $base-font;
-            font-size: 80px;
+            font-size: $desktop-header-text;
             color: $base-navy;
             font-weight: 800;
             @media screen and (max-width: $mobile-break) {
@@ -322,7 +322,7 @@
         font-weight: 600;
         font-family: $base-font;
         color: $stripe;
-        font-size: 18px;
+        font-size: $small-text;
     }
     .settings-wrapper,
     .settings-wrapper-dark {
@@ -711,7 +711,7 @@
                     }
                 }
                 .word-text-learning {
-                    font-size: 18px;
+                    font-size: $small-text;
                     margin-top: 5px;
                     padding-top: 5px;
                     @media screen and (max-width: $tablet-break) {

@@ -78,7 +78,7 @@
         .join-today-button,
         .purchase-button {
             border: none;
-            font-size: 20px;
+            font-size: $small-text;
             font-family: $base-font;
             padding: 15px 3vw;
             margin-top: 8px;
@@ -122,14 +122,14 @@
         top: 150px;
         .slogan {
             font-family: $base-font;
-            font-size: 90px;
+            font-size: $desktop-header-text;
             width: 100vw;
             padding: 0 10px;
             font-weight: 800;
             color: $base-grey;
             @media screen and (max-width: $mobile-break) {
                 font-weight: 1000;
-                font-size: 30px;
+                font-size: $mobile-header-text;
             }
         }
         .link-wrapper {
@@ -141,7 +141,7 @@
         }
         .company-catchphrase {
             padding-bottom: 7vh;
-            font-size: 30px;
+            font-size: $small-text;
             font-family: $base-font;
             @media screen and (max-width: $mobile-break) {
                 padding: 10px 10vw 5vh 10vw;
@@ -159,7 +159,7 @@
             width: fit-content;
             padding: 10px 20px;
             font-weight: 600;
-            font-size: 18px;
+            font-size: $small-text;
             font-family: $base-font;
             cursor: pointer;
             @media screen and (max-width: $mobile-break) {
@@ -171,7 +171,7 @@
             color: #FAFAFA;
             transition: color 0.3s;
             touch-action: manipulation;
-            font-size: 18px;
+            font-size: $small-text;
             font-family: $base-font;
         }
         .field-wrapper {
@@ -226,7 +226,7 @@
         margin-left: 5vw;
         max-width: 1200px;
         font-weight: 400;
-        font-size: 23px;
+        font-size: $small-text;
         @media screen and (max-width: $mobile-break) {
             margin: 10px 10vw 5vh 10vw;
         }
@@ -343,7 +343,7 @@
             .info-description {
                 color: $base-grey;
                 margin: 5px 20px 10px 20px;
-                font-size: 20px;
+                font-size: $small-text;
             }
         }
     }
@@ -361,7 +361,7 @@
         z-index: 2;
         .about-sulang-title {
             color: $base-grey;
-            font-size: 50px;
+            font-size: $desktop-header-text;
             @media screen and (max-width: $mobile-break) {
                 font-size: 30px;
                 padding: 0 10px;
@@ -372,7 +372,7 @@
             justify-content: space-evenly;
             margin-top: 45px;
             display: flex;
-            font-size: 30px;
+            font-size: $small-text;
             @media screen and (max-width: $mobile-break) {
                 display: grid;
                 grid-template-columns: 1fr;
@@ -443,7 +443,7 @@
     }
     .user-quotes {
         font-family: $base-font;
-        font-size: 23px;
+        font-size: $small-text;
         color: $base-grey;
         text-align: center;
         display: flex;
