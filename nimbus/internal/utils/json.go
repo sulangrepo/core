@@ -3,6 +3,7 @@ package utils
 import (
 	"encoding/json"
 	"io/ioutil"
+	"sort"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
@@ -11,6 +12,12 @@ import (
 //
 // JSON -> Struct Methods
 //
+
+type ByEnglishWord []mongodb.Word
+
+func (a ByEnglishWord) Len() int           { return len(a) }
+func (a ByEnglishWord) Less(i, j int) bool { return a[i].EN.Word < a[j].EN.Word }
+func (a ByEnglishWord) Swap(i, j int)      { a[i], a[j] = a[j], a[i] }
 
 const (
 	defaultMasterListName = "masterlist.json"
@@ -32,6 +39,23 @@ func readJSONFileIntoUserDataset(inputJSONFile string) ([]mongodb.User, error) {
 	}
 
 	return userSet, nil
+}
+
+func readJSONFileIntoWordStruct(fn string) ([]mongodb.Word, error) {
+	inputFile, err := ioutil.ReadFile(fn)
+	if err != nil {
+		logger.Error("Failed to read JSON file: %s", err.Error())
+		return []mongodb.Word{}, err
+	}
+
+	var outputStruct []mongodb.Word
+	err = json.Unmarshal(inputFile, &outputStruct)
+	if err != nil {
+		logger.Error("Failed to unmarshall new JSON file: %s", err.Error())
+		return []mongodb.Word{}, err
+	}
+
+	return outputStruct, nil
 }
 
 func readJSONFilesIntoWordStructs(originalJSON, inputJSON string) ([]mongodb.Word, []mongodb.Word, error) {
@@ -75,12 +99,15 @@ func ProduceMasterJSONFileFromStructs(sess *mongodb.Session, outputFn string) er
 		return err
 	}
 
+	// sort by English word
+	sort.Sort(ByEnglishWord(words))
+
 	if outputFn == "" {
-		if err := toJSON(words, defaultMasterListName); err != nil {
+		if err := structToJSON(words, defaultMasterListName); err != nil {
 			return err
 		}
 	} else {
-		if err := toJSON(words, outputFn); err != nil {
+		if err := structToJSON(words, outputFn); err != nil {
 			return err
 		}
 	}

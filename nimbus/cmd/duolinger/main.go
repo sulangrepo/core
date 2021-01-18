@@ -12,16 +12,18 @@ import (
 )
 
 var (
-	seedWords                = false
-	generateMasterListJSON   = false
-	generateMasterListCSV    = true
-	runWordCSVGenerator      = false
-	generateEmailCSV         = false
-	runRomajiUpdater         = false
-	runFavoriteCountRestorer = false
-	targetLanguage           = "zh_s"
-	inputJSONFileName        = "input.json"
-	defaultDataJSONFileName  = "masterlist.json"
+	seedWords                 = false
+	generateMasterListJSON    = false
+	generateMasterListCSV     = false
+	runWordCSVGenerator       = false
+	generateEmailCSV          = false
+	runRomajiUpdater          = false
+	runChineseWordUpdater     = true
+	runFavoriteCountRestorer  = false
+	targetLanguage            = "zh_s"
+	inputJSONFileName         = "input.json"
+	defaultDataJSONFileName   = "masterlist.json"
+	defaultChineseCSVFileName = "chinese.csv"
 )
 
 func main() {
@@ -69,6 +71,13 @@ func main() {
 	if runRomajiUpdater {
 		if err := utils.UpdateJSONRomaji(sess, defaultDataJSONFileName, inputJSONFileName, targetLanguage); err != nil {
 			logger.Debug("Error in UpdateJSONRomaji (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runChineseWordUpdater {
+		if err := utils.UpdateChineseWordContent(sess, defaultChineseCSVFileName, defaultDataJSONFileName); err != nil {
+			logger.Debug("Error in UpdateChineseWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}

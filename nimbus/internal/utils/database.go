@@ -2,6 +2,8 @@ package utils
 
 import (
 	"errors"
+	"fmt"
+	"time"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
@@ -73,7 +75,7 @@ func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, la
 	logger.Debug("Size of original dataset: %d words.", len(originalSet))
 	logger.Debug("Size of original dataset: %d words.", len(newSet))
 
-	if err = toJSON(newSet, defaultOutputJSONFileName); err != nil {
+	if err = structToJSON(newSet, defaultOutputJSONFileName); err != nil {
 		return err
 	}
 
@@ -102,7 +104,7 @@ func RestoreWordFavoriteCounts(sess *mongodb.Session, originalJSONFile, inputJSO
 		newSet = append(newSet, uw)
 	}
 
-	if err = toJSON(newSet, defaultOutputJSONFileName); err != nil {
+	if err = structToJSON(newSet, defaultOutputJSONFileName); err != nil {
 		return err
 	}
 
@@ -126,6 +128,52 @@ func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
 
 		}
 
+	}
+
+	return nil
+}
+
+func UpdateChineseWordContent(sess *mongodb.Session, csvFile, masterListJSON string) error {
+	records, err := csvToStringArray(csvFile)
+	if err != nil {
+		return err
+	}
+
+	updatingSet, err := stringArrayToChineseWord(records)
+	if err != nil {
+		return err
+	}
+
+	masterListStructure, err := readJSONFileIntoWordStruct(masterListJSON)
+	if err != nil {
+		return err
+	}
+
+	if len(updatingSet) != len(masterListStructure) {
+		return fmt.Errorf("updatingSet not the same size as masterSet: %d vs. %d", len(updatingSet), len(masterListStructure))
+	}
+
+	var updated []mongodb.Word
+	updated = masterListStructure
+	for i, word := range masterListStructure {
+		// assumes we have access to the English + IDs
+		if word.ID != updatingSet[i].ID && word.EN.Word != updatingSet[i].EN.Word {
+			logger.Debug("Words are not the same (%s vs. %s) skipping...", word.EN.Word, updatingSet[i].EN.Word)
+			continue
+		}
+		word.ZHT.Word = updatingSet[i].ZHT.Word
+		word.ZHT.Definition = updatingSet[i].ZHT.Definition
+		word.ZHT.Romanji = updatingSet[i].ZHT.Romanji
+		word.ZHS.Word = updatingSet[i].ZHS.Word
+		word.ZHS.Definition = updatingSet[i].ZHS.Definition
+		word.ZHS.Romanji = updatingSet[i].ZHS.Romanji
+		updated[i] = word
+
+	}
+
+	now := time.Now().Format(time.RFC3339)
+	if err := structToJSON(updated, fmt.Sprintf("masterlist_%s.json", now)); err != nil {
+		return err
 	}
 
 	return nil

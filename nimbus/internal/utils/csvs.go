@@ -4,6 +4,7 @@ import (
 	"encoding/csv"
 	"fmt"
 	"os"
+	"sort"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
@@ -62,6 +63,8 @@ func RetrieveChineseEnglishContentAndWriteCSV(sess *mongodb.Session, outputFn st
 		return err
 	}
 
+	sort.Sort(ByEnglishWord(words))
+
 	var file *os.File
 	if outputFn == "" {
 		file, err = os.Create(defaultChineseEnOutputCSVName)
@@ -92,6 +95,7 @@ func RetrieveChineseEnglishContentAndWriteCSV(sess *mongodb.Session, outputFn st
 			word.ZHT.Romanji,
 			word.EN.Word,
 			word.EN.Definition,
+			fmt.Sprintf("%d", word.ID),
 		})
 
 		if err != nil {
