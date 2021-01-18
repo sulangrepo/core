@@ -209,8 +209,12 @@
         margin-bottom: 25px;
         text-align: center;
         @media screen and (max-width: $mobile-break) {
-            margin-top: 5vh;
-            font-size: 30px;
+            font-size: $medium-text;
+            a {
+                justify-content: center;
+                align-content: center;
+                margin: auto;
+            }
         }
     }
     .login-button {
