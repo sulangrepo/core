@@ -37,11 +37,6 @@ jobs:
         with:
           node-version: 12.x
 
-      - name: Remove cached node modules
-        working-directory: cumulus
-        run: |
-          git rm -r --cached node_modules
-
       - name: Install dependencies and create build
         working-directory: cumulus
         run: |
