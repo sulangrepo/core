@@ -1,9 +1,8 @@
-Before Release 1.0
-    Large
-        - Add Character emotions in Unsubscribe, Purchase, Correct/Incorrect
-        - New word actions
-            - Notes feature 
-            - Highlighting colors (card tagging)
+Large
+    - Add Character emotions in Unsubscribe, Purchase, Correct/Incorrect
+    - New word actions
+        - Notes feature 
+        - Highlighting colors (card tagging)
 
 Phase 1.1 (LATER)
     - Random
