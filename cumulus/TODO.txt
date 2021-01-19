@@ -5,13 +5,9 @@ Large
         - Highlighting colors (card tagging)
 
 Phase 1.1 (LATER)
-    - Random
     - Pagination
-    - X to go back
-    - New this week (header)
     - Allow retrieval of emails for updates
     - Generate flashcard of the day
-    - Show Rankings graph
     - Add phrases
     - Adjust word action logic to remove word action on unfavorite
     - Study time notifications
