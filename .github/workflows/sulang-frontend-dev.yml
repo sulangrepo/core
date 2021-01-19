@@ -37,8 +37,8 @@ jobs:
         with:
           node-version: 12.x
 
-      - name: "Remove cached node modules"
-        workingg-directory: cumulus
+      - name: Remove cached node modules
+        working-directory: cumulus
         run: |
           git rm -r --cached node_modules
 
