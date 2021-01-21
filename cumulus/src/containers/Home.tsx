@@ -3,8 +3,10 @@ import ReactGA from 'react-ga';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useHistory } from 'react-router-dom';
 import { ArrowBack, ArrowForward } from '@material-ui/icons';
+import { Helmet } from 'react-helmet';
 import { Context, context } from '../context/Context';
 import { FEEDBACKSET } from '../utils/Constants';
+
 const translation = require('../images/fluent.svg');
 const earth = require('../images/living_the_life.svg');
 const dutch = require('../images/chatty.svg');
@@ -44,6 +46,17 @@ const Home: React.FC = () => {
 
     return (
         <>
+            <Helmet>
+                <title>Sulang - Get Native in a Language Fast</title>
+                <meta name="title" content="Sulang - Get Native in a Language Fast" />
+                <meta name="description" content="With Sulang and a few minutes a day, you can learn to speak a language in record speed. Learn a language today." />
+                <meta property="og:url" content="https://sulang.io" />
+                <meta property="og:title" content="Sulang - Get Native in a Language Fast" />
+                <meta property="og:description" content="With Sulang and a few minutes a day, you can learn to speak a language in record speed. Learn a language today." />
+                <meta property="twitter:url" content="https://sulang.io/login" />
+                <meta property="twitter:title" content="Sulang - Get Native in a Language Fast" />
+                <meta property="twitter:description" content="With Sulang and a few minutes a day, you can learn to speak a language in record speed. Learn a language today." />
+            </Helmet>
             <div className="view-1">
                 <div className="hero-gradient" />
                 <div className="main-section-1">
