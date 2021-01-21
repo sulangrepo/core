@@ -11,9 +11,11 @@ import (
 )
 
 const (
-	defaultOutputEmailCSVFileName = "user_emails.csv"
-	defaultMasterListCSVName      = "masterlist.csv"
-	defaultChineseEnOutputCSVName = "chinese_en_words.csv"
+	defaultOutputEmailCSVFileName  = "user_emails.csv"
+	defaultMasterListCSVName       = "masterlist.csv"
+	defaultChineseEnOutputCSVName  = "chinese_en_words.csv"
+	defaultJapaneseEnOutputCSVName = "japanese_en_words.csv"
+	defaultKoreanEnOutputCSVName   = "korean_en_words.csv"
 )
 
 // DATABASE-DEPENDENT CSV METHODS
@@ -55,8 +57,37 @@ func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session, outputFn string) error
 	return nil
 }
 
-// RetrieveChineseEnglishContentAndWriteCSV retrieves all words, and writes a CSV for Chinese/English.
-func RetrieveChineseEnglishContentAndWriteCSV(sess *mongodb.Session, outputFn string) error {
+func generateColumnsForCSV(targetLang string) []string {
+	switch targetLang {
+	case ChineseKey:
+		return generateEnZHCSVColumns()
+	case JapaneseKey:
+		return generateRomajiLangColumns(JapaneseKey)
+	case KoreanKey:
+		return generateRomajiLangColumns(KoreanKey)
+	default:
+		logger.Error("Unrecognized target language: %s", targetLang)
+		return []string{}
+	}
+}
+
+func generateRomajiRowForCSV(targetLang string, word mongodb.Word) []string {
+	row := []string{}
+	switch targetLang {
+	case ChineseKey:
+		row = append(row, wQuotes(word.ZHT.Word), wQuotes(word.ZHT.Definition), wQuotes(word.ZHT.Romanji), wQuotes(word.ZHS.Word), wQuotes(word.ZHS.Definition), wQuotes(word.ZHT.Romanji))
+	case JapaneseKey:
+		row = append(row, wQuotes(word.JA.Word), wQuotes(word.JA.Definition), wQuotes(word.JA.Romanji))
+	case KoreanKey:
+		row = append(row, wQuotes(word.KO.Word), wQuotes(word.KO.Definition), wQuotes(word.KO.Romanji))
+	}
+
+	row = append(row, wQuotes(word.EN.Word), wQuotes(word.EN.Definition), fmt.Sprintf("%d", word.ID))
+	return row
+}
+
+// WriteCSVForTargetLanguage retrieves all words and writes an CSV based on target lang
+func WriteCSVForTargetLanguage(sess *mongodb.Session, outputFn, targetLang string) error {
 	words, err := sess.FindWordsWithFilters("", "", "")
 	if err != nil {
 		logger.Error("Failed to find words: %s", err.Error())
@@ -67,10 +98,21 @@ func RetrieveChineseEnglishContentAndWriteCSV(sess *mongodb.Session, outputFn st
 
 	var file *os.File
 	if outputFn == "" {
-		file, err = os.Create(defaultChineseEnOutputCSVName)
+		var defaultFn string
+		switch targetLang {
+		case ChineseKey:
+			defaultFn = defaultChineseEnOutputCSVName
+		case JapaneseKey:
+			defaultFn = defaultJapaneseEnOutputCSVName
+		case KoreanKey:
+			defaultFn = defaultKoreanEnOutputCSVName
+		}
+
+		file, err = os.Create(defaultFn)
 		if err != nil {
 			logger.Fatal("failed to create CSV file: %s", err.Error())
 		}
+
 	} else {
 		file, err = os.Create(outputFn)
 		if err != nil {
@@ -83,28 +125,17 @@ func RetrieveChineseEnglishContentAndWriteCSV(sess *mongodb.Session, outputFn st
 	writer := csv.NewWriter(file)
 	defer writer.Flush()
 
-	writer.Write(generateEnZHCSVColumns())
-
+	writer.Write(generateColumnsForCSV(targetLang))
 	for _, word := range words {
-		err := writer.Write([]string{
-			word.ZHT.Word,
-			word.ZHT.Definition,
-			word.ZHT.Romanji,
-			word.ZHS.Word,
-			word.ZHS.Definition,
-			word.ZHT.Romanji,
-			word.EN.Word,
-			word.EN.Definition,
-			fmt.Sprintf("%d", word.ID),
-		})
+		err := writer.Write(generateRomajiRowForCSV(targetLang, word))
 
 		if err != nil {
 			logger.Fatal("Cannot write to file %s", err.Error())
 			return err
 		}
 	}
-
 	logger.Info("Successfully wrote CSV to local directory.")
+
 	return nil
 }
 

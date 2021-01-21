@@ -12,6 +12,7 @@ import (
 )
 
 var (
+	dropWords                 = false
 	seedWords                 = false
 	generateMasterListJSON    = false
 	generateMasterListCSV     = false
@@ -27,6 +28,7 @@ var (
 )
 
 func main() {
+
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -61,6 +63,13 @@ func main() {
 		}
 	}
 
+	if dropWords {
+		if err := sess.DropWordCollection(); err != nil {
+			logger.Debug("Error in DropWordCollection (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
 	if seedWords {
 		if err := utils.SeedWords(sess, defaultDataJSONFileName); err != nil {
 			logger.Debug("Error in SeedWords (%s), exiting...", err.Error())
@@ -76,7 +85,7 @@ func main() {
 	}
 
 	if runChineseWordUpdater {
-		if err := utils.UpdateChineseWordContent(sess, defaultChineseCSVFileName, defaultDataJSONFileName); err != nil {
+		if err := utils.UpdateChineseWordContent(sess, "chinese_en_words.csv", defaultDataJSONFileName); err != nil {
 			logger.Debug("Error in UpdateChineseWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
@@ -97,7 +106,7 @@ func main() {
 	}
 
 	if runWordCSVGenerator {
-		if err := utils.RetrieveChineseEnglishContentAndWriteCSV(sess, ""); err != nil {
+		if err := utils.WriteCSVForTargetLanguage(sess, "", utils.ChineseKey); err != nil {
 			logger.Debug("Error in RetrieveChineseEnglishContentAndWriteCSV (%s), exiting...", err.Error())
 			os.Exit(1)
 		}

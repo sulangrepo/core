@@ -281,3 +281,12 @@ func (s *Session) DeleteWord(wordID uint64) error {
 	}
 	return nil
 }
+
+func (s *Session) DropWordCollection() error {
+	err := s.mongoDB.Collection(colWords).Drop(*s.ctx)
+	if err != nil {
+		logger.Error("[MONGO] Failed to drop word collection: %s", err.Error())
+		return err
+	}
+	return nil
+}

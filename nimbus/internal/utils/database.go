@@ -11,14 +11,16 @@ import (
 
 const (
 	defaultOutputJSONFileName = "output.json"
-	koreanKey                 = "ko"
-	traditionalChineseKey     = "zh_t"
-	simplifiedChineseKey      = "zh_s"
-	japaneseKey               = "ja"
+	JapaneseKey               = "ja"
+	KoreanKey                 = "ko"
+	ChineseKey                = "zh"
+	TraditionalChineseKey     = "zh_t"
+	SimplifiedChineseKey      = "zh_s"
+	SpanishKey                = "es"
+	EnglishKey                = "en"
 )
 
 // UPDATE METHODS
-
 // UpdateJSONRomaji updates a key for a language based on current data.json and input json file.
 func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, language string) error {
 
@@ -39,28 +41,28 @@ func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, la
 		uw := ow
 		for index2, iw := range inputSet {
 			switch language {
-			case traditionalChineseKey:
+			case TraditionalChineseKey:
 				if uw.ZHT.Word == iw.ZHT.Word && iw.ZHT.Word != "" {
 					uw.ZHT.Romanji = iw.ZHT.Romanji
 					originalSet[index1] = uw
 					logger.Debug("[ZHT] Successfully replaced [%s] with [%s].", ow.ZHT.Romanji, uw.ZHT.Romanji)
 					logger.Debug("[ZHT] OSet Index: %d | ISet Index: %d.", index1, index2)
 				}
-			case simplifiedChineseKey:
+			case SimplifiedChineseKey:
 				if uw.ZHS.Word == iw.ZHS.Word && iw.ZHS.Word != "" {
 					uw.ZHS.Romanji = iw.ZHS.Romanji
 					originalSet[index1] = uw
 					logger.Debug("[ZHS] Successfully replaced [%s] with [%s].", ow.ZHS.Romanji, uw.ZHS.Romanji)
 					logger.Debug("[ZHS] OSet Index: %d | ISet Index: %d.", index1, index2)
 				}
-			case koreanKey:
+			case KoreanKey:
 				if uw.KO.Word == iw.KO.Word && iw.KO.Word != "" {
 					uw.KO.Romanji = iw.KO.Romanji
 					originalSet[index1] = uw
 					logger.Debug("[KO] Successfully replaced [%s] with [%s].", ow.KO.Romanji, uw.KO.Romanji)
 					logger.Debug("[KO] OSet Index: %d | ISet Index: %d.", index1, index2)
 				}
-			case japaneseKey:
+			case JapaneseKey:
 				if uw.JA.Word == iw.JA.Word && iw.JA.Word != "" {
 					uw.JA.Romanji = iw.JA.Romanji
 					originalSet[index1] = uw

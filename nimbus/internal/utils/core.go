@@ -3,6 +3,7 @@ package utils
 import (
 	"encoding/csv"
 	"encoding/json"
+	"fmt"
 	"io/ioutil"
 	"os"
 	"strconv"
@@ -58,10 +59,18 @@ func csvToStringArray(fn string) ([][]string, error) {
 	defer csvFile.Close()
 
 	r := csv.NewReader(csvFile)
-
 	records, err := r.ReadAll()
 	if err != nil {
 		return [][]string{}, err
+	}
+
+	for i, row := range records {
+		for j, item := range row {
+			if len(item) <= 2 { // empty
+				continue
+			}
+			records[i][j] = item[1 : len(item)-1]
+		}
 	}
 
 	return records[1:], nil // cut off top row (headers)
@@ -98,6 +107,40 @@ func stringArrayToChineseWord(stringArray [][]string) ([]mongodb.Word, error) {
 	return wordSet, nil
 }
 
+func stringArrayToRomajiLanguageSet(stringArray [][]string, targetLang string) ([]mongodb.Word, error) {
+	wordSet := []mongodb.Word{}
+
+	for _, row := range stringArray {
+		word := mongodb.Word{}
+		switch targetLang {
+		case JapaneseKey:
+			word.JA = mongodb.RomanjiLang{
+				Word:       row[0],
+				Definition: row[1],
+				Romanji:    row[2],
+			}
+		case KoreanKey:
+			word.KO = mongodb.RomanjiLang{
+				Word:       row[0],
+				Definition: row[1],
+				Romanji:    row[2],
+			}
+		}
+		word.EN = mongodb.DefaultSet{
+			Word:       row[4],
+			Definition: row[5],
+		}
+		id, err := strconv.Atoi(row[6])
+		if err != nil {
+			return nil, err
+		}
+
+		word.ID = uint64(id)
+		wordSet = append(wordSet, word)
+	}
+	return wordSet, nil
+}
+
 func generateAllColumns() []string {
 	var cols []string
 
@@ -129,11 +172,42 @@ func generateEnZHCSVColumns() []string {
 	for _, lang := range langs {
 		wordCol := lang + "_" + wordColName
 		defCol := lang + "_" + definitionColName
-		romajiCol := lang + "_" + romajiColName
-		cols = append(cols, wordCol, defCol, romajiCol)
+		cols = append(cols, wordCol, defCol)
+		if lang != DefEnglishCSVColName {
+			romajiCol := lang + "_" + romajiColName
+			cols = append(cols, romajiCol)
+		}
 	}
 
 	cols = append(cols, idColName)
-
 	return cols
+}
+
+func generateRomajiLangColumns(targetLang string) []string {
+	langs := []string{}
+	switch targetLang {
+	case JapaneseKey:
+		langs = append(langs, DefJapaneseCSVColName)
+	case KoreanKey:
+		langs = append(langs, defaultKoreanEnOutputCSVName)
+	}
+	langs = append(langs, DefEnglishCSVColName)
+	var cols []string
+	for _, lang := range langs {
+		wordCol := lang + "_" + wordColName
+		defCol := lang + "_" + definitionColName
+		cols = append(cols, wordCol, defCol)
+		if lang != DefEnglishCSVColName {
+			romajiCol := lang + "_" + romajiColName
+			cols = append(cols, romajiCol)
+		}
+	}
+
+	cols = append(cols, idColName)
+	return cols
+}
+
+func wQuotes(s string) string {
+	return fmt.Sprintf("%q", s)
+
 }
