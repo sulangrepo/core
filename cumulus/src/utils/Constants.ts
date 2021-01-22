@@ -8,7 +8,7 @@ import { getLanguageByCode } from './Utils';
 export const APP_TITLE: string = 'sulang.io';
 export const HOMEPAGE: string = 'https://sulang.io';
 export const INSTAGRAM_LINK: string = 'https://www.instagram.com/sulang.japanese';
-export const FACEBOOK_GROUP_LINK: string = 'https://www.facebook.com/groups/508856099545125/';
+export const FACEBOOK_GROUP_LINK: string = 'https://www.facebook.com/sulangofficial';
 export const MAIL_TO_REF: string = 'mailto:info@sulang.io';
 export const MEDIUM_LINK: string = 'https://medium.com/@nihongolingo';
 export const TERMS_AND_CONDITIONS: string = 'https://www.termsfeed.com/terms-conditions/bb3690e60f5c09d1f88195f38a08311b';
