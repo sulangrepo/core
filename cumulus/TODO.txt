@@ -14,7 +14,6 @@ Phase 1.1 (LATER)
     - Why are you learning a language datapoint
     - Choose daily goal?
     - Want unto help you keep daily goal?
-    - Then create profile button shows with optional questions
-    - Allow text entry checks?
+    - Then create profile button shows with optional questions 
     - Already know some Japanese?
     - Mastery
