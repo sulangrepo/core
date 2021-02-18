@@ -12,19 +12,23 @@ import (
 )
 
 var (
-	dropWords                 = false
-	seedWords                 = false
-	generateMasterListJSON    = false
-	generateMasterListCSV     = false
-	runWordCSVGenerator       = false
-	generateEmailCSV          = false
-	runRomajiUpdater          = false
-	runChineseWordUpdater     = true
-	runFavoriteCountRestorer  = false
-	targetLanguage            = "zh_s"
-	inputJSONFileName         = "input.json"
-	defaultDataJSONFileName   = "masterlist.json"
-	defaultChineseCSVFileName = "chinese.csv"
+	dropWords                  = false
+	seedWords                  = false
+	generateMasterListJSON     = false
+	generateMasterListCSV      = false
+	runWordCSVGenerator        = false
+	generateEmailCSV           = false
+	runRomajiUpdater           = false
+	runTargetLanguageUpdater   = true
+	runChineseWordUpdater      = false
+	runFavoriteCountRestorer   = false
+	targetLanguage             = "zh_s"
+	inputJSONFileName          = "input.json"
+	defaultDataJSONFileName    = "masterlist.json"
+	defaultChineseCSVFileName  = "chinese.csv"
+	defaultJapaneseCSVFileName = "ja.csv"
+	defualtKoreanCSVFileName   = "ko.csv"
+	defaultSpanishCSVFileNamme = "es.csv"
 )
 
 func main() {
@@ -87,6 +91,13 @@ func main() {
 	if runChineseWordUpdater {
 		if err := utils.UpdateChineseWordContent(sess, "chinese_en_words.csv", defaultDataJSONFileName); err != nil {
 			logger.Debug("Error in UpdateChineseWordContent (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runTargetLanguageUpdater {
+		if err := utils.UpdateTargetLanguageWordContent(sess, defaultJapaneseCSVFileName, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
+			logger.Debug("Error in UpdateTargetLanguageWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}

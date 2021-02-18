@@ -69,7 +69,7 @@ func csvToStringArray(fn string) ([][]string, error) {
 			if len(item) <= 2 { // empty
 				continue
 			}
-			records[i][j] = item[1 : len(item)-1]
+			records[i][j] = item
 		}
 	}
 
@@ -127,10 +127,10 @@ func stringArrayToRomajiLanguageSet(stringArray [][]string, targetLang string) (
 			}
 		}
 		word.EN = mongodb.DefaultSet{
-			Word:       row[4],
-			Definition: row[5],
+			Word:       row[3],
+			Definition: row[4],
 		}
-		id, err := strconv.Atoi(row[6])
+		id, err := strconv.Atoi(row[5])
 		if err != nil {
 			return nil, err
 		}
@@ -209,5 +209,11 @@ func generateRomajiLangColumns(targetLang string) []string {
 
 func wQuotes(s string) string {
 	return fmt.Sprintf("%q", s)
+}
 
+func woQuotes(s string) string {
+	if len(s) > 2 {
+		return s[1 : len(s)-1]
+	}
+	return s
 }
