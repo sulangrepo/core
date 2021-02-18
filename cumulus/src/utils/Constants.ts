@@ -18,7 +18,7 @@ export const S3_SOUND_PREFIX: string = 'https://sulang-words.s3-us-west-2.amazon
 export const S3_SFX_PREFIX: string = 'https://sulang-sfx.s3-us-west-2.amazonaws.com/';
 export const MATT_LINKEDIN: string = 'https://www.linkedin.com/in/mattthewong/';
 export const MATT_GITHUB: string = 'https://github.com/mattthewong';
-export const DEEDEE_LINKEDIN: string = 'https://www.linkedin.com/in/deedee-seojung-kwon-a105941a5/';
+export const DEEDEE_LINKEDIN: string = 'https://www.linkedin.com/in/deedeekwon/';
 export const OSCAR_LINKEDIN: string = 'https://www.linkedin.com/in/onamchim/';
 // Quotes
 export const FEEDBACKSET: Array<Object> = [
