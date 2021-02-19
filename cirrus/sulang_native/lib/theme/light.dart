@@ -30,6 +30,6 @@ ThemeData basicTheme() {
     scaffoldBackgroundColor: stripe,
     buttonColor: seaFoam,
     dialogBackgroundColor: stripeLight,
-    accentColor: baseRed
+    accentColor: baseRed,
   );
 }

@@ -1,17 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/api/constants.dart';
-import 'package:sulang_native/api/payment_api.dart';
-import 'package:sulang_native/api/user_api.dart';
-import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/stripe_session_bloc.dart';
-import 'package:sulang_native/blocs/user_bloc.dart';
-import 'package:sulang_native/components/progress_indicator.dart';
-import 'package:sulang_native/models/stripe.dart';
-import 'package:sulang_native/models/updatable_user_attributes.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class CheckoutPage extends StatefulWidget {

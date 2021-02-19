@@ -213,15 +213,16 @@ func SendWelcomeEmail(ctx *gin.Context, mgoSess *mongodb.Session, language strin
 		template = welcomeENTemplate
 		header = welcomeENHeader
 	}
-
-	nonce, err := mgoSess.MakeUserEmailNonce(u)
-	if err != nil {
-		return err
-	}
+	// may need to remove this for now...
+	// causing a bug on email send occassionally.
+	// nonce, err := mgoSess.MakeUserEmailNonce(u)
+	// if err != nil {
+	// 	return err
+	// }
 
 	htmlBody, err := drawBody(template, mailTemplateVariables{
-		Name:             u.Name,
-		UnsubscribeToken: EncodeVerificationTokenForEmail(u.Email, nonce),
+		Name: u.Name,
+		// UnsubscribeToken: EncodeVerificationTokenForEmail(u.Email, nonce),
 	})
 	if err != nil {
 		return err

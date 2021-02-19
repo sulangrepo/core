@@ -9,9 +9,26 @@ import 'package:http/http.dart' as http;
 import 'package:sulang_native/models/stripe.dart';
 import 'package:sulang_native/models/updatable_user_attributes.dart';
 
+Future<http.Response> getUser(String xsrf, String cookie, int userId) async {
+  final url = BASE_URL + "/users/$userId";
+  try {
+    final res = await http.get(url, headers: {
+      'Content-type': 'application/json',
+      "X-Xsrf-Guard": xsrf,
+      "Cookie": cookie,
+    });
+    return res;
+  } catch (e) {
+    return http.Response(null, null);
+  }
+}
+
 Future<http.Response> updateUser(
     String xsrf, String cookie, UpdatableUserAttributes userData) async {
   final url = BASE_URL + "/users/${userData.id}";
+  print("--URL--");
+  print(url);
+
   try {
     final res = await http.patch(url,
         headers: {

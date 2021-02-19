@@ -2,9 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:sulang_native/api/auth_api.dart';
+import 'package:sulang_native/api/request.dart';
 import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
+import 'package:sulang_native/components/error_widget.dart';
+import 'package:sulang_native/containers/helpers.dart';
 import 'package:sulang_native/models/user_auth.dart';
 import 'package:sulang_native/theme/light.dart';
 import 'package:provider/provider.dart';
@@ -30,8 +33,10 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final UserBloc userBloc = Provider.of<UserBloc>(context);
-
+    final GlobalKey<ScaffoldState> _scaffoldKey =
+        new GlobalKey<ScaffoldState>();
     return Scaffold(
+      key: _scaffoldKey,
       resizeToAvoidBottomPadding: false,
       body: Container(
         decoration: BoxDecoration(
@@ -46,6 +51,25 @@ class _LoginState extends State<Login> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: <Widget>[
+            Padding(
+              padding: EdgeInsets.only(top: 50),
+              child: Hero(
+                tag: 'su-logo',
+                child: Material(
+                    color: Colors.transparent,
+                    child: CircleAvatar(
+                      radius: 60,
+                      backgroundColor: basicTheme().backgroundColor,
+                      child: ClipOval(
+                        child: SizedBox(
+                          width: 100,
+                          height: 100,
+                          child: Image.asset('images/logo.png'),
+                        ),
+                      ),
+                    )),
+              ),
+            ),
             Container(
               height: 150,
               child: Text(
@@ -63,65 +87,76 @@ class _LoginState extends State<Login> {
               padding: EdgeInsets.all(30.0),
               child: Column(
                 children: <Widget>[
-                  Container(
-                    padding: EdgeInsets.all(10),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText:
-                              AppLocalizations.of(context).trans('label.email'),
-                          hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontFamily: 'Electrolize',
+                  Hero(
+                    tag: 'email-field',
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.all(10),
+                        decoration:
+                            BoxDecoration(color: Colors.white, boxShadow: [
+                          BoxShadow(
+                              color: Color.fromRGBO(143, 148, 251, 0.2),
+                              blurRadius: 20.0,
+                              offset: Offset(0, 10))
+                        ]),
+                        child: TextFormField(
+                          decoration: InputDecoration(
+                              contentPadding: EdgeInsets.only(left: 10),
+                              border: InputBorder.none,
+                              hintText: AppLocalizations.of(context)
+                                  .trans('label.email'),
+                              hintStyle: TextStyle(
+                                  color: basicTheme().scaffoldBackgroundColor,
+                                  fontFamily: 'Electrolize')),
+                          style: TextStyle(
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontSize: 20,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          controller: usernameController,
+                        ),
                       ),
-                      controller: usernameController,
-                      onChanged: (value) => {authBloc.handleEmailChange(value)},
-                      // TODO: Adjust validator
-                      validator: (val) =>
-                          val.length < 6 ? 'Email too short.' : null,
                     ),
                   ),
                   SizedBox(
                     height: 10,
                   ),
-                  Container(
-                    padding: EdgeInsets.all(8.0),
-                    decoration: BoxDecoration(color: Colors.white, boxShadow: [
-                      BoxShadow(
-                          color: Color.fromRGBO(143, 148, 251, 0.2),
-                          blurRadius: 20.0,
-                          offset: Offset(0, 10))
-                    ]),
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                          contentPadding: EdgeInsets.only(left: 10),
-                          border: InputBorder.none,
-                          hintText: AppLocalizations.of(context)
-                              .trans('label.password'),
-                          hintStyle: TextStyle(
-                              color: Colors.grey[400],
-                              fontFamily: 'Electrolize')),
-                      style: TextStyle(
-                        color: Colors.black,
-                        fontFamily: 'Electrolize',
+                  Hero(
+                    tag: 'password-field',
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Container(
+                        padding: EdgeInsets.all(8.0),
+                        decoration:
+                            BoxDecoration(color: Colors.white, boxShadow: [
+                          BoxShadow(
+                              color: Color.fromRGBO(143, 148, 251, 0.2),
+                              blurRadius: 20.0,
+                              offset: Offset(0, 10))
+                        ]),
+                        child: TextFormField(
+                          decoration: InputDecoration(
+                            contentPadding: EdgeInsets.only(left: 10),
+                            border: InputBorder.none,
+                            hintText: AppLocalizations.of(context)
+                                .trans('label.password'),
+                            hintStyle: TextStyle(
+                              color: basicTheme().scaffoldBackgroundColor,
+                              fontFamily: 'Electrolize',
+                            ),
+                          ),
+                          style: TextStyle(
+                            color: basicTheme().scaffoldBackgroundColor,
+                            fontFamily: 'Electrolize',
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20,
+                          ),
+                          controller: passwordController,
+                          obscureText: true,
+                        ),
                       ),
-                      controller: passwordController,
-                      onChanged: (value) =>
-                          {authBloc.handlePasswordChange(value)},
-                      // TODO: Adjust validator
-                      validator: (val) =>
-                          val.length < 6 ? 'Password too short.' : null,
-                      obscureText: true,
                     ),
                   ),
                   SizedBox(
@@ -151,16 +186,72 @@ class _LoginState extends State<Login> {
                         )),
                     autofocus: true,
                     onPressed: () => {
-                      handleLogin().then((response) => {
-                            if (response != null && response.statusCode == 200)
-                              {
-                                userBloc.handleUserAuthChange(UserAuth.fromJson(
-                                    jsonDecode(response.body))),
-                                authBloc.updateCookie(response),
-                                Navigator.pushNamed(context, '/home',
-                                    arguments: "")
-                              }
-                          })
+                      if (!isEmail(usernameController.text) ||
+                          usernameController.text.length == 0)
+                        {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage: 'feedback.error.email_validation',
+                              ),
+                              duration: new Duration(seconds: 5)))
+                        }
+                      else if (passwordController.text.length == 0)
+                        {
+                          _scaffoldKey.currentState.showSnackBar(SnackBar(
+                              backgroundColor: basicTheme().accentColor,
+                              content: ErrWidget(
+                                errMessage:
+                                    'feedback.error.password_validation',
+                              ),
+                              duration: new Duration(seconds: 5)))
+                        }
+                      else
+                        {
+                          handleLogin(usernameController.value,
+                                  passwordController.value)
+                              .then((response) => {
+                                    if (response.statusCode == 200)
+                                      {
+                                        userBloc.handleUserAuthChange(
+                                            UserAuth.fromJson(
+                                                jsonDecode(response.body))),
+                                        authBloc.updateCookie(response),
+                                        if (!UserAuth.fromJson(
+                                                    jsonDecode(response.body))
+                                                .user
+                                                .nativeUpdated ||
+                                            !UserAuth.fromJson(
+                                                    jsonDecode(response.body))
+                                                .user
+                                                .studiesVerified)
+                                          {
+                                            Navigator.pushReplacementNamed(
+                                                context, '/onboarding',
+                                                arguments: "")
+                                          }
+                                        else
+                                          {
+                                            Navigator.pushReplacementNamed(
+                                                context, '/home',
+                                                arguments: "")
+                                          }
+                                      }
+                                    else
+                                      {
+                                        _scaffoldKey.currentState.showSnackBar(
+                                            SnackBar(
+                                                backgroundColor:
+                                                    basicTheme().accentColor,
+                                                content: ErrWidget(
+                                                  errMessage:
+                                                      errorHandler(response),
+                                                ),
+                                                duration:
+                                                    new Duration(seconds: 5)))
+                                      }
+                                  })
+                        }
                     },
                   ),
                   FlatButton(
@@ -170,8 +261,8 @@ class _LoginState extends State<Login> {
                       child: Text(
                         AppLocalizations.of(context).trans('login.no_account'),
                         style: TextStyle(
-                          fontSize: 15,
-                          color: basicTheme().secondaryHeaderColor,
+                          fontSize: 20,
+                          color: basicTheme().backgroundColor,
                           fontWeight: FontWeight.w500,
                           fontFamily: 'Electrolize',
                         ),

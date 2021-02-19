@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:sulang_native/app_localizations.dart';
-import 'package:sulang_native/blocs/nav_bloc.dart';
-import 'package:sulang_native/theme/light.dart';
 
 class TopNavBar extends StatelessWidget {
   final String title;
@@ -18,7 +15,9 @@ class TopNavBar extends StatelessWidget {
       case 'resource.profile':
         return Container();
       case 'label.practice':
-        return Container();      
+        return Container();   
+      case 'resource.search':
+        return Container();
       default:
         return null;
     }

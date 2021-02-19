@@ -6,74 +6,11 @@ import 'dart:convert';
 
 import 'dart:ffi';
 
-List<CardSet> cardSetFromJson(String str) => List<CardSet>.from(json.decode(str).map((x) => CardSet.fromJson(x)));
+import 'package:sulang_native/models/card.dart';
 
-String cardSetToJson(List<CardSet> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+List<CardData> cardSetFromJson(String str) => List<CardData>.from(json.decode(str).map((x) => CardData.fromJson(x)));
 
-class CardSet {
-    CardSet({
-        this.id,
-        this.en,
-        this.es,
-        this.ko,
-        this.zhT,
-        this.zhS,
-        this.ja,
-        this.origin,
-        this.category,
-        this.classification,
-        this.image,
-        this.favorites,
-        this.premium,
-    });
-
-    int id;
-    En en;
-    En es;
-    En ko;
-    En zhT;
-    En zhS;
-    En ja;
-    String origin;
-    String category;
-    String classification;
-    String image;
-    int favorites;
-    bool premium;
-
-    factory CardSet.fromJson(Map<String, dynamic> json) => CardSet(
-        id: json["id"],
-        en: En.fromJson(json["en"]),
-        es: En.fromJson(json["es"]),
-        ko: En.fromJson(json["ko"]),
-        zhT: En.fromJson(json["zh_t"]),
-        zhS: En.fromJson(json["zh_s"]),
-        ja: En.fromJson(json["ja"]),
-        origin: json["origin"],
-        category: json["category"],
-        classification: json["classification"],
-        image: json["image"],
-        favorites: json["favorites"],
-        premium: json["premium"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "id": id,
-        "en": en.toJson(),
-        "es": es.toJson(),
-        "ko": ko.toJson(),
-        "zh_t": zhT.toJson(),
-        "zh_s": zhS.toJson(),
-        "ja": ja.toJson(),
-        "origin": origin,
-        "category": category,
-        "classification": classification,
-        "image": image,
-        "favorites": favorites,
-        "premium": premium,
-    };
-}
-
+String cardSetToJson(List<CardData> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 class En {
     En({
         this.word,

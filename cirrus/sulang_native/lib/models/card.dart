@@ -23,7 +23,7 @@ class CardData {
         this.premium,
     });
 
-    Int64 id;
+    int id;
     En en;
     En es;
     En ko;
@@ -34,7 +34,7 @@ class CardData {
     String category;
     String classification;
     String image;
-    Int64 favorites;
+    int favorites;
     bool premium;
 
     factory CardData.fromJson(Map<String, dynamic> json) => CardData(

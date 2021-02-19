@@ -1,15 +1,15 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 import 'package:sulang_native/api/card_api.dart';
+import 'package:sulang_native/app_localizations.dart';
 import 'package:sulang_native/blocs/auth_bloc.dart';
 import 'package:sulang_native/blocs/card_data_bloc.dart';
 import 'package:sulang_native/blocs/single_card_bloc.dart';
 import 'package:sulang_native/blocs/user_bloc.dart';
 import 'package:sulang_native/components/progress_indicator.dart';
 import 'package:sulang_native/models/card.dart';
+import 'package:sulang_native/models/card_set.dart';
 import 'package:sulang_native/theme/light.dart';
 
 class Explore extends StatefulWidget {
@@ -18,7 +18,7 @@ class Explore extends StatefulWidget {
 }
 
 class _ExploreState extends State<Explore> {
-  Widget buildListView(AsyncSnapshot snapshot, String targetCategory) {
+  Widget buildListView(dynamic snapshot, String targetCategory) {
     return Expanded(
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
@@ -32,48 +32,54 @@ class _ExploreState extends State<Explore> {
             assetName,
             semanticsLabel: imagePath,
           );
-          if (category == targetCategory)
-            return Card(
-              color: basicTheme().cardColor,
-              child: InkWell(
-                splashColor: Colors.blue.withAlpha(30),
-                onTap: () => {
-                  SingleCardBloc().handleSingleCardChange(snapshot.data[index]),
-                  Navigator.pushNamed(context, "/card",
-                      arguments: snapshot.data[index])
-                },
-                child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-                  Row(
-                    children: [
-                      Container(
-                          width: 100,
-                          child: Center(
-                            child: Text(
-                              snapshot.data[index].en.word,
-                              overflow: TextOverflow.fade,
-                              style: TextStyle(
-                                fontFamily: 'Electrolize',
-                                color: basicTheme().backgroundColor,
-                              ),
+          if (category == targetCategory) {
+            return 
+            Hero(
+                tag: 'word-card-${snapshot.data[index].id}',
+                  child: Card(
+                    color: basicTheme().cardColor,
+                    child: InkWell(
+                      splashColor: Colors.blue.withAlpha(30),
+                      onTap: () => {
+                        SingleCardBloc()
+                            .handleSingleCardChange(snapshot.data[index]),
+                        Navigator.pushNamed(context, "/card",
+                            arguments: snapshot.data[index])
+                      },
+                      child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                    width: 100,
+                                    child: Center(
+                                      child: Text(
+                                        snapshot.data[index].en.word,
+                                        overflow: TextOverflow.fade,
+                                        style: TextStyle(
+                                          fontFamily: 'Electrolize',
+                                          color: basicTheme().backgroundColor,
+                                        ),
+                                      ),
+                                    )),
+                              ],
                             ),
-                          )),
-                    ],
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Container(
-                        child: svg,
-                        width: 20,
-                      ),
-                    ],
-                  ),
-                ]),
-              ),
-            );
-          else {
+                            Row(
+                              mainAxisSize: MainAxisSize.max,
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Container(
+                                  child: svg,
+                                  width: 20,
+                                ),
+                              ],
+                            ),
+                          ]),
+                    ),                  
+                ));
+         } else {
             return Container();
           }
         },
@@ -82,7 +88,7 @@ class _ExploreState extends State<Explore> {
   }
 
   Widget buildSingleRow(
-      AsyncSnapshot snapshot, String headerTitle, String catagory) {
+      dynamic snapshot, String headerTitle, String catagory) {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.all(20),
@@ -121,10 +127,16 @@ class _ExploreState extends State<Explore> {
     final AuthBloc authBloc = Provider.of<AuthBloc>(context);
     final CardDataBloc cardDataBloc = Provider.of<CardDataBloc>(context);
     final SingleCardBloc singleCardBloc = Provider.of<SingleCardBloc>(context);
+
     return Scaffold(
-      body: FutureBuilder(
+      body: cardDataBloc.cardData == null ?
+      FutureBuilder(
         future: fetchCards(userBloc.userAuth.xsrf, authBloc.cookie),
         builder: (BuildContext context, AsyncSnapshot snapshot) {
+          if (!userBloc.userAuth.user.nativeUpdated) {
+            Navigator.pushNamed(context, '/onboarding');
+            return Container();
+          }
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.data == null) {
               return Container(
@@ -132,10 +144,12 @@ class _ExploreState extends State<Explore> {
                   child: SulangProgressIndicator(),
                 ),
               );
-            }
-            if (!userBloc.userAuth.user.nativeUpdated) {
-              return Container();
             } else {
+              // set data in state
+              print('--SHDATA--');
+              print(snapshot.data);
+              List<CardData> cards = snapshot.data;
+              // cardDataBloc.handleCardDataChange(cards);
               return CustomScrollView(slivers: [
                 SliverFillRemaining(
                     hasScrollBody: false,
@@ -147,31 +161,73 @@ class _ExploreState extends State<Explore> {
                                 begin: FractionalOffset.topCenter,
                                 end: FractionalOffset.bottomCenter,
                                 colors: [
-                              basicTheme().scaffoldBackgroundColor,
-                              basicTheme().primaryColor,
+                              basicTheme().dialogBackgroundColor,
+                              basicTheme().dialogBackgroundColor
                             ])),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           mainAxisSize: MainAxisSize.max,
                           children: [
-                            buildSingleRow(snapshot, "Shopping", "shopping"),
                             buildSingleRow(
-                                snapshot, "Social", "social_relationships"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.shopping'),
+                                "shopping"),
                             buildSingleRow(
-                                snapshot, "Text Phrases", "phrases_text"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.social'),
+                                "social_relationships"),
                             buildSingleRow(
-                                snapshot, "Appearance", "physical_appearance"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.text'),
+                                "phrases_text"),
                             buildSingleRow(
-                                snapshot, "Personality", "mental_personality"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.physical'),
+                                "physical_appearance"),
                             buildSingleRow(
-                                snapshot, "Emotion", "mental_emotion"),
-                            buildSingleRow(snapshot, "Tech", "technology"),
-                            buildSingleRow(snapshot, "Food", "food"),
-                            buildSingleRow(snapshot, "Work", "work"),
-                            buildSingleRow(snapshot, "Giongo", "giongo"),
-                            buildSingleRow(snapshot, "Gitaigo", "gitaigo"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.personality'),
+                                "mental_personality"),
                             buildSingleRow(
-                                snapshot, "Kansai-ben", "kansai_ben"),
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.mental'),
+                                "mental_emotion"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.technology'),
+                                "technology"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.food'),
+                                "food"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.work'),
+                                "work"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.giongo'),
+                                "giongo"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.gitaigo'),
+                                "gitaigo"),
+                            buildSingleRow(
+                                snapshot,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.kansai'),
+                                "kansai_ben"),
                           ],
                         ),
                       ),
@@ -182,7 +238,90 @@ class _ExploreState extends State<Explore> {
             return SulangProgressIndicator();
           }
         },
-      ),
+      ) : 
+      CustomScrollView(slivers: [
+                SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: SizedBox(
+                      height: MediaQuery.of(context).size.height * 2.5,
+                      child: Container(
+                        decoration: BoxDecoration(
+                            gradient: new LinearGradient(
+                                begin: FractionalOffset.topCenter,
+                                end: FractionalOffset.bottomCenter,
+                                colors: [
+                              basicTheme().dialogBackgroundColor,
+                              basicTheme().dialogBackgroundColor
+                            ])),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.shopping'),
+                                "shopping"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.social'),
+                                "social_relationships"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.text'),
+                                "phrases_text"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.physical'),
+                                "physical_appearance"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.personality'),
+                                "mental_personality"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.mental'),
+                                "mental_emotion"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.technology'),
+                                "technology"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.food'),
+                                "food"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.work'),
+                                "work"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.giongo'),
+                                "giongo"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.gitaigo'),
+                                "gitaigo"),
+                            buildSingleRow(
+                                cardDataBloc.cardData,
+                                AppLocalizations.of(context)
+                                    .trans('slang.category.kansai'),
+                                "kansai_ben"),
+                          ],
+                        ),
+                      ),
+                    )),
+              ]),
     );
   }
 }
