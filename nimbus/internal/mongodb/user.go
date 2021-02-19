@@ -27,7 +27,7 @@ type (
 		Age                    uint64     `bson:"age" json:"age"`
 		Country                uint64     `bson:"country" json:"country"`
 		Email                  string     `bson:"email" json:"email"`
-		EmailUnsubscribed      bool       `bson:"emailUnsubscribed" json:"emaemailUnsubscribedil"`
+		EmailUnsubscribed      bool       `bson:"emailUnsubscribed" json:"emailUnsubscribed"`
 		PasswordHash           string     `bson:"passwordHash" json:"-"`   // hidden from JSON (-)
 		PasswordSerial         uint32     `bson:"passwordSerial" json:"-"` // hidden from JSON (-)
 		StudiesVerified        bool       `bson:"studiesVerified" json:"studiesVerified"`
@@ -152,14 +152,17 @@ func (s *Session) FindUsers() ([]User, error) {
 	opts := options.Find()
 
 	cursor, err := s.mongoDB.Collection(colUsers).Find(*s.ctx, cond, opts)
-	for cursor.Next(*s.ctx) {
-		user := User{}
-		cursor.Decode(&user)
-		userSet = append(userSet, user)
-	}
 	if err != nil {
 		logger.Error("[MONGO] Failed to find words: %s", err.Error())
 		return nil, err
+	}
+
+	for cursor.Next(*s.ctx) {
+		user := User{}
+		if err = cursor.Decode(&user); err != nil {
+			logger.Error("[MONGO] Failed to decode user: %s", err.Error())
+		}
+		userSet = append(userSet, user)
 	}
 
 	// Need this to properly return an empty slice.

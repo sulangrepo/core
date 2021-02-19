@@ -72,7 +72,7 @@ func generateColumnsForCSV(targetLang string) []string {
 }
 
 func generateRomajiRowForCSV(targetLang string, word mongodb.Word) []string {
-	row := []string{}
+	var row []string
 	switch targetLang {
 	case ChineseKey:
 		row = append(row, wQuotes(word.ZHT.Word), wQuotes(word.ZHT.Definition), wQuotes(word.ZHT.Romanji), wQuotes(word.ZHS.Word), wQuotes(word.ZHS.Definition), wQuotes(word.ZHT.Romanji))

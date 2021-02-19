@@ -19,12 +19,12 @@ type VerificationEntity struct {
 
 // IsEmail exported
 func (e *VerificationEntity) IsEmail() bool {
-	return (e.Prefix == "e")
+	return e.Prefix == "e"
 }
 
 // IsID exported
 func (e *VerificationEntity) IsID() bool {
-	return (e.Prefix == "i")
+	return e.Prefix == "i"
 }
 
 // ParseVerificationToken exported

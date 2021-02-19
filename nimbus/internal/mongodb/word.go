@@ -163,13 +163,16 @@ func (s *Session) FindWordsWithFilters(category, classification, coverage string
 	opts.SetSort(map[string]int{"premium": 1})
 
 	cursor, err := s.mongoDB.Collection(colWords).Find(*s.ctx, cond, opts)
-	for cursor.Next(*s.ctx) {
-		cursor.Decode(&word)
-		wordSet = append(wordSet, word)
-	}
 	if err != nil {
 		logger.Error("[MONGO] Failed to find words: %s", err.Error())
 		return nil, err
+	}
+
+	for cursor.Next(*s.ctx) {
+		if err = cursor.Decode(&word); err != nil {
+			logger.Error("[MONGO] Failed to decode word: %s", err.Error())
+		}
+		wordSet = append(wordSet, word)
 	}
 
 	// Need this to properly return an empty slice.
@@ -221,13 +224,16 @@ func (s *Session) FindWordsWithKeywordSearch(langset []string, keywords string) 
 	query["$or"] = qs
 
 	cursor, err := s.mongoDB.Collection(colWords).Find(*s.ctx, query, opts)
-	for cursor.Next(*s.ctx) {
-		cursor.Decode(&word)
-		wordSet = append(wordSet, word)
-	}
 	if err != nil {
 		logger.Error("[MONGO] Failed to find words: %s", err.Error())
 		return nil, err
+	}
+
+	for cursor.Next(*s.ctx) {
+		if err = cursor.Decode(&word); err != nil {
+			logger.Error("[MONGO] Failed to decode word: %s", err.Error())
+		}
+		wordSet = append(wordSet, word)
 	}
 
 	// Need this to properly return an empty slice.
