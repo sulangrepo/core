@@ -140,7 +140,7 @@
             }
             .user-label {
                 font-family: $base-font;
-                font-size: 18px;
+                font-size: $small-text;
             }
             .add-language-button {
                 font-size: 25px;
@@ -162,7 +162,7 @@
                 justify-content: start;
                 .user-field {
                     text-align: center;
-                    font-size: 18px;
+                    font-size: $small-text;
                     font-family: $base-font;
                     width: 250px;
                 }
@@ -203,7 +203,7 @@
                 display: flex;
                 float: left;
                 font-family: $base-font;
-                font-size: 18px;
+                font-size: $small-text;
                 color: $base-grey;
             }
             .user-data-2 {

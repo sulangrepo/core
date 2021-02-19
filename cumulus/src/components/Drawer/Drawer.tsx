@@ -31,6 +31,8 @@ import useDrawerStyles from './DrawerStyles';
 import { Context, context } from '../../context/Context';
 import { APP_TITLE, HOMEPAGE } from '../../utils/Constants';
 
+const logo = require('../../images/logo.png');
+
 const PersistentDrawerLeft: React.FC = () => {
 
     const classes = useDrawerStyles();
@@ -60,6 +62,14 @@ const PersistentDrawerLeft: React.FC = () => {
                         { !appContext.state.isLoggedIn
                     && (
                         <>
+                            <div className="drawer-header-wrapper">
+                                <img
+                                    alt="drawer-logo"
+                                    className="drawer-logo"
+                                    src={logo}
+                                />
+                                <div className="company-name">{trans('app.title')}</div>
+                            </div>
                             <NavLink to="/">
                                 <ListItem className={classes.menuItem} button key="Home">
                                     <div className="menu-item-wrapper">
@@ -100,7 +110,9 @@ const PersistentDrawerLeft: React.FC = () => {
                                     </div>
                                 </ListItem>
                             </NavLink>
-                            <div className={classes.socialMobile}>
+                            <hr className="drawer-divider" />
+                            <div className="share-title">{trans('social.share')}</div>
+                            <div className="social-drawer-wrapper">
                                 <FacebookShareButton
                                     url={HOMEPAGE}
                                     title={APP_TITLE}

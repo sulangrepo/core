@@ -58,7 +58,7 @@
 
 .nav-button {
     text-decoration: none;
-    font-size: 18px;
+    font-size: $small-text;
     font-family: $base-font;
     border: 2px solid $base-background;
     box-shadow: $header-box-shadow;
@@ -150,6 +150,44 @@ a:hover {
     background-color: $base-navy!important;
 }
 
+.social-drawer-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 2vh 22vw;
+}
+
+.drawer-divider {
+    background-color: $base-background;
+    border: none;
+    height: 2px;
+}
+
+.share-title {
+    padding-top: 5px;
+    font-family: $base-font;
+    font-size: $small-text;
+    color: white;
+    text-align: center;
+}
+
+.drawer-header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 0;
+    .company-name {
+        font-size: $mobile-header-text;
+        font-family: $base-font;
+        color: $base-background;
+        font-weight: 500;
+    }
+    .drawer-logo {
+        display: inline;
+        max-width: 60px;
+        margin-right: 5px;
+    }
+}
+
 .social-share-button {
     z-index: 1200;
     outline: none;
@@ -162,7 +200,7 @@ a:hover {
     border: none;
     max-height: 28px;
     .share-icon {
-        font-size: 18px;
+        font-size: $small-text;
     }
 }
 

@@ -8,7 +8,7 @@ import { getLanguageByCode } from './Utils';
 export const APP_TITLE: string = 'sulang.io';
 export const HOMEPAGE: string = 'https://sulang.io';
 export const INSTAGRAM_LINK: string = 'https://www.instagram.com/sulang.japanese';
-export const FACEBOOK_GROUP_LINK: string = 'https://www.facebook.com/groups/508856099545125/';
+export const FACEBOOK_GROUP_LINK: string = 'https://www.facebook.com/sulangofficial';
 export const MAIL_TO_REF: string = 'mailto:info@sulang.io';
 export const MEDIUM_LINK: string = 'https://medium.com/@nihongolingo';
 export const TERMS_AND_CONDITIONS: string = 'https://www.termsfeed.com/terms-conditions/bb3690e60f5c09d1f88195f38a08311b';
@@ -18,7 +18,7 @@ export const S3_SOUND_PREFIX: string = 'https://sulang-words.s3-us-west-2.amazon
 export const S3_SFX_PREFIX: string = 'https://sulang-sfx.s3-us-west-2.amazonaws.com/';
 export const MATT_LINKEDIN: string = 'https://www.linkedin.com/in/mattthewong/';
 export const MATT_GITHUB: string = 'https://github.com/mattthewong';
-export const DEEDEE_LINKEDIN: string = 'https://www.linkedin.com/in/deedee-seojung-kwon-a105941a5/';
+export const DEEDEE_LINKEDIN: string = 'https://www.linkedin.com/in/deedeekwon/';
 export const OSCAR_LINKEDIN: string = 'https://www.linkedin.com/in/onamchim/';
 // Quotes
 export const FEEDBACKSET: Array<Object> = [
@@ -60,7 +60,7 @@ export const FEEDBACKSET: Array<Object> = [
 ];
 // REGEX
 export const REGEX_EMAIL = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-export const REGEX_PASSWORD = new RegExp('^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*])(?=.{8,})');
+export const REGEX_PASSWORD = new RegExp('^(((?=.*[a-z])(?=.*[A-Z]))|((?=.*[a-z])(?=.*[0-9]))|((?=.*[A-Z])(?=.*[0-9])))(?=.{6,})');
 
 // Datasets
 export const WORD_CATEGORIES: Array<Object> = [

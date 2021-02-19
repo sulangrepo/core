@@ -57,11 +57,11 @@ func CreatePayingCustomer(ctx *gin.Context) {
 		},
 	}
 
-	customer, _ := customer.New(customerParams)
+	stripeCustomer, _ := customer.New(customerParams)
 
 	u := mongodb.UpdateFields{}
 	// set the customer ID, premium status, and 100 game attempts in MatchFlip
-	u.Set("StripeID", customer.ID)
+	u.Set("StripeID", stripeCustomer.ID)
 	u.Set("Premium", true)
 	u.Set("WordFlipGamesRemaining", 100)
 	_, err = sess.UpdateUser(user.ID, u)
@@ -71,7 +71,7 @@ func CreatePayingCustomer(ctx *gin.Context) {
 		return
 	}
 
-	api_helper.SendCreatedObject(ctx, customer, "/createPayingCustomer")
+	api_helper.SendCreatedObject(ctx, stripeCustomer, "/createPayingCustomer")
 }
 
 // CreateSubscription creates a Stripe subscription for a user's
@@ -260,14 +260,14 @@ func UpdateCustomer(ctx *gin.Context) {
 	defer sess.Close()
 
 	if userID != cc.user.ID {
-		logger.Error("[POTENTIAL XRSF]: [API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[POTENTIAL XRSF]: [API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
 		return
 	}
 
 	u, err := sess.GetUser(cc.user.ID)
 	if err != nil {
-		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		if err == mongodb.ErrorNotFound {
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
@@ -286,14 +286,14 @@ func UpdateCustomer(ctx *gin.Context) {
 
 	_, err = customer.Get(params.StripeID, nil)
 	if err != nil {
-		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidStripeCustomer)
 		return
 	}
 
 	_, err = paymentmethod.Get(params.NewPaymentMethod, nil)
 	if err != nil {
-		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidStripePaymentMethod)
 		return
 	}
@@ -305,7 +305,7 @@ func UpdateCustomer(ctx *gin.Context) {
 	)
 
 	if err != nil {
-		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to update user [%d]'s Stripe customer account (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, err.Error())
 		return
 	}
@@ -328,7 +328,7 @@ func RetrieveUserSubscription(ctx *gin.Context) {
 
 	userID, err := strconv.ParseUint(ctx.Params.ByName("id"), 10, 64)
 	if err != nil {
-		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
 		return
 	}
@@ -345,17 +345,17 @@ func RetrieveUserSubscription(ctx *gin.Context) {
 	u, err := sess.GetUser(cc.user.ID)
 	if err != nil {
 		if err == mongodb.ErrorNotFound {
-			logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+			logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
 		}
-		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
 
 	if u.StripeID != params.StripeID {
-		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidStripeID)
 		return
 	}
@@ -364,7 +364,7 @@ func RetrieveUserSubscription(ctx *gin.Context) {
 
 	s, err := sub.Get(params.StripeID, nil)
 	if err != nil {
-		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -388,7 +388,7 @@ func CancelUserSubscription(ctx *gin.Context) {
 
 	userID, err := strconv.ParseUint(ctx.Params.ByName("id"), 10, 64)
 	if err != nil {
-		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
 		return
 	}
@@ -397,7 +397,7 @@ func CancelUserSubscription(ctx *gin.Context) {
 	defer sess.Close()
 
 	if userID != cc.user.ID {
-		logger.Error("[POTENTIAL XRSF]: [API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[POTENTIAL XRSF]: [API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
 		return
 	}
@@ -405,11 +405,11 @@ func CancelUserSubscription(ctx *gin.Context) {
 	u, err := sess.GetUser(cc.user.ID)
 	if err != nil {
 		if err == mongodb.ErrorNotFound {
-			logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+			logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
 		}
-		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -424,7 +424,7 @@ func CancelUserSubscription(ctx *gin.Context) {
 
 	_, err = sub.Cancel(params.SubscriptionID, nil)
 	if err != nil {
-		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to cancel user [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -438,7 +438,7 @@ func CancelUserSubscription(ctx *gin.Context) {
 
 	_, err = sess.UpdateUser(cc.user.ID, update)
 	if err != nil {
-		logger.Error("[API] Failed to update user user after cancelling [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to update user user after cancelling [%d]'s Stripe Subscription (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -480,7 +480,7 @@ func RetrieveUserPaymentMethods(ctx *gin.Context) {
 
 	userID, err := strconv.ParseUint(ctx.Params.ByName("id"), 10, 64)
 	if err != nil {
-		logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
 		return
 	}
@@ -489,7 +489,7 @@ func RetrieveUserPaymentMethods(ctx *gin.Context) {
 	defer sess.Close()
 
 	if userID != cc.user.ID {
-		logger.Error("[POTENTIAL XSRF]: [API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[POTENTIAL XSRF]: [API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
 		return
 	}
@@ -497,11 +497,11 @@ func RetrieveUserPaymentMethods(ctx *gin.Context) {
 	u, err := sess.GetUser(cc.user.ID)
 	if err != nil {
 		if err == mongodb.ErrorNotFound {
-			logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+			logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
 		}
-		logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %s", cc.user.ID, params.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d]'s Payment Methods (passed Stripe ID: [%s]): %v", cc.user.ID, params.StripeID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -532,7 +532,7 @@ func CreateSessionForMobile(ctx *gin.Context) {
 	defer sess.Close()
 
 	if userID != cc.user.ID {
-		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
 		return
 	}
@@ -540,11 +540,11 @@ func CreateSessionForMobile(ctx *gin.Context) {
 	u, err := sess.GetUser(cc.user.ID)
 	if err != nil {
 		if err == mongodb.ErrorNotFound {
-			logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+			logger.Error("[API] Failed to retrieve user [%d] for session creation: %v", cc.user.ID, err)
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
 		}
-		logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d] for session creation: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -572,11 +572,13 @@ func CreateSessionForMobile(ctx *gin.Context) {
 	}
 	// update customer data to hold this session id
 	uf := mongodb.UpdateFields{}
-	uf.Set("StripeSessionId", s.ID)
+	if s != nil {
+		uf.Set("StripeSessionId", s.ID)
+	}
 
 	u, err = sess.UpdateUser(u.ID, uf)
 	if err != nil {
-		logger.Error("[API] Failed to update paying customer [%s] after creation: %s", u.Email, err.Error())
+		logger.Error("[API] Failed to update paying customer [%d] after creation: %s", cc.user.ID, err.Error())
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -608,19 +610,19 @@ func RetrieveSessionForMobile(ctx *gin.Context) {
 	defer sess.Close()
 
 	if userID != cc.user.ID {
-		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %s", cc.user.ID, err.Error())
+		logger.Error("POTENTIAL XRSF: [API] Failed to create session for mobile user [%d]'s: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrAuthRequired)
 		return
 	}
 
-	u, err := sess.GetUser(cc.user.ID)
+	_, err = sess.GetUser(cc.user.ID)
 	if err != nil {
 		if err == mongodb.ErrorNotFound {
-			logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+			logger.Error("[API] Failed to retrieve user [%d] for session creation: %v", cc.user.ID, err)
 			api_helper.SendErrorResponse(ctx, 404, api_helper.ErrUserNotFound)
 			return
 		}
-		logger.Error("[API] Failed to retrieve user [%d] for session creation (Stripe ID: [%s]): %s", cc.user.ID, u.StripeID, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d] for session creation: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}

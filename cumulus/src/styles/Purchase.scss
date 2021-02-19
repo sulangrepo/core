@@ -14,19 +14,19 @@
         }
         .slogan {
             font-family: $base-font;
-            font-size: 100px;
+            font-size: $desktop-header-text;
             width: 100vw;
             color: $base-grey;
             @media screen and (max-width: $mobile-break) {
-                font-size: 40px;
+                font-size: $mobile-header-text;
                 padding: 10vh 30px 10px 30px;
             }
         }
         .company-catchphrase {
             margin-bottom: 5vh;
-            font-size: 30px;
+            font-size: $medium-text;
             @media screen and (max-width: $mobile-break) {
-                font-size: 20px;
+                font-size: $small-text;
                 margin: 10px 10vw 5vh 10vw;
             }
         }
@@ -62,7 +62,7 @@
                 width: 50vw;
             }
             @media screen and (max-width: $mobile-break) {
-                width: 80vw;
+                width: 90vw;
                 min-height: 5vh;
             }
             .great-deal {
@@ -73,7 +73,7 @@
                 top: -14px;
                 right: 19px;
                 color: $base-navy;
-                font-size: 25px;
+                font-size: $medium-text;
             }
             .title-box {
                 color: $base-navy;
@@ -82,11 +82,12 @@
                 border-radius: 5px;
                 display: block;
                 padding: 10px;
-                font-size: 50px;
+                font-size: $mobile-header-text;
                 text-align: center;
                 margin: 20px 20px 30px;
                 @media screen and (max-width: $mobile-break) {
                     margin: 10vh 20px 30px;
+                    font-size: $mobile-header-text;
                 }
             }
             .price {
@@ -95,19 +96,19 @@
                 font-weight: 500;
                 color: $sea-foam;
                 @media screen and (max-width: $mobile-break) {
-                    font-size: 40px;
+                    font-size: $medium-text;
                 }
             }
             .cancel-anytime {
                 padding: 1vh 0;
-                font-size: 25px;
+                font-size: $medium-text;
                 line-height: 1;
                 color: #02203c;
             }
             .price-slashed {
                 color: #898e8c;
                 align-self: flex-end;
-                font-size: 25px;
+                font-size: $medium-text;
                 text-decoration: line-through;
                 margin: 0 0 0 10px;
             }
@@ -121,14 +122,14 @@
                     letter-spacing: 0.5px;
                     font-size: 25px;
                     @media screen and (max-width: $mobile-break) {
-                        font-size: 20px;
+                        font-size: $small-text;
                     }
                 }
                 .benefit-icon {
                     display: inline;
                     vertical-align: middle;
                     margin-right: 10px;
-                    font-size: 35px;
+                    font-size: $medium-text;
                     color: $sea-foam;
                 }
             }
@@ -141,7 +142,7 @@
                 display: flex;
                 justify-content: center;
                 .buy-sulang-expert-button {
-                    font-size: 50px;
+                    font-size: $mobile-header-text;
                     margin: 0 0 -44px;
                     height: 100%;
                     border-radius: 4px;
@@ -152,7 +153,7 @@
                     background-color: $salmon;
                     box-shadow: 0 4px 20px -5px $salmon;
                     @media screen and (max-width: $mobile-break) {
-                        font-size: 40px;
+                        font-size: $mobile-header-text;
                     }
                 }
                 .buy-sulang-expert-button:hover {

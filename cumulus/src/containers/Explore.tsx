@@ -144,11 +144,8 @@ export const Explore: React.FC = () => {
                                         },
                                     )
                                     : (
-                                        <div className="search-wrapper">
-                                            <div className="search-error-wrapper">
-                                                <img src={search} className="search-image" alt="search" />
-                                            </div>
-                                            <div className="no-cards-match">{trans('explore.no_card_match')}</div>
+                                        <div className="fox-loader">
+                                            <img src={cuteFox} alt="fox" />
                                         </div>
                                     )}
                             </>

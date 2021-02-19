@@ -127,6 +127,21 @@ func (s *Session) FindWord(wordID uint64) (*Word, error) {
 	return word, nil
 }
 
+func (s *Session) FindWordByEnglishName(name string) (*Word, error) {
+	word := &Word{}
+	cond := bson.M{"en.word": name}
+
+	err := s.mongoDB.Collection(colWords).FindOne(*s.ctx, cond).Decode(&word)
+	if err != nil {
+		logger.Error("[MONGO] Failed to look up a word: %s", name)
+		if err == mongo.ErrNoDocuments {
+			return nil, ErrorNotFound
+		}
+		return nil, err
+	}
+	return word, nil
+}
+
 // FindWordsWithFilters is used for filtering words on a certain type (currently unused)
 func (s *Session) FindWordsWithFilters(category, classification, coverage string) ([]Word, error) {
 	var wordSet []Word
@@ -148,13 +163,16 @@ func (s *Session) FindWordsWithFilters(category, classification, coverage string
 	opts.SetSort(map[string]int{"premium": 1})
 
 	cursor, err := s.mongoDB.Collection(colWords).Find(*s.ctx, cond, opts)
-	for cursor.Next(*s.ctx) {
-		cursor.Decode(&word)
-		wordSet = append(wordSet, word)
-	}
 	if err != nil {
 		logger.Error("[MONGO] Failed to find words: %s", err.Error())
 		return nil, err
+	}
+
+	for cursor.Next(*s.ctx) {
+		if err = cursor.Decode(&word); err != nil {
+			logger.Error("[MONGO] Failed to decode word: %s", err.Error())
+		}
+		wordSet = append(wordSet, word)
 	}
 
 	// Need this to properly return an empty slice.
@@ -206,13 +224,16 @@ func (s *Session) FindWordsWithKeywordSearch(langset []string, keywords string) 
 	query["$or"] = qs
 
 	cursor, err := s.mongoDB.Collection(colWords).Find(*s.ctx, query, opts)
-	for cursor.Next(*s.ctx) {
-		cursor.Decode(&word)
-		wordSet = append(wordSet, word)
-	}
 	if err != nil {
 		logger.Error("[MONGO] Failed to find words: %s", err.Error())
 		return nil, err
+	}
+
+	for cursor.Next(*s.ctx) {
+		if err = cursor.Decode(&word); err != nil {
+			logger.Error("[MONGO] Failed to decode word: %s", err.Error())
+		}
+		wordSet = append(wordSet, word)
 	}
 
 	// Need this to properly return an empty slice.
@@ -246,6 +267,37 @@ func (s *Session) UpdateWord(id uint64, u UpdateFields) (*Word, error) {
 	if u.Has("Favorites") {
 		fields["favorites"] = u.Get("Favorites")
 	}
+	// Japanese
+	if u.Has("JA.Word") {
+		fields["ja.word"] = u.Get("JA.Word")
+	}
+	if u.Has("JA.Definition") {
+		fields["ja.definition"] = u.Get("JA.Definition")
+	}
+	if u.Has("JA.Romaji") {
+		fields["ja.rom"] = u.Get("JA.Romaji")
+	}
+	// Chinese (simplified)
+	if u.Has("ZHS.Word") {
+		fields["zh_s.word"] = u.Get("ZHS.Word")
+	}
+	if u.Has("ZHS.Definition") {
+		fields["zh_s.definition"] = u.Get("ZHS.Definition")
+	}
+	if u.Has("ZHS.Romaji") {
+		fields["zh_s.rom"] = u.Get("ZHS.Romaji")
+	}
+
+	// Chinese (traditional)
+	if u.Has("ZHT.Word") {
+		fields["zh_t.word"] = u.Get("ZHT.Word")
+	}
+	if u.Has("ZHT.Definition") {
+		fields["zh_t.definition"] = u.Get("ZHT.Definition")
+	}
+	if u.Has("ZHT.Romaji") {
+		fields["zh_t.rom"] = u.Get("ZHT.Romaji")
+	}
 
 	opts := options.FindOneAndUpdate().SetUpsert(true)
 	change := bson.M{"$set": fields}
@@ -277,6 +329,15 @@ func (s *Session) DeleteWord(wordID uint64) error {
 		if err == mongo.ErrNoDocuments {
 			return ErrorNotFound
 		}
+		return err
+	}
+	return nil
+}
+
+func (s *Session) DropWordCollection() error {
+	err := s.mongoDB.Collection(colWords).Drop(*s.ctx)
+	if err != nil {
+		logger.Error("[MONGO] Failed to drop word collection: %s", err.Error())
 		return err
 	}
 	return nil

@@ -5,7 +5,7 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
+	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 )
@@ -108,14 +108,15 @@ func FindUserPlaylists(ctx *gin.Context) {
 			return
 		}
 	}
-
-	up, err := sess.GetUserPlaylists(u.ID)
-	if err != nil {
-		logger.Error("[API] Failed to lookup playlists for user[%d]: %s", cc.user.ID, err.Error())
-		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
-		return
+	if u != nil {
+		up, err := sess.GetUserPlaylists(u.ID)
+		if err != nil {
+			logger.Error("[API] Failed to lookup playlists for user[%d]: %s", cc.user.ID, err.Error())
+			api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
+			return
+		}
+		api_helper.SendRequestedObject(ctx, up)
 	}
-	api_helper.SendRequestedObject(ctx, up)
 }
 
 // FindAllPlaylists (Premium Feature not currently used).
@@ -203,81 +204,84 @@ func UpdatePlaylist(ctx *gin.Context) {
 	}
 
 	// ACL check on user match
-	if p.UserID != cc.user.ID {
-		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInsufficientAuth)
-		return
-	}
-	// if non-premium
-	if !cc.user.Premium {
-		// limit amount of words in a playlist to 10
-		if params.WordSet != nil {
-			if len(*params.WordSet) > 10 {
-				api_helper.SendErrorResponse(ctx, 403, api_helper.ErrLimitWordPlaylistCount)
-				return
-			}
+	if p != nil {
+
+		if p.UserID != cc.user.ID {
+			api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInsufficientAuth)
+			return
 		}
-	}
-
-	if params.Name != "" {
-		u.Set("Name", params.Name)
-	}
-
-	if params.WordSet != nil {
-		u.Set("WordSet", *params.WordSet)
-
-		for _, ws := range *params.WordSet {
-			included := false
-			for _, ows := range p.WordAccuracySet {
-				if ws.ID == ows.ID {
-					included = true
+		// if non-premium
+		if !cc.user.Premium {
+			// limit amount of words in a playlist to 10
+			if params.WordSet != nil {
+				if len(*params.WordSet) > 10 {
+					api_helper.SendErrorResponse(ctx, 403, api_helper.ErrLimitWordPlaylistCount)
+					return
 				}
 			}
-			if !included {
-				p.WordAccuracySet = append(p.WordAccuracySet, mongodb.WordAccuracyScore{
-					ID:              ws.ID,
-					AverageAccuracy: 0.0,
-				})
-			}
 		}
-		u.Set("WordAccuracyScore", p.WordAccuracySet)
-	}
-	if params.TotalFlashcardAttempts != nil {
-		u.Set("TotalFCAttempts", *params.TotalFlashcardAttempts)
-	}
-	if params.TotalMultipleChoiceAttempts != nil {
-		u.Set("TotalMCAttempts", *params.TotalMultipleChoiceAttempts)
-	}
-	if params.TotalWordFlipAttempts != nil {
-		u.Set("TotalWFAttempts", *params.TotalWordFlipAttempts)
-	}
-	if params.AvgFlashcardAccuracy != nil {
-		u.Set("AvgFCAccuracy", *params.AvgFlashcardAccuracy)
-	}
-	if params.AvgMultipleChoiceAccuracy != nil {
-		u.Set("AvgMCAccuracy", *params.AvgMultipleChoiceAccuracy)
-	}
-	if params.BestWordFlipCompletiontime != nil {
-		u.Set("BestWFCompletionTime", *params.BestWordFlipCompletiontime)
-	}
-	if params.WordAccuracySet != nil {
-		u.Set("WordAccuracyScore", *params.WordAccuracySet)
-	}
 
-	_, err = sess.UpdatePlaylist(id, u)
+		if params.Name != "" {
+			u.Set("Name", params.Name)
+		}
 
-	if err == mongodb.ErrorDuplicateKey {
-		logger.Error("[API] Failed to update playlist for user[%d]: %s", cc.user.ID, err.Error())
-		api_helper.SendErrorResponse(ctx, 503, mongodb.ErrorDuplicateKey.Error())
-		return
+		if params.WordSet != nil {
+			u.Set("WordSet", *params.WordSet)
+
+			for _, ws := range *params.WordSet {
+				included := false
+				for _, ows := range p.WordAccuracySet {
+					if ws.ID == ows.ID {
+						included = true
+					}
+				}
+				if !included {
+					p.WordAccuracySet = append(p.WordAccuracySet, mongodb.WordAccuracyScore{
+						ID:              ws.ID,
+						AverageAccuracy: 0.0,
+					})
+				}
+			}
+			u.Set("WordAccuracyScore", p.WordAccuracySet)
+		}
+		if params.TotalFlashcardAttempts != nil {
+			u.Set("TotalFCAttempts", *params.TotalFlashcardAttempts)
+		}
+		if params.TotalMultipleChoiceAttempts != nil {
+			u.Set("TotalMCAttempts", *params.TotalMultipleChoiceAttempts)
+		}
+		if params.TotalWordFlipAttempts != nil {
+			u.Set("TotalWFAttempts", *params.TotalWordFlipAttempts)
+		}
+		if params.AvgFlashcardAccuracy != nil {
+			u.Set("AvgFCAccuracy", *params.AvgFlashcardAccuracy)
+		}
+		if params.AvgMultipleChoiceAccuracy != nil {
+			u.Set("AvgMCAccuracy", *params.AvgMultipleChoiceAccuracy)
+		}
+		if params.BestWordFlipCompletiontime != nil {
+			u.Set("BestWFCompletionTime", *params.BestWordFlipCompletiontime)
+		}
+		if params.WordAccuracySet != nil {
+			u.Set("WordAccuracyScore", *params.WordAccuracySet)
+		}
+
+		_, err = sess.UpdatePlaylist(id, u)
+
+		if err == mongodb.ErrorDuplicateKey {
+			logger.Error("[API] Failed to update playlist for user[%d]: %v", cc.user.ID, err)
+			api_helper.SendErrorResponse(ctx, 503, mongodb.ErrorDuplicateKey.Error())
+			return
+		}
+
+		if err != nil {
+			logger.Error("[API] Failed to update playlist for user[%d]: %v", cc.user.ID, err)
+			api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
+			return
+		}
+
+		api_helper.SendNoContent(ctx)
 	}
-
-	if err != nil {
-		logger.Error("[API] Failed to update playlist for user[%d]: %s", cc.user.ID, err.Error())
-		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
-		return
-	}
-
-	api_helper.SendNoContent(ctx)
 }
 
 // DeletePlaylist handles deletion of a single playlist.
@@ -287,7 +291,7 @@ func DeletePlaylist(ctx *gin.Context) {
 
 	id, err := strconv.ParseUint(ctx.Param("id"), 10, 64)
 	if err != nil {
-		logger.Error("Failed to delete playlist for user[%d]: %s", cc.user.ID, err.Error())
+		logger.Error("Failed to delete playlist for user[%d]: %v", cc.user.ID, err)
 		return
 	}
 	sess := mongodb.NewSession()

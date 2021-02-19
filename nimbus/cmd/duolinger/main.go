@@ -12,13 +12,24 @@ import (
 )
 
 var (
-	runWordInjector          = true
+	dropWords                = false
+	seedWords                = false
+	generateMasterListJSON   = false
+	generateMasterListCSV    = false
+	runWordCSVGenerator      = false
+	generateEmailCSV         = false
 	runRomajiUpdater         = false
+	runTargetLanguageUpdater = false
+	runChineseWordUpdater    = false
 	runFavoriteCountRestorer = false
-	runEmailGatherer         = false
+	runWordCorrecter         = true
 	targetLanguage           = "zh_s"
 	inputJSONFileName        = "input.json"
-	originalJSONFileName     = "data.json"
+	defaultDataJSONFileName  = "masterlist.json"
+	//defaultChineseCSVFileName  = "chinese.csv"
+	defaultJapaneseCSVFileName = "ja.csv"
+	//defualtKoreanCSVFileName   = "ko.csv"
+	//defaultSpanishCSVFileNamme = "es.csv"
 )
 
 func main() {
@@ -42,30 +53,79 @@ func main() {
 	sess := mongodb.NewSession()
 	defer sess.Close()
 
-	if runWordInjector {
-		if err := utils.SeedWords(sess); err != nil {
-			logger.Debug("Error in SeedWords handler (%s), exiting...", err.Error())
+	if generateMasterListJSON {
+		if err := utils.ProduceMasterJSONFileFromStructs(sess, ""); err != nil {
+			logger.Debug("Error in ProduceMasterJSONFileFromStructs (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if generateMasterListCSV {
+		if err := utils.GenerateMasterListCSVFromDatabase(sess, ""); err != nil {
+			logger.Debug("Error in GenerateMasterListCSVFromDatabase (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if dropWords {
+		if err := sess.DropWordCollection(); err != nil {
+			logger.Debug("Error in DropWordCollection (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if seedWords {
+		if err := utils.SeedWords(sess, defaultDataJSONFileName); err != nil {
+			logger.Debug("Error in SeedWords (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runRomajiUpdater {
-		if err := utils.UpdateJSONRomaji(sess, originalJSONFileName, inputJSONFileName, targetLanguage); err != nil {
-			logger.Debug("Error in UpdateJSONRomaji handler (%s), exiting...", err.Error())
+		if err := utils.UpdateJSONRomaji(defaultDataJSONFileName, inputJSONFileName, targetLanguage); err != nil {
+			logger.Debug("Error in UpdateJSONRomaji (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runChineseWordUpdater {
+		if err := utils.UpdateChineseWordContent("chinese_en_words.csv", defaultDataJSONFileName); err != nil {
+			logger.Debug("Error in UpdateChineseWordContent (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runTargetLanguageUpdater {
+		if err := utils.UpdateTargetLanguageWordContent(defaultJapaneseCSVFileName, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
+			logger.Debug("Error in UpdateTargetLanguageWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runFavoriteCountRestorer {
-		if err := utils.RestoreWordFavoriteCounts(sess, originalJSONFileName, inputJSONFileName); err != nil {
-			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
+		if err := utils.RestoreWordFavoriteCounts(defaultDataJSONFileName, inputJSONFileName); err != nil {
+			logger.Debug("Error in RestoreWordFavoriteCounts (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
-	if runEmailGatherer {
-		if err := utils.RetrieveUserEmailsAndWriteCSV(sess); err != nil {
-			logger.Debug("Error in RestoreWordFavoriteCounts handler (%s), exiting...", err.Error())
+	if generateEmailCSV {
+		if err := utils.RetrieveUserEmailsAndWriteCSV(sess, ""); err != nil {
+			logger.Debug("Error in RetrieveUserEmailsAndWriteCSV (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runWordCSVGenerator {
+		if err := utils.WriteCSVForTargetLanguage(sess, "", utils.ChineseKey); err != nil {
+			logger.Debug("Error in RetrieveChineseEnglishContentAndWriteCSV (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runWordCorrecter {
+		if err := utils.UpdateTargetRomajiLangWordsAndDefinitions(sess, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
+			logger.Debug("Error in UpdateTargetRomajiLangWordsAndDefinitions (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}

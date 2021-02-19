@@ -87,7 +87,7 @@
         }
         .big-plus {
             margin-top: 5vh;
-            font-size: 80px;
+            font-size: $desktop-header-text;
             font-weight: 600;
             color: $base-red;
             @media screen and (max-width: $mobile-break) {

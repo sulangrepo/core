@@ -5,9 +5,9 @@ import { useHistory } from 'react-router-dom';
 import {
     Public, SportsEsports, MusicNote, Search, BarChart, AllInclusive,
 } from '@material-ui/icons';
+import { Helmet } from 'react-helmet';
 import { Context, context } from '../context/Context';
 import CheckoutForm from './Checkout';
-import { Helmet } from "react-helmet";
 
 const sweetTooth = require('../images/sweet_tooth.svg');
 
@@ -30,79 +30,87 @@ const Purchase: React.FC = () => {
 
     return (
         <>
-        <Helmet>
-        <meta name="description" content="Want more features? Upgrade to Sulang Premium today!" />
-      </Helmet>
-        <div className="view-1-purchase">
-            <div className="main-section-1">
-                <div className="slogan">{trans('purchase.sulang_premium')}</div>
-                <div className="company-catchphrase">{trans('puchase.catchphrase')}</div>
-                <div className="puchase-section">
-                    <div className="sulang-expert-container">
-                        <div className="great-deal">{trans('purchase.great_deal')}</div>
-                        <div className="title-box">{trans('purchase.sulang_expert.title')}</div>
-                        <div className="price">{trans('purchase.sulang_expert.price')}</div>
-                        <div className="cancel-anytime">{trans('purchase.sulang_expert.cancel_anytime')}</div>
-                        <div className="price-slashed">{trans('purchase.sulang_expert.price_slashed')}</div>
-                        <div className="benefits-list-wrapper">
-                            <div className="benefit">
-                                <Public
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_1')}
+            <Helmet>
+                <title>Sulang - Upgrade</title>
+                <meta name="title" content="Sulang - Upgrade" />
+                <meta name="description" content="Want more features? Upgrade to Sulang Premium today!" />
+                <meta property="og:url" content="https://sulang.io/purchase" />
+                <meta property="og:title" content="Sulang - Upgrade" />
+                <meta property="og:description" content="Want more features? Upgrade to Sulang Premium today!" />
+                <meta property="twitter:url" content="https://sulang.io/purchase" />
+                <meta property="twitter:title" content="Sulang - Register" />
+                <meta property="twitter:description" content="Want more features? Upgrade to Sulang Premium today!" />
+            </Helmet>
+            <div className="view-1-purchase">
+                <div className="main-section-1">
+                    <div className="slogan">{trans('purchase.sulang_premium')}</div>
+                    <div className="company-catchphrase">{trans('puchase.catchphrase')}</div>
+                    <div className="puchase-section">
+                        <div className="sulang-expert-container">
+                            <div className="great-deal">{trans('purchase.great_deal')}</div>
+                            <div className="title-box">{trans('purchase.sulang_expert.title')}</div>
+                            <div className="price">{trans('purchase.sulang_expert.price')}</div>
+                            <div className="cancel-anytime">{trans('purchase.sulang_expert.cancel_anytime')}</div>
+                            <div className="price-slashed">{trans('purchase.sulang_expert.price_slashed')}</div>
+                            <div className="benefits-list-wrapper">
+                                <div className="benefit">
+                                    <Public
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_1')}
+                                </div>
+                                <div className="benefit">
+                                    <SportsEsports
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_2')}
+                                </div>
+                                <div className="benefit">
+                                    <BarChart
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_3')}
+                                </div>
+                                <div className="benefit">
+                                    <MusicNote
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_5')}
+                                </div>
+                                <div className="benefit">
+                                    <Search
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_6')}
+                                </div>
+                                <div className="benefit">
+                                    <AllInclusive
+                                        className="benefit-icon"
+                                    />
+                                    {trans('purchase.sulang_expert.benefit_4')}
+                                </div>
                             </div>
-                            <div className="benefit">
-                                <SportsEsports
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_2')}
+                            <img src={sweetTooth} alt="sulang-expert" className="sulang-expert-image" />
+                            <div className="button-wrapper">
+                                <button
+                                    type="button"
+                                    className="buy-sulang-expert-button hover-forward"
+                                    onClick={() => { window.scrollBy(0, 500); }}
+                                >{trans('purchase.sulang_expert.buy_now')}
+                                </button>
                             </div>
-                            <div className="benefit">
-                                <BarChart
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_3')}
-                            </div>
-                            <div className="benefit">
-                                <MusicNote
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_5')}
-                            </div>
-                            <div className="benefit">
-                                <Search
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_6')}
-                            </div>
-                            <div className="benefit">
-                                <AllInclusive
-                                    className="benefit-icon"
-                                />
-                                {trans('purchase.sulang_expert.benefit_4')}
-                            </div>
-                        </div>
-                        <img src={sweetTooth} alt="sulang-expert" className="sulang-expert-image" />
-                        <div className="button-wrapper">
-                            <button
-                                type="button"
-                                className="buy-sulang-expert-button hover-forward"
-                                onClick={() => { window.scrollBy(0, 500); }}
-                            >{trans('purchase.sulang_expert.buy_now')}
-                            </button>
                         </div>
                     </div>
-                </div>
-                <div className="payment-section">
-                    <div className="payment-container">
-                        <CheckoutForm
-                            checkoutMessage="purchase.pay"
-                            checkoutType="activate"
-                        />
+                    <div className="payment-section">
+                        <div className="payment-container">
+                            <CheckoutForm
+                                checkoutMessage="purchase.pay"
+                                checkoutType="activate"
+                            />
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         </>
     );
 };

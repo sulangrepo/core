@@ -55,7 +55,7 @@ const Profile: React.FC = () => {
     const [updateDisabled, setUpdateDisabled] = useState<boolean>(false);
     const appContext: Context = useContext(context);
     const [image, setImage] = useState(appContext.state.userInfo ? appContext.state.userInfo.profileImage !== '' ? appContext.state.userInfo.profileImage : blankImage : blankImage);
-    const [newImage, setNewImage] = useState();
+    const [newImage, setNewImage] = useState<string>();
     const [oldPassword, setOldPassword] = useState<string>();
     const [newPassword, setNewPassword] = useState<string>();
     const [confirmNewPassword, setConfirmNewPassword] = useState<string>();

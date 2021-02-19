@@ -19,7 +19,7 @@
     "@types/react-stripe-elements": "^6.0.4",
     "animejs": "^3.2.0",
     "antd": "^4.6.2",
-    "axios": "^0.19.2",
+    "axios": "^0.21.1",
     "body-scroll-lock": "^3.1.5",
     "clsx": "^1.1.1",
     "dotenv": "^8.2.0",
@@ -46,7 +46,7 @@
     "reactour": "^1.18.0",
     "recompose": "^0.30.0",
     "styled-components": "^5.1.1",
-    "typescript": "3.6.3",
+    "typescript": "^3.8.2",
     "typescript-eslint": "0.0.1-alpha.0",
     "use-debounce": "^3.4.3"
   },

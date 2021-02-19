@@ -7,13 +7,13 @@ import FacebookLogin from 'react-facebook-login/dist/facebook-login-render-props
 import { useTranslation } from 'react-i18next';
 import { Form, Input } from 'antd';
 import { FaFacebook } from 'react-icons/fa';
+import { Helmet } from 'react-helmet';
 import { context, Context } from '../context/Context';
 import { REGEX_EMAIL, REGEX_PASSWORD } from '../utils/Constants';
 import { parseError } from '../utils/Utils';
 import authAPI from '../controllers/authAPI';
 import { UserData, FacebookLoginData } from '../entities/API';
 import usersAPI from '../controllers/usersAPI';
-import { Helmet } from 'react-helmet';
 
 const gImage = require('../images/google.png');
 
@@ -154,116 +154,123 @@ const Login: React.FC<LoginProps> = (props: LoginProps) => {
 
     return (
         <>
-        <Helmet>
-            <title>Login</title>
-            <meta name="description" content="Already have a Sulang account? Login now!" />
-        </Helmet>
-        <div className="relogin-wrapper">
-            <div className="welcome-back-header">{trans('login.header')}</div>
-            <div className="sign-up-form-wrapper">
-                <Form className="ant-advanced-search-form">
-                    <Form.Item>
-                        <Input
-                            type="text"
-                            onChange={(event) => {
-                                setEmail(event.target.value);
-                                if (!REGEX_EMAIL.test(event.target.value)) {
-                                    setErrorEmail(trans('feedback.error.email_validation'));
-                                } else {
-                                    setErrorEmail('');
-                                }
-                            }}
-                            onKeyPress={(e: any) => { return handleLoginAttemptOnKeyPress(e); }}
-                            className="input-field"
-                            placeholder={trans('label.email')}
-                        />
-                    </Form.Item>
-                    <div className="valid-email-error">{errorEmail}</div>
-                    <Form.Item>
-                        <Input
-                            type="password"
-                            onChange={(event) => {
-                                setPassword(event.target.value);
-                                if (!REGEX_PASSWORD.test(event.target.value)) {
-                                    setErrorPassword(trans('feedback.error.password_validation'));
-                                } else {
-                                    setErrorPassword('');
-                                }
-                            }}
-                            onKeyPress={(e: any) => { return handleLoginAttemptOnKeyPress(e); }}
-                            className="input-field"
-                            placeholder={trans('label.password')}
-                        />
-                    </Form.Item>
-                    <div className="valid-password-error">{errorPassword}</div>
-                    <div className="button-container">
-                        <FacebookLogin
-                            appId={process.env.REACT_APP_FACEBOOK_APP_ID}
-                            autoLoad={false}
-                            cssClass="facebook-button-outer"
-                            fields="name,email,picture"
-                            scope="email"
-                            redirectUri="https://sulang.io/login"
-                            callback={handleFBLoginResponse}
-                            render={(renderProps) => {
-                                return (
-                                    <button
-                                        type="button"
-                                        className="facebook-button"
-                                        onClick={() => {
-                                            ReactGA.event({
-                                                category: 'Facebook Login',
-                                                action  : 'User attempted to login via Facebook.',
-                                            });
-                                            return handleFacebookInvocation(renderProps);
-                                        }}
-                                    >
-                                        <FaFacebook size="28" className="facebook-icon" />
-                                        {trans('login.login_with_facebook')}
-                                    </button>
-                                );
-                            }}
-                        />
-                        <button
-                            type="button"
-                            className="login-button"
-                            onClick={() => {
-                                ReactGA.event({
-                                    category: 'Google Login',
-                                    action  : 'User attempted to login via Google.',
-                                });
-                                return handleGoogleCodeRequest();
-                            }}
-                        >
-                            <div className="img-wrapper">
-                                <img alt="google" src={gImage} className="google-image" />
-                            </div>
-                            <span className="sign-in-text">{trans('login.login_with_google')}</span>
-                        </button>
+            <Helmet>
+                <title>Sulang - Login</title>
+                <meta name="title" content="Sulang - Login" />
+                <meta name="description" content="Welcome Back to Sulang." />
+                <meta property="og:url" content="https://sulang.io/login" />
+                <meta property="og:title" content="Sulang - Login" />
+                <meta property="og:description" content="Welcome Back to Sulang." />
+                <meta property="twitter:url" content="https://sulang.io/login" />
+                <meta property="twitter:title" content="Sulang - Login" />
+                <meta property="twitter:description" content="Welcome Back to Sulang." />
+            </Helmet>
+            <div className="relogin-wrapper">
+                <div className="welcome-back-header">{trans('login.header')}</div>
+                <div className="sign-up-form-wrapper">
+                    <Form className="ant-advanced-search-form">
+                        <Form.Item>
+                            <Input
+                                type="text"
+                                onChange={(event) => {
+                                    setEmail(event.target.value);
+                                    if (!REGEX_EMAIL.test(event.target.value)) {
+                                        setErrorEmail(trans('feedback.error.email_validation'));
+                                    } else {
+                                        setErrorEmail('');
+                                    }
+                                }}
+                                onKeyPress={(e: any) => { return handleLoginAttemptOnKeyPress(e); }}
+                                className="input-field"
+                                placeholder={trans('label.email')}
+                            />
+                        </Form.Item>
+                        <div className="valid-email-error">{errorEmail}</div>
+                        <Form.Item>
+                            <Input
+                                type="password"
+                                onChange={(event) => {
+                                    setPassword(event.target.value);
+                                    if (!REGEX_PASSWORD.test(event.target.value)) {
+                                        setErrorPassword(trans('feedback.error.password_validation'));
+                                    } else {
+                                        setErrorPassword('');
+                                    }
+                                }}
+                                onKeyPress={(e: any) => { return handleLoginAttemptOnKeyPress(e); }}
+                                className="input-field"
+                                placeholder={trans('label.password')}
+                            />
+                        </Form.Item>
+                        <div className="valid-password-error">{errorPassword}</div>
+                        <div className="button-container">
+                            <FacebookLogin
+                                appId={process.env.REACT_APP_FACEBOOK_APP_ID}
+                                autoLoad={false}
+                                cssClass="facebook-button-outer"
+                                fields="name,email,picture"
+                                scope="email"
+                                redirectUri="https://sulang.io/login"
+                                callback={handleFBLoginResponse}
+                                render={(renderProps) => {
+                                    return (
+                                        <button
+                                            type="button"
+                                            className="facebook-button"
+                                            onClick={() => {
+                                                ReactGA.event({
+                                                    category: 'Facebook Login',
+                                                    action  : 'User attempted to login via Facebook.',
+                                                });
+                                                return handleFacebookInvocation(renderProps);
+                                            }}
+                                        >
+                                            <FaFacebook size="28" className="facebook-icon" />
+                                            {trans('login.login_with_facebook')}
+                                        </button>
+                                    );
+                                }}
+                            />
+                            <button
+                                type="button"
+                                className="login-button"
+                                onClick={() => {
+                                    ReactGA.event({
+                                        category: 'Google Login',
+                                        action  : 'User attempted to login via Google.',
+                                    });
+                                    return handleGoogleCodeRequest();
+                                }}
+                            >
+                                <div className="img-wrapper">
+                                    <img alt="google" src={gImage} className="google-image" />
+                                </div>
+                                <span className="sign-in-text">{trans('login.login_with_google')}</span>
+                            </button>
+                        </div>
+                    </Form>
+                    <hr className="breakpoint" />
+                    <div className="have-account-section">
+                        <div className="already-have-account">
+                            {trans('login.no_account')}
+                            <NavLink to="/register" className="sign-in-link">
+                                {' '}
+                                {trans('login.sign_up_here')}
+                            </NavLink>
+                        </div>
                     </div>
-                </Form>
-                <hr className="breakpoint" />
-                <div className="have-account-section">
-                    <div className="already-have-account">
-                        {trans('login.no_account')}
-                        <NavLink to="/register" className="sign-in-link">
-                            {' '}
-                            {trans('login.sign_up_here')}
-                        </NavLink>
-                    </div>
+                    <button
+                        type="button"
+                        disabled={!formValid}
+                        onClick={handleLoginAttempt}
+                        className={
+                            formValid ? 'register-button hvr-forward' : 'register-button'
+                        }
+                    >
+                        {trans('login.login_button')}
+                    </button>
                 </div>
-                <button
-                    type="button"
-                    disabled={!formValid}
-                    onClick={handleLoginAttempt}
-                    className={
-                        formValid ? 'register-button hvr-forward' : 'register-button'
-                    }
-                >
-                    {trans('login.login_button')}
-                </button>
             </div>
-        </div>
         </>
     );
 };

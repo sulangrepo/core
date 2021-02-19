@@ -75,7 +75,7 @@
         font-family: $base-font;
         right: 50px;
         top: 17px;
-        font-size: 18px;
+        font-size: $small-text;
         font-weight: 600;
         color: $base-grey;
     }
@@ -94,24 +94,35 @@
             font-family: $base-font;
             font-weight: 500;
             padding: 5px 10px;
-            font-size: 40px;
+            font-size: $medium-text;
+        }
+        .word-learning:hover {
+            cursor: pointer;
         }
         .word-ro {
             font-family: $base-font;
             padding: 2px 10px;
-            font-size: 20px;
+            font-size: $small-text;
         }
 
         .word-native {
             font-family: $base-font;
             padding: 2px 10px;
-            font-size: 23px;
+            font-size: $small-text;
+        }
+
+        .word-native:hover {
+            cursor: pointer;
         }
 
         .icon {
             text-align: center;
             padding-top: 25px;
             max-width: 100px;
+        }
+
+        .icon:hover {
+            cursor: pointer;
         }
     }
     .favorited-icon,
@@ -132,6 +143,19 @@
     .forward-label:hover {
         background-color: $light-gold;
         color: white;
+    }
+    a {
+        color: $base-grey;
+    }  
+    a::selection,
+    a:hover {
+        color: $base-grey;
+    }
+    .no-access-message {
+        padding-top: 15px;
+        font-family: $base-font;
+        font-weight: 800;
+        font-size: $small-text;  
     }
 }
 

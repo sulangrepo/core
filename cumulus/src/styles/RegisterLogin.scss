@@ -8,7 +8,7 @@
     .welcome-back-header {
         text-align: center;
         font-family: $base-font;
-        font-size: 80px;
+        font-size: $desktop-header-text;
         font-weight: 600;
         color: $base-grey;
         padding-top: 15vh;
@@ -21,7 +21,7 @@
         text-align: center;
         font-family: $base-font;
         font-weight: 400;
-        font-size: 18px;
+        font-size: $small-text;
         padding-bottom: 2vh;
     }
     
@@ -41,14 +41,14 @@
         }
         .ant-advanced-search-form {
             .input-field {
-                font-size: 25px;
+                font-size: $small-text;
                 font-family: $base-font;
                 width: 50vw;
                 @media screen and (max-width: $tablet-break) {
                     width: 400px;
                 }
                 @media screen and (max-width: $mobile-break) {
-                    width: 70vw;
+                    width: 80vw;
                 }
             }
             .valid-email-error,
@@ -62,7 +62,7 @@
         .have-account-section {
             font-family: $base-font;
             .already-have-account {
-                font-size: 18px;
+                font-size: $small-text;
                 color: $base-grey;
                 .sign-in-link {
                     color: $light-blue;
@@ -84,7 +84,7 @@
         }
         .agreement-text {
             font-family: $base-font;
-            font-size: 18px;
+            font-size: $small-text;
             color: $base-grey;
             .privacy-policy,
             .terms-and-conditions {
@@ -103,8 +103,9 @@
             border-radius: 30px;
             padding: 10px 30px;
             font-family: $base-font;
-            font-size: 22px;
+            font-size: $small-text;
             z-index: 1000;
+            outline: none;
             cursor: pointer;
         }
         .register-button:hover {

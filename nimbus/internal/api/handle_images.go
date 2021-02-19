@@ -49,14 +49,6 @@ func init() {
 	s3Service = svc
 }
 
-// S3Object is a wrapper for creating a new instance of the S3 client with a session
-func S3Object(service string) (*session.Session, error) {
-	var cfg *aws.Config
-	region := config.GetString("api.aws_region")
-	cfg = aws.NewConfig().WithRegion(region)
-	return session.NewSession(cfg)
-}
-
 // UploadImageToS3 handles user images uploads to S3.
 func UploadImageToS3(ctx *gin.Context) {
 	var params struct {
@@ -106,7 +98,7 @@ func UploadImageToS3(ctx *gin.Context) {
 	})
 
 	if err != nil {
-		logger.Error("[API] Failed to upload user [%d] image. Error from S3 uploader: %s", id, err.Error())
+		logger.Error("[API] Failed to upload user [%d] image. Error from S3 uploader: %v", id, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrS3UploadFailed)
 		return
 	}
@@ -114,16 +106,16 @@ func UploadImageToS3(ctx *gin.Context) {
 	uf := mongodb.UpdateFields{}
 	uf.Set("S3ProfileImage", true)
 	uf.Set("ProfileImage", "")
-	sess.UpdateUser(id, uf)
+	_, err = sess.UpdateUser(id, uf)
 
 	if err == mongodb.ErrorDuplicateKey {
-		logger.Error("[API] Failed to upload user [%d] image. Duplicate key error: %s", id, err.Error())
+		logger.Error("[API] Failed to upload user [%d] image. Duplicate key error: %v", id, err)
 		api_helper.SendErrorResponse(ctx, 503, mongodb.ErrorDuplicateKey.Error())
 		return
 	}
 
 	if err != nil {
-		logger.Error("[API] Failed to upload user [%d] image. Database error: %s", id, err.Error())
+		logger.Error("[API] Failed to upload user [%d] image. Database error: %v", id, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -135,7 +127,7 @@ func UploadImageToS3(ctx *gin.Context) {
 func RetrieveUserImageFromS3(ctx *gin.Context) {
 	id, err := strconv.ParseUint(ctx.Param("userId"), 10, 64)
 	if err != nil {
-		logger.Error("[API] Failed to retrieve user [%d] image. ID parse error: %s", id, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d] image. ID parse error: %v", id, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidUserID)
 		return
 	}
@@ -157,7 +149,7 @@ func RetrieveUserImageFromS3(ctx *gin.Context) {
 		Key:    aws.String(fmt.Sprintf("user-%d-image", cc.user.ID)),
 	})
 	if err != nil {
-		logger.Error("[API] Failed to retrieve user [%d] image. Error from S3 Downloader: %s", id, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d] image. Error from S3 Downloader: %v", id, err)
 		return
 	}
 	var pp string
@@ -166,7 +158,7 @@ func RetrieveUserImageFromS3(ctx *gin.Context) {
 
 	dec := json.NewDecoder(br)
 	if err := dec.Decode(&pp); err != nil {
-		logger.Error("[API] Failed to retrieve user [%d] image. Decode error: %s", id, err.Error())
+		logger.Error("[API] Failed to retrieve user [%d] image. Decode error: %v", id, err)
 		return
 	}
 

@@ -2,7 +2,7 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
+	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 	"github.com/sulangrepo/core/nimbus/internal/ses"

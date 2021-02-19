@@ -4,10 +4,10 @@ import (
 	"fmt"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
+	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
-	utils "github.com/sulangrepo/core/nimbus/internal/utils"
+	"github.com/sulangrepo/core/nimbus/internal/utils"
 )
 
 // CreateTargetedWordFeedback creates user feedback for a given word.
@@ -29,14 +29,14 @@ func CreateTargetedWordFeedback(ctx *gin.Context) {
 	cc := GetClientContext(ctx)
 	// ACL checks
 	if cc.user.ID != params.UserID {
-		logger.Error("[API] Failed to generate feedback from user[%d]. User ID [%d] not the same as context ID [%d].", params.UserID, params.UserID, cc.user.ID)
+		logger.Error("[API] Failed to generate feedback from user[%d]. User ID [%d] not the same as context ID [%d].", cc.user.ID, params.UserID, cc.user.ID)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrUnauthenticatedClient)
 		return
 	}
 
 	w, err := sess.FindWord(params.WordID)
 	if err != nil {
-		logger.Error("[API] Failed to generate feedback from user[%d]. Word lookup error: %s", params.UserID, err.Error())
+		logger.Error("[API] Failed to generate feedback from user[%d]. Word lookup error: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -44,28 +44,28 @@ func CreateTargetedWordFeedback(ctx *gin.Context) {
 	sw := utils.NormalizeString(params.SuggestedWord)
 
 	if sw == "" {
-		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested word invalid: %s", params.SuggestedWord)
+		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested word invalid: %s", cc.user.ID, params.SuggestedWord)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidWord)
 		return
 	}
 
 	nd := utils.NormalizeString(params.SuggestedDefNative)
 	if nd == "" {
-		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested definition invalid: %s", params.SuggestedDefNative)
+		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested definition invalid: %s", cc.user.ID, params.SuggestedDefNative)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidDefinition)
 		return
 	}
 
 	err = sess.CheckPostability(params.UserID, params.WordID)
 	if err != nil {
-		logger.Error("[API] Failed to generate feedback from user[%d]: %s", err.Error())
+		logger.Error("[API] Failed to generate feedback from user[%d]: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrDuplicateFeedback)
 		return
 	}
 
 	wf, err := sess.CreateWordFeedback(w.ID, params.UserID, sw, nd)
 	if err != nil {
-		logger.Error("[API] Failed to generate feedback from user[%d]: %s", err.Error())
+		logger.Error("[API] Failed to generate feedback from user[%d]: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}
@@ -85,26 +85,28 @@ func CreateNewWordFeedback(ctx *gin.Context) {
 		return
 	}
 
+	cc := GetClientContext(ctx)
+
 	sess := mongodb.NewSession()
 	defer sess.Close()
 
 	sw := utils.NormalizeString(params.SuggestedWord)
 	if sw == "" {
-		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested word invalid: %s", params.SuggestedWord)
+		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested word invalid: %s", cc.user.ID, params.SuggestedWord)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidWord)
 		return
 	}
 
 	nd := utils.NormalizeString(params.SuggestedDefinitionNative)
 	if nd == "" {
-		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested native definition invalid: %s", params.SuggestedDefinitionNative)
+		logger.Error("[API] Failed to generate feedback from user[%d]. Suggested native definition invalid: %s", cc.user.ID, params.SuggestedDefinitionNative)
 		api_helper.SendErrorResponse(ctx, 403, api_helper.ErrInvalidDefinition)
 		return
 	}
 
 	wf, err := sess.CreateNewWordFeedback(params.UserID, sw, nd, "")
 	if err != nil {
-		logger.Error("[API] Failed to generate feedback from user[%d]: %s", err.Error())
+		logger.Error("[API] Failed to generate feedback from user[%d]: %v", cc.user.ID, err)
 		api_helper.SendErrorResponse(ctx, 503, api_helper.ErrDatabase)
 		return
 	}

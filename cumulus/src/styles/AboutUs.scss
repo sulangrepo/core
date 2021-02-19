@@ -19,20 +19,20 @@
         .oscar {
             font-family: $base-font;
             .name {
-                font-size: 35px;
+                font-size: $mobile-header-text;
                 font-weight: 800;
             }
             .title {
                 color: $stripe;
-                font-size: 30px;
+                font-size: $medium-text;
                 font-weight: 600;
             }
             .bio {
                 padding: 3vh 0;
-                font-size: 25px;
+                font-size: $small-text;
                 max-width: 30vw;
                 @media screen and (max-width: $tablet-break) {
-                    max-width: 70vw;
+                    max-width: 90vw;
                 }
             }
             .profile-img-matt,

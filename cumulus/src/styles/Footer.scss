@@ -7,6 +7,7 @@
         font-family: $base-font;
         color: $base-background;
         padding-bottom: 10px;
+        font-size: $footer-text;
     }
     .footer-container {
         display: flex;
@@ -54,7 +55,7 @@
         color: white;
         font-family: $base-font;
         .question-header {
-            font-size: 20px;
+            font-size: $small-text;
             @media screen and (max-width: $mobile-break) {
                 padding-top: 20px;
             }
@@ -65,10 +66,16 @@
             width: 300px;
             @media screen and (max-width: $mobile-break) {
                 width: auto;
+                padding: 0 20px;
+                font-size: $footer-text;
             }
         }
         @media screen and (max-width: $tablet-break) {
             width: auto;
+        }
+
+        a {
+            font-size: $footer-text;
         }
     }
 
@@ -83,6 +90,7 @@
             margin-top: 20px;
             a {
                 color: white;
+                font-size: $footer-text;
             }
             .footer-social {
                 margin-left: 1vw;
@@ -98,7 +106,8 @@
             margin-top: 10px;
         }
         .company-header {
-            font-size: 20px;
+            padding-top: 5px;
+            font-size: $small-text;
         }
     }
 
@@ -107,10 +116,13 @@
         a {
             color: white;
             margin-top: 10px;
+            font-size: $footer-text;
         }
         .legal-header {
-            font-size: 20px;
-            margin-bottom: 2vh;
+            font-size: $small-text;
+            @media screen and (max-width: $mobile-break) {          
+                padding-top: 10px;
+            }
         }
     }
 }

@@ -3,7 +3,7 @@ package config
 type conf map[string]interface{}
 
 // ProdModeEnabled is used for globally controlling config type
-var ProdModeEnabled = false
+var ProdModeEnabled = true
 
 var prodConfig = conf{
 	"api": conf{
@@ -12,7 +12,8 @@ var prodConfig = conf{
 		"secure_cookies":         true,
 		"cors_origins":           []string{"https://sulang.io"},
 		"allow_credentials":      true,
-		"expose_headers":         []string{"X-Xsrf-Guard"},
+		"expose" +
+			"_headers":         []string{"X-Xsrf-Guard"},
 		"prod_mode":              true,
 		"supportedLanguageCodes": []string{"en", "ja", "es", "ko", "zh_s", "zh_t"},
 		"google_redirect_uri":    "https://sulang.io/oauth2callback",

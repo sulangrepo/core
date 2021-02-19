@@ -8,20 +8,26 @@
     .faq-title {
         text-align: center;
         color: $sea-foam;
-        font-size: 40px;
+        font-size: $mobile-header-text;
         font-weight: 1500;
     }
     .faq-meaning {
         text-align: center;
         color: $stripe;
-        font-size: 25px;
+        font-size: $medium-text;
         padding-bottom: 5vh;
+        @media screen and (max-width: $mobile-break) {          
+            padding-bottom: 10px;
+        }
     }
     .faq-area {
         padding: 2vh 8vw;
         display: flex;
         justify-content: flex-start;
         flex-direction: column;
+        @media screen and (max-width: $mobile-break) {          
+            padding: 2vh 2vw;
+        }
         .ind-fac {
             border-left: 1px solid $salmon;
             border-left-width: 10px;
@@ -29,7 +35,7 @@
             margin: 20px 0px;
             padding: 0px 10px;
             color: $base-grey;
-            font-size: 25px;
+            font-size: $small-text;
             .question {
                 font-weight: 500;
             }

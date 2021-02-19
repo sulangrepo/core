@@ -3,289 +3,217 @@ package utils
 import (
 	"encoding/csv"
 	"encoding/json"
-	"errors"
+	"fmt"
 	"io/ioutil"
 	"os"
+	"strconv"
 
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 )
 
-// SeedWords injects all words into mongo from data.json.
-func SeedWords(sess *mongodb.Session) error {
+const (
+	DefEnglishCSVColName     = "en"
+	DefJapaneseCSVColName    = "ja"
+	DefKoreanCSVColName      = "ko"
+	DefSpanishCSVColName     = "es"
+	DefTradChineseCSVColName = "zh_t"
+	DefSimpchineseCSVColName = "zh_t"
+	wordColName              = "word"
+	altColName               = "alt"
+	definitionColName        = "definition"
+	romajiColName            = "rom"
+	originColName            = "origin"
+	classificationColName    = "classification"
+	categoryColName          = "category"
+	premiumColName           = "premium"
+	favoritesColName         = "favorites"
+	imageColName             = "image"
+	idColName                = "id"
+)
 
-	file, err := ioutil.ReadFile("data.json")
-	if err != nil {
-		logger.Error("Failed to read JSON file: %s", err.Error())
-		return err
-	}
+var (
+	allLangs = []string{"EN", "JA", "KO", "ES", "ZH_T", "ZH_S"}
+)
 
-	var obj []mongodb.Word
-	err = json.Unmarshal(file, &obj)
-	if err != nil {
-		logger.Error("Failed to unmarshal JSON file to struct: %s", err.Error())
-		return err
-	}
-
-	for i := 0; i < len(obj); i++ {
-		newWord := mongodb.Word{
-			ID:             uint64(i) + 1,
-			EN:             obj[i].EN,
-			JA:             obj[i].JA,
-			KO:             obj[i].KO,
-			ES:             obj[i].ES,
-			ZHS:            obj[i].ZHS,
-			ZHT:            obj[i].ZHT,
-			Origin:         obj[i].Origin,
-			Classification: obj[i].Classification,
-			Category:       obj[i].Category,
-			Image:          obj[i].Image,
-			Premium:        obj[i].Premium,
-		}
-		logger.Debug("Inserting word #%d", i)
-		sess.CreateWordBackdoor(newWord)
-	}
-
-	return nil
-}
-
-func readJSONFileIntoUserDataset(inputJSONFile string) ([]mongodb.User, error) {
-	jsonFile, err := ioutil.ReadFile(inputJSONFile)
-	if err != nil {
-		logger.Error("Failed to read JSON file: %s", err.Error())
-		return []mongodb.User{}, err
-	}
-
-	var userSet []mongodb.User
-	err = json.Unmarshal(jsonFile, &userSet)
-	if err != nil {
-		logger.Error("Failed to unmarshall original JSON file: %s", err.Error())
-		return []mongodb.User{}, err
-	}
-
-	return userSet, nil
-}
-
-func readJSONFilesIntoWordStructs(originalJSON, inputJSON string) ([]mongodb.Word, []mongodb.Word, error) {
-	originalFile, err := ioutil.ReadFile(originalJSON)
-	if err != nil {
-		logger.Error("Failed to read JSON file: %s", err.Error())
-		return []mongodb.Word{}, []mongodb.Word{}, err
-	}
-
-	var originalSet []mongodb.Word
-	err = json.Unmarshal(originalFile, &originalSet)
-	if err != nil {
-		logger.Error("Failed to unmarshall original JSON file: %s", err.Error())
-		return []mongodb.Word{}, []mongodb.Word{}, err
-	}
-
-	inputFile, err := ioutil.ReadFile(inputJSON)
-	if err != nil {
-		logger.Error("Failed to read JSON file: %s", err.Error())
-		return []mongodb.Word{}, []mongodb.Word{}, err
-	}
-
-	var inputSet []mongodb.Word
-	err = json.Unmarshal(inputFile, &inputSet)
-	if err != nil {
-		logger.Error("Failed to unmarshall new JSON file: %s", err.Error())
-		return []mongodb.Word{}, []mongodb.Word{}, err
-	}
-	return originalSet, inputSet, nil
-}
-
-func generateWordOutputJSON(wordOutput []mongodb.Word) error {
-	output, err := json.Marshal(wordOutput)
+func structToJSON(any interface{}, outputFn string) error {
+	output, err := json.Marshal(any)
 	if err != nil {
 		logger.Error("Failed to marshal word set to JSON: %s", err.Error())
 		return err
 	}
-	err = ioutil.WriteFile("output.json", output, 0644)
+	err = ioutil.WriteFile(outputFn, output, 0644)
 	if err != nil {
 		return err
 	}
 	return nil
 }
 
-// UpdateJSONRomaji updates a key for a language based on current data.json
-// and input json file.
-func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, language string) error {
-
-	if originalJSONFile == "" {
-		return errors.New("Invalid original JSON file name. Not found")
-	}
-
-	if inputJSONFile == "" {
-		return errors.New("Invalid input JSON file name. Not found")
-	}
-
-	originalSet, inputSet, err := readJSONFilesIntoWordStructs(originalJSONFile, inputJSONFile)
+// csvToStringArray is a generic function that converts a CSV to an [][]string{}
+func csvToStringArray(fn string) ([][]string, error) {
+	csvFile, err := os.Open(fn)
 	if err != nil {
-		return err
+		return [][]string{}, err
 	}
-	var newSet []mongodb.Word
-	for index1, ow := range originalSet {
-		uw := ow
-		for index2, iw := range inputSet {
-			switch language {
-			case "zh_t":
-				if uw.ZHT.Word == iw.ZHT.Word && iw.ZHT.Word != "" {
-					uw.ZHT.Romanji = iw.ZHT.Romanji
-					originalSet[index1] = uw
-					logger.Debug("[ZHT] Successfully replaced [%s] with [%s].", ow.ZHT.Romanji, uw.ZHT.Romanji)
-					logger.Debug("[ZHT] OSet Index: %d | ISet Index: %d.", index1, index2)
-				}
-			case "zh_s":
-				if uw.ZHS.Word == iw.ZHS.Word && iw.ZHS.Word != "" {
-					uw.ZHS.Romanji = iw.ZHS.Romanji
-					originalSet[index1] = uw
-					logger.Debug("[ZHS] Successfully replaced [%s] with [%s].", ow.ZHS.Romanji, uw.ZHS.Romanji)
-					logger.Debug("[ZHS] OSet Index: %d | ISet Index: %d.", index1, index2)
-				}
-			case "ko":
-				if uw.KO.Word == iw.KO.Word && iw.KO.Word != "" {
-					uw.KO.Romanji = iw.KO.Romanji
-					originalSet[index1] = uw
-					logger.Debug("[KO] Successfully replaced [%s] with [%s].", ow.KO.Romanji, uw.KO.Romanji)
-					logger.Debug("[KO] OSet Index: %d | ISet Index: %d.", index1, index2)
-				}
-			case "ja":
-				if uw.JA.Word == iw.JA.Word && iw.JA.Word != "" {
-					uw.JA.Romanji = iw.JA.Romanji
-					originalSet[index1] = uw
-					logger.Debug("[JA] Successfully replaced [%s] with [%s].", ow.JA.Romanji, uw.JA.Romanji)
-					logger.Debug("[JA] OSet Index: %d | ISet Index: %d.", index1, index2)
-				}
+
+	defer csvFile.Close()
+
+	r := csv.NewReader(csvFile)
+	records, err := r.ReadAll()
+	if err != nil {
+		return [][]string{}, err
+	}
+
+	for i, row := range records {
+		for j, item := range row {
+			if len(item) <= 2 { // empty
+				continue
 			}
-		}
-		newSet = append(newSet, uw)
-	}
-
-	logger.Debug("Size of original dataset: %d words.", len(originalSet))
-	logger.Debug("Size of original dataset: %d words.", len(newSet))
-
-	if err = generateWordOutputJSON(newSet); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// RestoreWordFavoriteCounts restores the favorite count of a file based on existing mongodb data.
-func RestoreWordFavoriteCounts(sess *mongodb.Session, originalJSONFile, inputJSONFile string) error {
-
-	originalSet, inputSet, err := readJSONFilesIntoWordStructs(originalJSONFile, inputJSONFile)
-	if err != nil {
-		return err
-	}
-
-	var newSet []mongodb.Word
-	for _, ow := range originalSet {
-		uw := ow
-		for _, iw := range inputSet {
-			if ow.EN.Word == iw.EN.Word && uw.Favorites != iw.Favorites {
-				// Update Favorites
-				logger.Debug("Updating favorite count of word [%s] from [%d] to [%d].", ow.EN.Word, ow.Favorites, iw.Favorites)
-				uw.Favorites = iw.Favorites
-			}
-
-		}
-		newSet = append(newSet, uw)
-	}
-
-	if err = generateWordOutputJSON(newSet); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-// SeedRootPlaylist adds a root playlist to the database.
-func SeedRootPlaylist(sess *mongodb.Session) {
-
-	var ws []mongodb.Word
-	var fws []mongodb.Word
-
-	file, err := ioutil.ReadFile("data.json")
-	if err != nil {
-		logger.Error("Failed to read JSON file: %s", err.Error())
-		return
-	}
-
-	err = json.Unmarshal(file, &ws)
-	if err != nil {
-		logger.Error("Failed to unmarshall JSON file: %s", err.Error())
-		return
-	}
-
-	for i := 0; i < len(ws); i++ {
-		if ws[i].Category == "food" {
-			nw := mongodb.Word{
-				ID:             uint64(i) + 1,
-				EN:             ws[i].EN,
-				JA:             ws[i].JA,
-				KO:             ws[i].KO,
-				ZHS:            ws[i].ZHS,
-				ZHT:            ws[i].ZHT,
-				ES:             ws[i].ES,
-				Origin:         ws[i].Origin,
-				Classification: ws[i].Classification,
-				Category:       ws[i].Category,
-				Image:          ws[i].Image,
-				Premium:        ws[i].Premium,
-			}
-			fws = append(fws, nw)
+			records[i][j] = item
 		}
 	}
 
-	sess.CreatePlaylistBackdoor(35, "Food!", fws)
+	return records[1:], nil // cut off top row (headers)
 }
 
-// RetrieveUserEmailsAndWriteCSV writes a CSV for all user emails
-func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session) error {
-	users, err := sess.FindUsers()
-	if err != nil {
-		logger.Error("Failed to find users: %s", err.Error())
-		return err
-	}
+func stringArrayToChineseWord(stringArray [][]string) ([]mongodb.Word, error) {
+	wordSet := []mongodb.Word{}
 
-	file, err := os.Create("emailList.csv")
-	if err != nil {
-		logger.Fatal("failed to create CSV file: %s", err.Error())
-	}
-	defer file.Close()
-
-	writer := csv.NewWriter(file)
-	defer writer.Flush()
-
-	for _, user := range users {
-		err := writer.Write([]string{user.Email})
+	for _, row := range stringArray {
+		word := mongodb.Word{}
+		word.ZHT = mongodb.RomanjiLang{
+			Word:       row[0],
+			Definition: row[1],
+			Romanji:    row[2],
+		}
+		word.ZHS = mongodb.RomanjiLang{
+			Word:       row[3],
+			Definition: row[4],
+			Romanji:    row[5],
+		}
+		word.EN = mongodb.DefaultSet{
+			Word:       row[6],
+			Definition: row[7],
+		}
+		id, err := strconv.Atoi(row[8])
 		if err != nil {
-			logger.Fatal("Cannot write to file %s", err.Error())
-			return err
+			return nil, err
 		}
+
+		word.ID = uint64(id)
+
+		wordSet = append(wordSet, word)
 	}
-	logger.Info("Successfully wrote CSV to local directory.")
-	return nil
+	return wordSet, nil
 }
 
-func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
+func stringArrayToRomajiLanguageSet(stringArray [][]string, targetLang string) ([]mongodb.Word, error) {
+	wordSet := []mongodb.Word{}
 
-	users, err := readJSONFileIntoUserDataset(inputJSONfile)
-	if err != nil {
-		return err
-	}
-
-	for _, user := range users {
-		// check premium behavior
-		if user.Premium {
-
-		} else {
-
+	for _, row := range stringArray {
+		word := mongodb.Word{}
+		switch targetLang {
+		case JapaneseKey:
+			word.JA = mongodb.RomanjiLang{
+				Word:       row[0],
+				Definition: row[1],
+				Romanji:    row[2],
+			}
+		case KoreanKey:
+			word.KO = mongodb.RomanjiLang{
+				Word:       row[0],
+				Definition: row[1],
+				Romanji:    row[2],
+			}
+		}
+		word.EN = mongodb.DefaultSet{
+			Word:       row[3],
+			Definition: row[4],
+		}
+		id, err := strconv.Atoi(row[5])
+		if err != nil {
+			return nil, err
 		}
 
+		word.ID = uint64(id)
+		wordSet = append(wordSet, word)
+	}
+	return wordSet, nil
+}
+
+func generateAllColumns() []string {
+	var cols []string
+
+	for _, lang := range allLangs {
+		columns := []string{}
+
+		wordCol := lang + "_" + wordColName
+		altCol := lang + "_" + altColName
+		defCol := lang + "_" + definitionColName
+		columns = append(columns, wordCol, altCol, defCol)
+
+		if lang != DefEnglishCSVColName && lang != DefSpanishCSVColName {
+			romajiCol := lang + "_" + romajiColName
+			columns = append(columns, romajiCol)
+		}
+		cols = append(cols, columns...)
 	}
 
-	return nil
+	// non-language specific columns
+	cols = append(cols, originColName, classificationColName, categoryColName, imageColName, favoritesColName, premiumColName)
+
+	return cols
+}
+
+func generateEnZHCSVColumns() []string {
+	langs := []string{DefTradChineseCSVColName, DefSimpchineseCSVColName, DefEnglishCSVColName}
+	var cols []string
+
+	for _, lang := range langs {
+		wordCol := lang + "_" + wordColName
+		defCol := lang + "_" + definitionColName
+		cols = append(cols, wordCol, defCol)
+		if lang != DefEnglishCSVColName {
+			romajiCol := lang + "_" + romajiColName
+			cols = append(cols, romajiCol)
+		}
+	}
+
+	cols = append(cols, idColName)
+	return cols
+}
+
+func generateRomajiLangColumns(targetLang string) []string {
+	langs := []string{}
+	switch targetLang {
+	case JapaneseKey:
+		langs = append(langs, DefJapaneseCSVColName)
+	case KoreanKey:
+		langs = append(langs, defaultKoreanEnOutputCSVName)
+	}
+	langs = append(langs, DefEnglishCSVColName)
+	var cols []string
+	for _, lang := range langs {
+		wordCol := lang + "_" + wordColName
+		defCol := lang + "_" + definitionColName
+		cols = append(cols, wordCol, defCol)
+		if lang != DefEnglishCSVColName {
+			romajiCol := lang + "_" + romajiColName
+			cols = append(cols, romajiCol)
+		}
+	}
+
+	cols = append(cols, idColName)
+	return cols
+}
+
+func wQuotes(s string) string {
+	return fmt.Sprintf("%q", s)
+}
+
+func woQuotes(s string) string {
+	if len(s) > 2 {
+		return s[1 : len(s)-1]
+	}
+	return s
 }

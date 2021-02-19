@@ -7,12 +7,6 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-// exported
-const (
-	EN = "en"
-	JA = "ja"
-)
-
 type (
 	WordAccuracyScore struct {
 		ID              uint64  `bson:"id," json:"id"`

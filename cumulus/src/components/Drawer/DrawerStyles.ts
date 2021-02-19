@@ -53,7 +53,6 @@ const useDrawerStyles = makeStyles((theme) => {
             marginRight: theme.spacing(2),
         },
         menuItemList: {
-            marginTop      : '8vh',
             backgroundColor: '#94a8f1',
             opacity        : 1.0,
             fontFamily     : 'Electolize',

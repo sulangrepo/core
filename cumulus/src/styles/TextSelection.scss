@@ -60,6 +60,7 @@ button::selection,
 .like-count::selection,
 .icon::selection,
 .premium-logo-mini::selection,
-.premium-logo-wrapper::selection {
+.premium-logo-wrapper::selection,
+.no-access-message::selection {
     background: $light-blue; /* WebKit/Blink Browsers */
 }
