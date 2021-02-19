@@ -15,7 +15,7 @@ import (
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 	"github.com/sulangrepo/core/nimbus/internal/slack"
-	utils "github.com/sulangrepo/core/nimbus/internal/utils"
+	"github.com/sulangrepo/core/nimbus/internal/utils"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )

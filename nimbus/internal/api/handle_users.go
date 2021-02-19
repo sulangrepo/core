@@ -7,14 +7,14 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
+	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/authtoken"
 	"github.com/sulangrepo/core/nimbus/internal/config"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
 	"github.com/sulangrepo/core/nimbus/internal/ses"
 	"github.com/sulangrepo/core/nimbus/internal/slack"
-	utils "github.com/sulangrepo/core/nimbus/internal/utils"
+	"github.com/sulangrepo/core/nimbus/internal/utils"
 )
 
 const (
@@ -286,7 +286,9 @@ func UpdateUser(ctx *gin.Context) {
 		if params.Native != "" {
 			u.Set("Native", params.Native)
 			// First time register on native language; send welcome email
-			ses.SendWelcomeEmail(ctx, sess, params.Native, user)
+			if err := ses.SendWelcomeEmail(ctx, sess, params.Native, user); err != nil {
+				logger.Error("[API] Failed send welcome error to newly registered user: %v", err)
+			}
 		}
 	}
 

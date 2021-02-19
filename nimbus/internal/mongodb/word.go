@@ -127,6 +127,21 @@ func (s *Session) FindWord(wordID uint64) (*Word, error) {
 	return word, nil
 }
 
+func (s *Session) FindWordByEnglishName(name string) (*Word, error) {
+	word := &Word{}
+	cond := bson.M{"en.word": name}
+
+	err := s.mongoDB.Collection(colWords).FindOne(*s.ctx, cond).Decode(&word)
+	if err != nil {
+		logger.Error("[MONGO] Failed to look up a word: %s", name)
+		if err == mongo.ErrNoDocuments {
+			return nil, ErrorNotFound
+		}
+		return nil, err
+	}
+	return word, nil
+}
+
 // FindWordsWithFilters is used for filtering words on a certain type (currently unused)
 func (s *Session) FindWordsWithFilters(category, classification, coverage string) ([]Word, error) {
 	var wordSet []Word
@@ -245,6 +260,37 @@ func (s *Session) UpdateWord(id uint64, u UpdateFields) (*Word, error) {
 	}
 	if u.Has("Favorites") {
 		fields["favorites"] = u.Get("Favorites")
+	}
+	// Japanese
+	if u.Has("JA.Word") {
+		fields["ja.word"] = u.Get("JA.Word")
+	}
+	if u.Has("JA.Definition") {
+		fields["ja.definition"] = u.Get("JA.Definition")
+	}
+	if u.Has("JA.Romaji") {
+		fields["ja.rom"] = u.Get("JA.Romaji")
+	}
+	// Chinese (simplified)
+	if u.Has("ZHS.Word") {
+		fields["zh_s.word"] = u.Get("ZHS.Word")
+	}
+	if u.Has("ZHS.Definition") {
+		fields["zh_s.definition"] = u.Get("ZHS.Definition")
+	}
+	if u.Has("ZHS.Romaji") {
+		fields["zh_s.rom"] = u.Get("ZHS.Romaji")
+	}
+
+	// Chinese (traditional)
+	if u.Has("ZHT.Word") {
+		fields["zh_t.word"] = u.Get("ZHT.Word")
+	}
+	if u.Has("ZHT.Definition") {
+		fields["zh_t.definition"] = u.Get("ZHT.Definition")
+	}
+	if u.Has("ZHT.Romaji") {
+		fields["zh_t.rom"] = u.Get("ZHT.Romaji")
 	}
 
 	opts := options.FindOneAndUpdate().SetUpsert(true)

@@ -22,14 +22,14 @@ const (
 
 // UPDATE METHODS
 // UpdateJSONRomaji updates a key for a language based on current data.json and input json file.
-func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, language string) error {
+func UpdateJSONRomaji(originalJSONFile, inputJSONFile, language string) error {
 
 	if originalJSONFile == "" {
-		return errors.New("Invalid original JSON file name. Not found")
+		return errors.New("invalid original JSON file name. not found")
 	}
 
 	if inputJSONFile == "" {
-		return errors.New("Invalid input JSON file name. Not found")
+		return errors.New("invalid input JSON file name. Not found")
 	}
 
 	originalSet, inputSet, err := readJSONFilesIntoWordStructs(originalJSONFile, inputJSONFile)
@@ -85,7 +85,7 @@ func UpdateJSONRomaji(sess *mongodb.Session, originalJSONFile, inputJSONFile, la
 }
 
 // RestoreWordFavoriteCounts restores the favorite count of a file based on existing mongodb data.
-func RestoreWordFavoriteCounts(sess *mongodb.Session, originalJSONFile, inputJSONFile string) error {
+func RestoreWordFavoriteCounts(originalJSONFile, inputJSONFile string) error {
 
 	originalSet, inputSet, err := readJSONFilesIntoWordStructs(originalJSONFile, inputJSONFile)
 	if err != nil {
@@ -135,7 +135,7 @@ func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
 	return nil
 }
 
-func UpdateChineseWordContent(sess *mongodb.Session, csvFile, masterListJSON string) error {
+func UpdateChineseWordContent(csvFile, masterListJSON string) error {
 	records, err := csvToStringArray(csvFile)
 	if err != nil {
 		return err
@@ -181,7 +181,7 @@ func UpdateChineseWordContent(sess *mongodb.Session, csvFile, masterListJSON str
 	return nil
 }
 
-func UpdateTargetLanguageWordContent(sess *mongodb.Session, csvFile, masterListJSON, targetLang string) error {
+func UpdateTargetLanguageWordContent(csvFile, masterListJSON, targetLang string) error {
 	records, err := csvToStringArray(csvFile)
 	if err != nil {
 		return err
@@ -214,31 +214,91 @@ func UpdateTargetLanguageWordContent(sess *mongodb.Session, csvFile, masterListJ
 	updated = masterListStructure
 	for i, word := range masterListStructure {
 		// assumes we have access to the English + IDs
-		if word.ID != updatingSet[i].ID && word.EN.Word != updatingSet[i].EN.Word {
-			logger.Debug("Words are not the same (%s vs. %s) skipping...", word.EN.Word, updatingSet[i].EN.Word)
-			continue
-		}
-		switch targetLang {
-		case ChineseKey:
-			word.ZHT.Word = updatingSet[i].ZHT.Word
-			word.ZHT.Definition = updatingSet[i].ZHT.Definition
-			word.ZHT.Romanji = updatingSet[i].ZHT.Romanji
-			word.ZHS.Word = updatingSet[i].ZHS.Word
-			word.ZHS.Definition = updatingSet[i].ZHS.Definition
-			word.ZHS.Romanji = updatingSet[i].ZHS.Romanji
-		case JapaneseKey:
-			word.JA.Word = updatingSet[i].JA.Word
-			word.JA.Definition = updatingSet[i].JA.Definition
-			word.JA.Romanji = updatingSet[i].JA.Romanji
-		}
+		if updatingSet != nil {
+			if word.ID != updatingSet[i].ID && word.EN.Word != updatingSet[i].EN.Word {
+				logger.Debug("Words are not the same (%s vs. %s) skipping...", word.EN.Word, updatingSet[i].EN.Word)
+				continue
+			}
+			switch targetLang {
+			case ChineseKey:
+				word.ZHT.Word = updatingSet[i].ZHT.Word
+				word.ZHT.Definition = updatingSet[i].ZHT.Definition
+				word.ZHT.Romanji = updatingSet[i].ZHT.Romanji
+				word.ZHS.Word = updatingSet[i].ZHS.Word
+				word.ZHS.Definition = updatingSet[i].ZHS.Definition
+				word.ZHS.Romanji = updatingSet[i].ZHS.Romanji
+			case JapaneseKey:
+				word.JA.Word = updatingSet[i].JA.Word
+				word.JA.Definition = updatingSet[i].JA.Definition
+				word.JA.Romanji = updatingSet[i].JA.Romanji
+			}
 
-		updated[i] = word
+			updated[i] = word
+		}
 
 	}
 
 	now := time.Now().Format(time.RFC3339)
 	if err := structToJSON(updated, fmt.Sprintf("masterlist_%s.json", now)); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+func UpdateTargetRomajiLangWordsAndDefinitions(sess *mongodb.Session, masterListName, targetLang string) error {
+	masterListStructure, err := readJSONFileIntoWordStruct(masterListName)
+	if err != nil {
+		return err
+	}
+	for _, word := range masterListStructure {
+		original, err := sess.FindWordByEnglishName(word.EN.Word)
+		if err != nil {
+			logger.Warn("Failed to find word via English context (%s): %v", word.EN.Word, err)
+			continue
+		}
+		uf := mongodb.UpdateFields{}
+		switch targetLang {
+		case JapaneseKey:
+			if word.JA.Word != original.JA.Word {
+				uf.Set("JA.Word", word.JA.Word)
+			}
+			if word.JA.Definition != original.JA.Definition {
+				uf.Set("JA.Definition", word.JA.Definition)
+			}
+			if word.JA.Romanji != original.JA.Romanji {
+				uf.Set("JA.Romaji", word.JA.Romanji)
+			}
+		case ChineseKey:
+			if word.ZHS.Word != original.ZHS.Word {
+				uf.Set("ZHS.Word", word.ZHS.Word)
+			}
+			if word.ZHS.Definition != original.ZHS.Definition {
+				uf.Set("ZHS.Definition", word.ZHS.Definition)
+			}
+			if word.ZHS.Romanji != original.ZHS.Romanji {
+				uf.Set("ZHS.Romaji", word.ZHS.Romanji)
+			}
+			if word.ZHT.Word != original.ZHT.Word {
+				uf.Set("ZHT.Word", word.ZHT.Word)
+			}
+			if word.ZHT.Definition != original.ZHT.Definition {
+				uf.Set("ZHT.Definition", word.ZHT.Definition)
+			}
+			if word.ZHT.Romanji != original.ZHT.Romanji {
+				uf.Set("ZHT.Romaji", word.ZHT.Romanji)
+			}
+		default:
+		}
+		//	Perform updates
+		_, err = sess.UpdateWord(original.ID, uf)
+		if err != nil {
+			logger.Warn("Failed to update word via mongo update handler: %v", err)
+			continue
+		}
+		if len(uf) != 0 {
+			logger.Info("Successfully updated word #%d's %s (%s) via mongo update handler!", word.ID, targetLang, word.EN.Word)
+		}
 	}
 
 	return nil

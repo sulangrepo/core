@@ -12,27 +12,27 @@ import (
 )
 
 var (
-	dropWords                  = false
-	seedWords                  = false
-	generateMasterListJSON     = false
-	generateMasterListCSV      = false
-	runWordCSVGenerator        = false
-	generateEmailCSV           = false
-	runRomajiUpdater           = false
-	runTargetLanguageUpdater   = true
-	runChineseWordUpdater      = false
-	runFavoriteCountRestorer   = false
-	targetLanguage             = "zh_s"
-	inputJSONFileName          = "input.json"
-	defaultDataJSONFileName    = "masterlist.json"
-	defaultChineseCSVFileName  = "chinese.csv"
+	dropWords                = false
+	seedWords                = false
+	generateMasterListJSON   = false
+	generateMasterListCSV    = false
+	runWordCSVGenerator      = false
+	generateEmailCSV         = false
+	runRomajiUpdater         = false
+	runTargetLanguageUpdater = false
+	runChineseWordUpdater    = false
+	runFavoriteCountRestorer = false
+	runWordCorrecter         = true
+	targetLanguage           = "zh_s"
+	inputJSONFileName        = "input.json"
+	defaultDataJSONFileName  = "masterlist.json"
+	//defaultChineseCSVFileName  = "chinese.csv"
 	defaultJapaneseCSVFileName = "ja.csv"
-	defualtKoreanCSVFileName   = "ko.csv"
-	defaultSpanishCSVFileNamme = "es.csv"
+	//defualtKoreanCSVFileName   = "ko.csv"
+	//defaultSpanishCSVFileNamme = "es.csv"
 )
 
 func main() {
-
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -82,28 +82,28 @@ func main() {
 	}
 
 	if runRomajiUpdater {
-		if err := utils.UpdateJSONRomaji(sess, defaultDataJSONFileName, inputJSONFileName, targetLanguage); err != nil {
+		if err := utils.UpdateJSONRomaji(defaultDataJSONFileName, inputJSONFileName, targetLanguage); err != nil {
 			logger.Debug("Error in UpdateJSONRomaji (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runChineseWordUpdater {
-		if err := utils.UpdateChineseWordContent(sess, "chinese_en_words.csv", defaultDataJSONFileName); err != nil {
+		if err := utils.UpdateChineseWordContent("chinese_en_words.csv", defaultDataJSONFileName); err != nil {
 			logger.Debug("Error in UpdateChineseWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runTargetLanguageUpdater {
-		if err := utils.UpdateTargetLanguageWordContent(sess, defaultJapaneseCSVFileName, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
+		if err := utils.UpdateTargetLanguageWordContent(defaultJapaneseCSVFileName, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
 			logger.Debug("Error in UpdateTargetLanguageWordContent (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}
 
 	if runFavoriteCountRestorer {
-		if err := utils.RestoreWordFavoriteCounts(sess, defaultDataJSONFileName, inputJSONFileName); err != nil {
+		if err := utils.RestoreWordFavoriteCounts(defaultDataJSONFileName, inputJSONFileName); err != nil {
 			logger.Debug("Error in RestoreWordFavoriteCounts (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
@@ -119,6 +119,13 @@ func main() {
 	if runWordCSVGenerator {
 		if err := utils.WriteCSVForTargetLanguage(sess, "", utils.ChineseKey); err != nil {
 			logger.Debug("Error in RetrieveChineseEnglishContentAndWriteCSV (%s), exiting...", err.Error())
+			os.Exit(1)
+		}
+	}
+
+	if runWordCorrecter {
+		if err := utils.UpdateTargetRomajiLangWordsAndDefinitions(sess, defaultDataJSONFileName, utils.JapaneseKey); err != nil {
+			logger.Debug("Error in UpdateTargetRomajiLangWordsAndDefinitions (%s), exiting...", err.Error())
 			os.Exit(1)
 		}
 	}

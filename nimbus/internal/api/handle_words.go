@@ -8,7 +8,7 @@ import (
 	"sort"
 
 	"github.com/gin-gonic/gin"
-	api_helper "github.com/sulangrepo/core/nimbus/internal/api_helper"
+	"github.com/sulangrepo/core/nimbus/internal/api_helper"
 	"github.com/sulangrepo/core/nimbus/internal/config"
 	"github.com/sulangrepo/core/nimbus/internal/logger"
 	"github.com/sulangrepo/core/nimbus/internal/mongodb"
@@ -133,7 +133,7 @@ func FindWordsByFilter(ctx *gin.Context) {
 
 	// handles removal of non-premium content
 	if !cc.user.Premium {
-		adjws := []mongodb.Word{}
+		var adjws []mongodb.Word
 		for _, word := range w {
 			// mask all supported languages first
 			preserved := word
