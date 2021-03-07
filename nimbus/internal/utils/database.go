@@ -1,3 +1,4 @@
+
 package utils
 
 import (
@@ -115,9 +116,9 @@ func RestoreWordFavoriteCounts(originalJSONFile, inputJSONFile string) error {
 
 // STATISTICS
 
-func runBehaviorValidationOnUserDataSet(inputJSONfile string) error {
+func runBehaviorValidationOnUserDataSet(inputJSONFile string) error {
 
-	users, err := readJSONFileIntoUserDataset(inputJSONfile)
+	users, err := readJSONFileIntoUserDataset(inputJSONFile)
 	if err != nil {
 		return err
 	}
