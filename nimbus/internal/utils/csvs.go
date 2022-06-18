@@ -47,7 +47,7 @@ func RetrieveUserEmailsAndWriteCSV(sess *mongodb.Session, outputFn string) error
 	defer writer.Flush()
 
 	for _, user := range users {
-		err := writer.Write([]string{user.Email})
+		err := writer.Write([]string{user.Name, user.Email})
 		if err != nil {
 			logger.Fatal("Cannot write to file %s", err.Error())
 			return err

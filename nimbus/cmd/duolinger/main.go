@@ -17,12 +17,12 @@ var (
 	generateMasterListJSON   = false
 	generateMasterListCSV    = false
 	runWordCSVGenerator      = false
-	generateEmailCSV         = false
+	generateEmailCSV         = true
 	runRomajiUpdater         = false
 	runTargetLanguageUpdater = false
 	runChineseWordUpdater    = false
 	runFavoriteCountRestorer = false
-	runWordCorrecter         = true
+	runWordCorrecter         = false
 	targetLanguage           = "zh_s"
 	inputJSONFileName        = "input.json"
 	defaultDataJSONFileName  = "masterlist.json"
