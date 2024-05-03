@@ -1,0 +1,224 @@
+
+@import 'variables.scss';
+
+.payment-section {
+    font-family: $base-font;
+    
+    .Form {
+        font-family: $base-font;
+        animation: fade 200ms ease-out;
+        background-color: $base-background;
+    }
+    .back-to-cards-button {
+        cursor: pointer;
+    }
+    
+    .FormGroup {
+        text-align: center;
+        margin: 20px 15px 20px;
+        padding: 0;
+        color: $stripe;
+        border-style: none;
+        background-color: lighten($base-background, 10);
+        will-change: opacity, transform;
+        box-shadow: 0 6px 9px rgba(50, 50, 93, 0.06), 0 2px 5px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 $base-background;
+        border-radius: 4px;
+        @media screen and (max-width: $mobile-break) {
+            margin: 0;
+            padding: 0px 10px;
+            width: 100vw;
+        }
+    }
+      
+    .FormRow {
+        color: $stripe;
+        display: -ms-flexbox;
+        display: flex;
+        -ms-flex-align: center;
+        align-items: center;
+        margin-left: 15px;
+        border-top: 1px solid $base-background;
+
+    }
+    
+    .FormRow:first-child {
+        color: $stripe;
+        border-top: none;
+    }
+      
+    .FormRowLabel {
+        width: 15%;
+        min-width: 70px;
+        padding: 11px 0;
+        color: $stripe;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    @keyframes void-animation-out {
+        0%,
+        to {
+            opacity: 1;
+        }
+    }
+    
+    .FormRowInput:-webkit-autofill {
+        -webkit-text-fill-color: #fce883;
+        color: $stripe;
+
+        /* Hack to hide the default webkit autofill */
+        transition: background-color 100000000s;
+        animation: 1ms void-animation-out;
+    }
+      
+    .FormRowInput {
+        font-size: 16px;
+        width: 100%;
+        padding: 11px 15px 11px 0;
+        color: $stripe;
+        background-color: transparent;
+        animation: 1ms void-animation-out;
+    }
+    
+    .SubmitButton {
+        font-family: $base-font;
+        display: block;
+        font-size: 30px;
+        width: calc(100% - 30px);
+        height: 60px;
+        margin: 40px 15px 0;
+        background-color: $stripe;
+        box-shadow: 0 6px 9px rgba(50, 50, 93, 0.06), 0 2px 5px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 $stripe;
+        border-radius: 4px;
+        color: $base-background;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 100ms ease-in-out;
+        will-change: transform, background-color, box-shadow;
+    }
+    
+    .SubmitButton:active {
+        background-color: $stripe;
+        box-shadow: 0 6px 9px rgba(50, 50, 93, 0.06), 0 2px 5px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 $stripe;
+        transform: scale(0.99);
+    }
+      
+    .SubmitButton.SubmitButton--error {
+        transform: translateY(15px);
+    }
+    
+    .SubmitButton.SubmitButton--error:active {
+        transform: scale(0.99) translateY(15px);
+    }
+      
+    .SubmitButton:disabled {
+        opacity: 0.5;
+        cursor: default;
+        background-color: $stripe;
+        box-shadow: none;
+    }
+      
+    .ErrorMessage {
+        color: #fff;
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        padding: 0 15px;
+        font-size: 13px;
+        margin-top: 0px;
+        width: 100%;
+        transform: translateY(-15px);
+        opacity: 0;
+        animation: fade 150ms ease-out;
+        animation-delay: 50ms;
+        animation-fill-mode: forwards;
+        will-change: opacity, transform;
+    }
+    
+    input,
+    button {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        outline: none;
+        border-style: none;
+    }
+      
+    .ErrorMessage svg {
+        margin-right: 10px;
+    }
+      
+    .Result {
+        margin-top: 50px;
+        text-align: center;
+    }
+      
+    .ResultTitle,
+    .ResultDescription {
+        color: $stripe;
+        font-weight: 500;
+        margin-bottom: 8px;
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .PremiumButton {
+        border-radius: 5px;
+        box-shadow: 0 6px 9px rgba(50, 50, 93, 0.06), 0 2px 5px rgba(0, 0, 0, 0.08),
+            inset 0 1px 0 $stripe;
+        background-color: $stripe;
+        color: $base-background;
+        width: 100px;
+        min-height: 50px;
+    }
+      
+    .ResultMessage {
+        color: $stripe;
+        font-size: 14px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        line-height: 1.6em;
+        text-align: center;
+    }
+      
+    .ResetButton {
+        border: 0;
+        cursor: pointer;
+        background: transparent;
+    }
+      
+    .StripeElement--webkit-autofill {
+        background: transparent !important;
+    }
+      
+    .StripeElement {
+        width: 100%;
+        padding: 11px 15px 11px 0;
+    }
+
+    .login-checkout,
+    .login-button {
+        margin-top: 10vh;
+        color: $stripe;
+        font-size: 50px;
+        font-weight: 400;
+        margin-bottom: 25px;
+        text-align: center;
+        @media screen and (max-width: $mobile-break) {
+            font-size: $medium-text;
+            a {
+                justify-content: center;
+                align-content: center;
+                margin: auto;
+            }
+        }
+    }
+    .login-button {
+        border-bottom: 1px solid $stripe;
+        box-shadow: 0px 1px 0px $stripe, 0px 1px 0px
+    }
+}

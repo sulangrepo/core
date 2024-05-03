@@ -1,0 +1,47 @@
+@import 'variables.scss';
+
+.faq-wrapper {
+    background-color: $base-background;
+    padding-top: 15vh;
+    min-height: 100vh;
+    font-family: $base-font;
+    .faq-title {
+        text-align: center;
+        color: $sea-foam;
+        font-size: $mobile-header-text;
+        font-weight: 1500;
+    }
+    .faq-meaning {
+        text-align: center;
+        color: $stripe;
+        font-size: $medium-text;
+        padding-bottom: 5vh;
+        @media screen and (max-width: $mobile-break) {          
+            padding-bottom: 10px;
+        }
+    }
+    .faq-area {
+        padding: 2vh 8vw;
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+        @media screen and (max-width: $mobile-break) {          
+            padding: 2vh 2vw;
+        }
+        .ind-fac {
+            border-left: 1px solid $salmon;
+            border-left-width: 10px;
+            border-left-color: $salmon;
+            margin: 20px 0px;
+            padding: 0px 10px;
+            color: $base-grey;
+            font-size: $small-text;
+            .question {
+                font-weight: 500;
+            }
+            .answer {
+                font-weight: 800;
+            }
+        }
+    }
+}

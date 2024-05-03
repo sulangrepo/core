@@ -1,0 +1,194 @@
+@import 'variables.scss';
+
+.relogin-wrapper {
+    background-color: $base-background;
+    min-height: 100vh;
+    padding-bottom: 10vh;
+    .welcome-register-header,
+    .welcome-back-header {
+        text-align: center;
+        font-family: $base-font;
+        font-size: $desktop-header-text;
+        font-weight: 600;
+        color: $base-grey;
+        padding-top: 15vh;
+        @media screen and (max-width: $mobile-break) {
+            margin: 0 10px;
+            font-size: 40px;
+        }
+    }
+    .welcome-register-description {
+        text-align: center;
+        font-family: $base-font;
+        font-weight: 400;
+        font-size: $small-text;
+        padding-bottom: 2vh;
+    }
+    
+    .sign-up-form-wrapper {
+        padding-top: 5vh;
+        padding-bottom: 5vh;
+        text-align: center;
+        background-color: lighten($base-background, 5);
+        box-shadow: $header-box-shadow;
+        border-radius: 25px;
+        margin: 0vh 20vw 0vh 20vw;
+        @media screen and (max-width: $tablet-break) {
+            margin: 0vh 10vw 0vh 10vw;
+        }
+        @media screen and (max-width: $mobile-break) {
+            margin: 0vh 3vw 1vh 3vw;
+        }
+        .ant-advanced-search-form {
+            .input-field {
+                font-size: $small-text;
+                font-family: $base-font;
+                width: 50vw;
+                @media screen and (max-width: $tablet-break) {
+                    width: 400px;
+                }
+                @media screen and (max-width: $mobile-break) {
+                    width: 80vw;
+                }
+            }
+            .valid-email-error,
+            .valid-password-error {
+                color: $base-red;
+                margin-bottom: 1em;
+                font-family: $base-font;
+                font-size: 16px;
+            }
+        }
+        .have-account-section {
+            font-family: $base-font;
+            .already-have-account {
+                font-size: $small-text;
+                color: $base-grey;
+                .sign-in-link {
+                    color: $light-blue;
+                }
+            }
+        }
+        .valid-email-error,
+        .valid-password-error,
+        .agreement-text,
+        .have-account-section {
+            @media screen and (max-width: $tablet-break) {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+            @media screen and (max-width: $mobile-break) {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+        }
+        .agreement-text {
+            font-family: $base-font;
+            font-size: $small-text;
+            color: $base-grey;
+            .privacy-policy,
+            .terms-and-conditions {
+                color: $light-blue;
+            }
+        }
+        .breakpoint {
+            border: none;
+            height: 2px;
+            background-color: $light-grey;
+        }
+        .register-button {
+            margin-top: 15px;
+            background-color: $light-blue;
+            border: 1px solid $base-gold;
+            border-radius: 30px;
+            padding: 10px 30px;
+            font-family: $base-font;
+            font-size: $small-text;
+            z-index: 1000;
+            outline: none;
+            cursor: pointer;
+        }
+        .register-button:hover {
+            color: $base-background;
+            background-color: lighten($light-blue, 10);
+        }
+        .register-button:disabled {
+            background-color: $light-grey;
+            color: $base-grey;
+            border: none;
+            cursor: not-allowed;
+        }
+        .register-button:disabled:hover {
+            cursor: not-allowed
+        }
+        .button-container {
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 15px;
+            .facebook-button {
+                font-family: Helvetica,sans-serif;
+                font-weight: 700;
+                -webkit-font-smoothing: antialiased;
+                color: #fff;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                flex-direction: row;
+                align-items: center;
+                font-size: 15px;
+                text-decoration: none;
+                transition: background-color 0.3s,border-color 0.3s;
+                background-color: $facebook;
+                border: calc(0.06887vw + 0.67769px) solid $facebook;
+                padding: 10px 10px 10px 10px; // calc(0.34435vw + 13.38843px) calc(0.34435vw + 18.38843px);
+                border-radius: 4px;
+                max-width: 250px;
+                align-items: center;
+                -webkit-appearance: button;
+                overflow: visible;
+                margin-bottom: 10px;
+                vertical-align: top;
+                .facebook-icon {
+                    padding-top: 2px;
+                    margin-right: 5px;
+                }
+            }
+            .login-button {
+                padding: 0px;
+                background-color: $base-background;
+                border-radius: 4px;
+                border: 1px solid transparent;
+                border: 2px solid $facebook;
+                background-color: $facebook;
+                color: white;
+                font-family: Roboto,arial,sans-serif;
+                font-weight: 500;
+                font-size: 20px;
+                letter-spacing: 0.21px;
+                .img-wrapper {
+                    border-radius: 1px;
+                    float: left;
+                    padding: 15px;
+                    background-color: white;
+                    .google-image {
+                        width: 18px;
+                        height: 18px;
+                        display: block;
+                    }
+                }
+                .sign-in-text {
+                    font-size: 15px;
+                    line-height: 48px;
+                    font-weight: 500;
+                    margin-left: 20px;
+                    margin-right: 20px;
+                    vertical-align: top;
+                    min-width: 120px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,105 @@
+@import 'variables.scss';
+
+// Material UI Overrides
+.MuiToolbar-root {
+    background-color: $base-blue;
+}
+
+.MuiPaper-root,
+.MuiPaper-elevation0,
+.MuiDrawer-paper,
+.makeStyles-drawerPaper-17,
+.MuiDrawer-paperAnchorLeft,
+.MuiDrawer-paperAnchorDockedLeft {
+    background-color: $base-background !important;
+}
+
+.MuiList-root,
+.MuiList-padding {
+    a {
+        text-decoration: none;
+        color: $base-grey;
+    }
+}
+
+.panel-icon {
+    color: $light-blue;
+}
+
+.playlist-select-wrapper {
+    .MuiList-root,
+    .makeStyles-root-68,
+    .MuiList-padding,
+    .MuiList-subheader {
+        @media screen and (max-width: $mobile-break) {
+            margin: 0px 10px;
+        }
+    }
+}
+
+.MuiTypography-h6 {
+    color: $base-background;
+}
+
+.MuiSnackbarContent-root,
+.MuiSnackbar-root,
+.MuiSnackbar-anchorOriginTopCenter,
+.MuiSnackbarContent-message {
+    align-content: center!important;
+    text-align: center!important;
+    justify-content: center!important;
+}
+
+.makeStyles-iconVariant-13 {
+    display: none!important;
+}
+
+
+.MuiIconButton-root,
+.MuiIconButton-colorInherit {
+    position: absolute!important;
+    right: 5px!important;
+}
+
+.fancy-icon-1 {
+    margin-top: 2vh!important;
+    position: absolute!important;
+    right: 10vw!important;
+    background-image: linear-gradient(to right, #796eff 0%, #ff5263 100%);
+    font-size: 10px;
+    @media screen and (max-width: $monitor-break) {
+        right: 12vw;
+    }
+    @media screen and (max-width: $muilg-break) {
+        right: 12vw!important;
+    }
+    @media screen and (max-width: $tablet-break) {
+        right: 14vw;
+    }
+    @media screen and (max-width: $mobile-break) {
+        position: relative!important;
+        right: 0px!important
+    }
+}
+
+.fancy-icon-1:hover {
+    background-image: linear-gradient(
+        to right,
+        lighten(#796eff, 5%) 0%,
+        lighten(#ff5263, 5%) 100%
+    );
+}
+
+.MuiSnackbarContent-action {
+    margin-left: 0!important;
+}
+
+.MuiListItem-button {
+    display: flex!important;
+    justify-content: center!important;
+}
+
+.Mui-selected {
+    color: $base-red!important;
+}
+

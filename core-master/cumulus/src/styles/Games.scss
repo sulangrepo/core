@@ -1,0 +1,765 @@
+@import 'variables.scss';
+
+// GENERAL GAME PAGE
+.viewport-wrapper {
+    text-align: center;
+    padding: 13vh 0 10vh 0;
+    min-height: 100vh;
+    height: auto;
+    .game-selection-box {
+        padding: 5vh 0 5vh 0;
+        align-items: center;
+        margin: 0vh 15vw 0vh 15vw;
+        border-radius: 5px;
+        @media screen and (max-width: $monitor-break) {
+            margin: 0vh 15vw 0vh 15vw;
+        }
+        @media screen and (max-width: $tablet-break) {
+            margin: 0vh 10vw 0vh 10vw;
+        }
+        @media screen and (max-width: $mobile-break) {
+            margin: 10vh 10vw 0vh 10vw;
+        }
+        .select-game-title {
+            font-family: $base-font;
+            font-size: $desktop-header-text;
+            color: $base-navy;
+            font-weight: 800;
+            @media screen and (max-width: $mobile-break) {
+                font-size: 50px;
+            }
+        }
+        .game-wrapper {
+            display: flex;
+            -webkit-box-pack: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            align-items: center;
+            -webkit-box-orient: horizontal;
+            -webkit-box-direction: normal;
+            flex-direction: column;
+            .game-title-fc,
+            .game-title-mc,
+            .game-title-wf {
+                display: flex;
+                justify-content: center;;
+                flex-direction: row;
+                position: relative;
+                font-size: 40px;
+                margin-top: 2vh;
+                outline: none;
+                border-radius: 10px;
+                border: none;
+                padding: 20px 20px;
+                width: 450px;
+                box-shadow: $header-box-shadow;
+                font-family: $base-font;
+                color: $base-navy;
+                cursor: pointer;
+                @media screen and (max-width: $mobile-break) {
+                    font-size: 25px;
+                    width: auto;
+                }
+                .game-data {
+                    display: flex;
+                    flex-direction: column;
+                    justify-self: center;
+                    
+                }
+                .accuracy-stat {
+                    font-size: 12px;
+                    display: block;
+                }
+                .subscribe_to_play {
+                    font-size: 12px;
+                    display: block;
+                    color: $base-grey!important;
+                    a {
+                        font-weight: 800!important;
+                    }
+                }
+            }
+            .game-title-fc {
+                background-color: $base-gold;
+            }
+            .game-title-mc {
+                background-color: $sea-foam;
+            }
+            .game-title-wf {
+                background-color: $stripe;
+            }
+            .game-title-fc:hover {
+                background-color: lighten($base-gold, 10);
+            }
+            .game-title-mc:hover {
+                background-color: lighten($sea-foam, 10);
+            }
+            .game-title-wf:hover {
+                background-color: lighten($stripe, 10);
+            }
+            .generic-icon {
+                margin-left: 10px;
+                margin-top: 5px;
+                justify-self: flex-start;
+                max-width: 50px;
+                font-size: 40px;
+            }
+        }
+    }
+}
+
+.game-env-wrapper {
+    height: auto;
+    min-height: 100vh;
+    padding: 13vh 0 0 0;
+    text-align: center;
+    .game-title,
+    .game-title-dark {
+        justify-self: center;
+        font-weight: 800;
+        font-family: $base-font;
+        font-size: 45px;
+        border-radius: 5px;
+        box-shadow: $header-box-shadow;
+        display: inline-block;
+        padding: 5px 15px;
+        @media screen and (max-width: $mobile-break) {
+            margin-top: 3vh;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        .generic-icon {
+            margin-right: 10px;
+        }
+        .game-title {
+            background-color: lighten($base-background, 5);
+        }
+        .game-title-dark {
+            background-color: lighten($base-navy, 5);
+        }
+    }
+}
+
+// FLASHCARDS
+
+.flashcards-wrapper {
+    height: auto;
+    @media screen and (max-width: $mobile-break) {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-wrapper,
+.card-wrapper-flipped {
+    position: relative;
+    align-content: center;
+    justify-content: center;
+    border-radius: 10px;
+    min-height: 500px;
+    height: auto;
+    box-shadow: $orange-box-shadow;
+    font-family: $base-font;
+    margin: 2vh 20vw 2vh 20vw; 
+    display: flex;
+    flex-direction: column;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    -moz-transform-style: preserve-3d; 
+    -ms-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    @media screen and (max-width: $tablet-break) {
+        margin: 4vh 10vw 5vh 10vw; 
+    }
+    @media screen and (max-width: $mobile-break) {
+        margin: 4vh 5vw 2vh 5vw; 
+    }
+    .card-logo {
+        max-width: 150px;
+        margin-bottom: 10px;
+    }
+    .front,
+    .back {
+        left: 0; 
+        right: 0; 
+        margin-left: auto; 
+        margin-right: auto; 
+        position: absolute;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    .front {
+        transform: rotateY(180deg);
+    }
+
+    .back {
+        transform: rotateY(0deg);
+    }
+
+    .audio-button-flashcard-male,
+    .audio-button-flashcard-male-premium,
+    .audio-button-flashcard-female,
+    .audio-button-flashcard-female-premium {
+        border: none;
+        background-color: lighten($base-background, 5);
+        outline: none;
+        .audio-image-flashcard {
+            max-width: 30px;
+            outline: none;
+        }
+    }
+    .audio-button-male {
+        top: 20px;
+        left: 10px;
+    }
+    .audio-button-male-premium {
+        top: 60px;
+        left: 10px;
+    }
+
+    .audio-button-female {
+        top: 60px;
+        left: 10px;
+    }
+    .audio-button-female-premium {
+        top: 100px;
+        left: 10px;
+    }
+        
+    .word-text {
+        color: $stripe;
+        font-size: 70px;
+        font-family: $base-font;
+        padding: 0px 10px;
+        font-weight: 600;
+        backface-visibility: hidden;
+        @media screen and (max-width: $mobile-break) {
+            font-size: 60px;
+        }
+    }
+
+    .definition-text {
+        color: $stripe;
+        font-size: 20px;
+        font-family: $base-font;
+        padding: 5px 15px;
+        backface-visibility: hidden;
+    }
+}
+
+.card-wrapper-flipped {
+    transform: rotateY(180deg);
+    transition: transform 0.8s;
+}
+
+.card-wrapper {
+    transition: transform 0.8s;
+    .audio-button-flashcard-male,
+    .audio-button-flashcard-male-premium,
+    .audio-button-flashcard-female,
+    .audio-button-flashcard-female-premium {
+        border: none;
+        background-color: lighten($base-background, 5);
+        position: absolute;
+        z-index: 10;
+        outline: none;
+        .audio-image {
+            max-width: 20px;
+            outline: none;
+        }
+    }
+    .audio-button-flashcard-female {
+        top: 20px;
+        right: 10px;
+    }
+    .audio-button-male-premium {
+        top: 60px;
+        left: 10px;
+    }
+
+    .audio-button-flashcard-male {
+        top: 60px;
+        right: 10px;
+    }
+    .audio-button-female-premium {
+        top: 100px;
+        left: 10px;
+    }
+}
+
+.control-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    .action-button {
+        margin: 0 10px ;
+        border-radius: 10px;
+        padding: 10px 40px;
+        font-size: 20px;
+        border: none;
+        font-family: $base-font;
+        outline: none;
+        cursor: pointer;
+        @media screen and (max-width: $mobile-break) {
+            font-size: 15px;
+            margin-top: 10px;
+            padding: 10px 20px;
+        }
+    }
+    .action-button:hover {
+        background-color: lighten($stripe, 10);
+    }
+}
+// GENERAL SETTINGS
+.scw-fc,
+.scw-mc,
+.scw-wf {
+    .setting-name {
+        font-weight: 600;
+        font-family: $base-font;
+        color: $stripe;
+        font-size: $small-text;
+    }
+    .settings-wrapper,
+    .settings-wrapper-dark {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-items: center;
+        justify-content: center;
+        border-radius: 5px;
+        margin-top: 10px;
+        padding-bottom: 50px;
+        .definition-button-setting,
+        .game-mode-setting {
+            margin: 10px 10px;
+            outline: none;
+            border: none;
+            background-color: $stripe;
+            font-size: 20px;
+            border-radius: 10px;
+            padding: 5px 20px;
+            color: $base-background;
+            font-family: $base-font;
+            cursor: pointer;
+            @media screen and (max-width: $mobile-break) {
+                font-size: 15px;
+            }
+        }
+        .definition-button-setting:hover,
+        .game-mode-setting:hover {
+            background-color: lighten($stripe, 10);
+        }
+    }
+    .settings-wrapper {
+        background-color: $base-background;
+    }
+    .settings-wrapper-dark {
+        background-color: $base-navy;
+    }
+}
+
+.scw-fc {
+    @media screen and (max-width: $tablet-break) {
+        top: 75vh;
+        left: 43vw;
+        float: none;
+    }
+    @media screen and (max-width: $mobile-break) {
+        top: 75vh;
+        left: 35vw;
+        float: none;
+    }
+}
+
+.scw-mc {
+    @media screen and (max-width: $tablet-break) {
+        top: 82vh;
+        left: 40vw;
+        float: none;
+    }
+    @media screen and (max-width: $mobile-break) {
+        top: 82vh;
+        left: 30vw;
+        float: none;
+    }
+}
+
+.scw-wf {
+    @media screen and (min-width: $monitor-break) {
+        float: none;
+        left: 0;
+        top: 0;
+        position: relative;
+        .setting-name {
+            display: none;
+        }
+    }
+    @media screen and (max-width: $monitor-break) {
+        float: none;
+        margin: 0 10vw;
+        left: 0;
+        top: 0;
+        position: relative;
+        .setting-name {
+            display: none;
+        }
+    }
+    @media screen and (max-width: $tablet-break) {
+        float: none;
+        margin: 0 10vw;
+        left: 0;
+        top: 0;
+        position: relative;
+        .setting-name {
+            display: none;
+        }
+    }
+    @media screen and (max-width: $mobile-break) {
+        float: none;
+        margin: 0 0vw;
+        left: 0;
+        margin-top: 5px;
+        position: relative;
+        display: block;
+        .setting-name {
+            display: none;
+        }
+    }
+}
+
+// STATUS AND TIMERS (GENERAL)
+
+.game-over-wrapper {
+    color: $stripe;
+    font-family: $base-font;
+    .game-over-title {
+        font-size: 50px;
+        font-weight: 700;
+    }
+    .stats-wrapper {
+        margin-top: 10px;
+        font-size: 20px;
+        .play-again {
+            margin-top: 10px;
+            background-color: $base-red;
+            border: none;
+            color: $base-background;
+            border-radius: 5px;
+            box-shadow: $header-box-shadow;
+        }
+        .play-again:hover {
+            background-color: $stripe;
+        }
+    }
+}
+
+.game-status-wrapper {
+    position: absolute;
+    top: 120px;
+    right: 16vw;
+    float: right;
+    z-index: 10;
+    @media screen and (max-width: $tablet-break) {
+        top: 120px;
+        right: 10px;
+    }
+    @media screen and (max-width: $mobile-break) {
+        display: grid; 
+        position: relative;
+        float: none;
+        top: auto;
+        right: auto;
+    }
+
+    .current-position {
+        color: $stripe;
+        font-family: $base-font;
+        font-size: 20px;
+        font-weight: 700;
+    }
+}
+
+.timer-wrapper {
+    .ml4 {
+        color: $stripe;
+        position: relative;
+        font-weight: 900;
+        font-size: 4.5em;
+    }
+    .ml4 .letters {
+        color: $stripe;
+        position: absolute;
+        margin: auto;
+        left: 0;
+        top: 0.3em;
+        right: 0;
+        opacity: 0; 
+    }
+    .time-passing {
+        font-family: $base-font;
+        color: $stripe;
+        font-size: 35px;
+    }
+}
+// MULTIPLE CHOICE
+.game-area {
+    position: relative;
+    align-content: center;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 100px 100px 0px 100px;
+    min-height: 400px;
+    font-family: $base-font;
+    margin: 8vh 20vw 5vh 20vw; 
+    display: flex;
+    flex-direction: column;
+    @media screen and (max-width: $tablet-break) {
+        margin: 2vh 5vw 5vh 5vw; 
+        padding: 5px 5px 0px 5px;
+    }
+
+    .audio-button-mc-male,
+    .audio-button-mc-male-premium,
+    .audio-button-mc-female,
+    .audio-button-mc-female-premium {
+        position: absolute;
+        border: none;
+        background-color: lighten($base-background, 5);
+        outline: none;
+        .audio-image {
+            max-width: 30px;
+            outline: none;
+        }
+    }
+    .audio-button-mc-male,
+    audio-button-mc-male-premium {
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .audio-button-mc-female,
+    audio-button-mc-female-premium {
+        bottom: 10px;
+        right: 50px;
+    }
+    
+    .target-word {
+        position: absolute;
+        font-size: 60px;
+        font-family: $base-font;
+        top: 10px;
+        font-weight: 600;
+        left: 20px;
+        float: left;
+        @media screen and (max-width: $tablet-break) {
+            position: relative;
+            left: auto;
+            float: none;
+            padding-bottom: 2vh;
+        }
+        @media screen and (max-width: $mobile-break) {
+            padding-bottom: 10px;
+        }
+    }
+    .romanji-form {
+        position: absolute;
+        font-size: 30px;
+        font-family: $base-font;
+        top: 90px;
+        left: 20px;
+        font-weight: 600;
+        @media screen and (max-width: $mobile-break) {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+    }
+    .correct-choice-response-wrapper {
+        position: absolute;
+        font-family: $base-font;
+        top: 10px;
+        font-weight: 600;
+        right: 20px;
+        float: right;
+        .correct-choice-text,
+        .wrong-choice-text {
+            font-size: 20px;
+            color: $base-background;
+            padding: 10px 15px;
+            border-radius: 5px;
+            box-shadow: $header-box-shadow;
+
+        }
+        .correct-choice-text {
+            background-color: darken($sea-foam, 10);
+        }
+        .wrong-choice-text {
+            background-color: $base-red;
+        }
+    }
+    .multiple-choice-section {
+        justify-content: center;
+        text-align: center;
+        @media screen and (max-width: $mobile-break) {
+            border: 2px solid $stripe;
+            border-radius: 5px;
+            text-align: left;
+            max-height: 20vh;
+            overflow-y: scroll;
+            margin-bottom: 10vh;
+        }
+        .optiongroup {
+            margin-top: 5vh;
+            justify-content: center;
+            height: auto;
+            .ant-radio-button-wrapper {
+                border-left: none;
+                border: none;
+            }
+            .ant-radio-button-wrapper:not(:first-child)::before {
+                width: 0;
+            }
+            .mc-option,
+            .mc-option-highlighted {
+                vertical-align: middle;
+                height: auto;
+                margin: 10px 10px;
+                font-size: 25px;
+                color: $base-grey;
+                font-family: $base-font;
+                @media screen and (max-width: $tablet-break) {
+                    font-size: 20px;
+                    display: block;
+                }
+            }
+            .mc-option-highlighted {
+                background-color: $stripe;
+                color: $base-background;
+                border-radius: 5px;
+                border: 1px solid $stripe;
+            }
+            .mc-option:hover {
+                color: $stripe;
+            }
+        }
+    }
+}
+
+// MATCH FLIP
+
+.game-completed-message {
+    color: $base-red;
+    font-family: $base-font;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.tile-outer-wrapper {
+    padding: 3vh 16vw;
+    @media screen and (max-width: $tablet-break) {
+        padding: 3vh 5vw;
+    }
+    @media screen and (max-width: $mobile-break) {
+        padding: 3vh 3vw;
+    }
+    .tile-wrapper {
+        display: grid;
+        grid-gap: 3px;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        @media screen and (max-width: $tablet-break) {
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        }
+        @media screen and (max-width: $mobile-break) {
+            grid-gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .tile-inner-hidden,
+        .tile-inner-flipped {
+            width: 160px;
+            height: 120px;
+            box-shadow: $exaggerated-box-shadow;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            -moz-transform-style: preserve-3d; 
+            -ms-transform-style: preserve-3d;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            @media screen and (max-width: $tablet-break) {
+                width: 130px;
+                height: 100px;
+            }
+            @media screen and (max-width: $mobile-break) {
+                width: 150px;
+                height: 120px;
+            }
+            .tile-front,
+            .tile-back {
+                backface-visibility: hidden;
+                .mini-card-logo {
+                    margin-top: 10px;
+                    width: 40px;
+                    @media screen and (max-width: $tablet-break) {
+                        width: 30px;
+                    }
+                    @media screen and (max-width: $mobile-break) {
+                        width: 30px;
+                    }
+                }
+                .word-text-learning {
+                    font-size: $small-text;
+                    margin-top: 5px;
+                    padding-top: 5px;
+                    @media screen and (max-width: $tablet-break) {
+                        margin-top: 2px;
+                        font-size: 15px;
+                    }
+                    @media screen and (max-width: $mobile-break) {
+                        overflow-y: scroll;
+                        margin-top: 2px;
+                        font-size: 20px;
+                    }
+                }
+                .word-text-native {
+                    font-size: 11px;
+                    @media screen and (max-width: $tablet-break) {
+                        font-size: 11px;
+                    }
+                    @media screen and (max-width: $mobile-break) {
+                        overflow-y: scroll;
+                        font-size: 20px;
+                    }
+                }
+            }
+            .tile-front {
+                transform: rotateY(180deg);
+                transition: transform 0.8s;
+            }
+            .tile-back {
+                transform: rotateY(0deg);
+                transition: transform 0.8s;
+                vertical-align: middle;
+            }
+        }
+        .tile-inner-hidden {
+            transform: rotateY(180deg);
+            transition: transform 0.8s;
+        }
+        .tile-inner-hidden:nth-child(3n+1),
+        .tile-inner-flipped:nth-child(3n+1) {
+            background-color: $stripe;
+        }
+        .tile-inner-flipped:hover,
+        .tile-inner-hidden:nth-child(3n+1):hover {
+            background-color: lighten($stripe, 10);
+        }
+    }
+}
+
+.tile-wrapper:nth-child(3n+1) {
+    // background-color: $stripe;
+}

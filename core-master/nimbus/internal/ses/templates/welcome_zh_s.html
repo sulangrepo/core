@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>欢迎</title>
+  </head>
+  <body style="background-color: #f5f0e2">
+    <div style="display: flex; justify-content: center; flex-direction: column">
+      <div style="text-align: center">
+        <img
+          alt="sulang"
+          src="https://sulang-misc.s3-us-west-2.amazonaws.com/logo.png"
+          style="max-width: 200px; text-align: center"
+        />
+      </div>
+      <h1
+        style="
+          color: #94a8f1;
+          font-family: 'Electrolize';
+          text-align: center;
+          font-size: 50px;
+        "
+      >
+        欢迎来到Sulang社区{{.Name}}！
+      </h1>
+    </div>
+    <div style="display: 'grid'; padding: 10px 50px; font-size: 20px">
+      <p style="font-family: 'Electrolize'">嘿{{.Name}}，</p>
+      <p style="font-family: 'Electrolize'">感谢您注册该应用！</p>
+      <p style="font-family: 'Electrolize'">
+        我们希望您能从中学到很多 应用程序，学到很多东西！我们想确保您有很多学习
+        资源，并了解学习传统中找不到的单词
+        教科书对于任何语言的语言发展都是必不可少的。
+      </p>
+      <p style="font-family: 'Electrolize'">祝你好运，并享受。</p>
+      <p style="font-family: 'Electrolize'">来自</p>
+      <p style="font-family: 'Electrolize'">Sulang团队</p>
+
+      <a
+        style="display: flex; justify-content: center; text-decoration: none"
+        href="https://sulang.io"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <input
+          type="submit"
+          style="
+            font-family: 'Electrolize';
+            font-weight: 800;
+            font-size: 30px;
+            box-shadow: rgba(125, 125, 125, 0.19) -1px 10px 9px 0px;
+            background-color: #fafafa;
+            color: #94a8f1;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            outline: none;
+          "
+          value="转到Sulang应用"
+        />
+      </a>
+      <div style="padding-top: 30px; font-family: 'Electrolize'">
+        <a
+          style="display: flex; justify-content: center; text-decoration: none"
+          href="https://sulang.io/unsubscribe/zh_s/{{.UnsubscribeToken}}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <input
+            type="submit"
+            style="
+              font-family: 'Electrolize';
+              border: none;
+              border-radius: 5px;
+              padding: 5px 10px;
+              outline: none;
+            "
+            value="退订电子邮件退订电子邮件"
+          />
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

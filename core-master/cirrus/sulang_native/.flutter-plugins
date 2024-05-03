@@ -1,0 +1,10 @@
+# This is a generated file; do not edit or check into version control.
+audioplayers=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/audioplayers-0.16.1/
+flutter_plugin_android_lifecycle=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_plugin_android_lifecycle-1.0.11/
+image_picker=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/image_picker-0.6.7+11/
+path_provider=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/path_provider-1.6.17/
+path_provider_linux=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/path_provider_linux-0.0.1+2/
+path_provider_macos=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/path_provider_macos-0.0.4+4/
+path_provider_windows=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/path_provider_windows-0.0.4+1/
+stripe_payment=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/stripe_payment-1.0.8/
+webview_flutter=/Users/mattthewong/go/src/github.com/core/cirrus/sulang_native/flutter/.pub-cache/hosted/pub.dartlang.org/webview_flutter-1.0.1/
